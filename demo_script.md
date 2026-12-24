@@ -1,4 +1,4 @@
-# SigmaForge AI — Script de démonstration (7 minutes)
+# SigmaForge AI - Script de démonstration (7 minutes)
 
 > [!IMPORTANT] Objectif
 > Montrer en direct les six fonctionnalités obligatoires (F1 à F6) sur des données réelles, avec un LLM local, sans aucun résultat préparé à l'avance. Chaque chiffre affiché à l'écran est calculé pendant la démo.

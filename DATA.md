@@ -1,4 +1,4 @@
-# DATA.md — Données de SigmaForge AI (lot A, REQ-13 · REQ-04)
+# DATA.md - Données de SigmaForge AI (lot A, REQ-13 · REQ-04)
 
 ## 0. Jeu de données actif : v2 (24 décembre 2026)
 

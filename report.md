@@ -1,7 +1,7 @@
-# SigmaForge AI — Rapport expérimental
+# SigmaForge AI - Rapport expérimental
 
-**Projet 11 — Génération assistée de règles Sigma par LLM local**
-Équipe de 3 étudiants — décembre 2026
+**Projet 11 - Génération assistée de règles Sigma par LLM local**
+Équipe de 3 étudiants - décembre 2026
 
 ---
 
@@ -281,7 +281,7 @@ Le résultat central n'est pas « le LLM écrit des règles parfaites ». Il est
 
 ---
 
-## Annexe A — Traçabilité des 15 exigences
+## Annexe A - Traçabilité des 15 exigences
 
 | ID | Exigence | Preuve dans le dépôt | État |
 |---|---|---|---|
@@ -301,7 +301,7 @@ Le résultat central n'est pas « le LLM écrit des règles parfaites ». Il est
 | REQ-14 | Répartition des contributions | `CONTRIBUTIONS.md` | Fait |
 | REQ-15 | Questions individuelles en soutenance | `defense_qa.md` | Fait |
 
-## Annexe B — Environnement de vérification
+## Annexe B - Environnement de vérification
 
 | Composant | Version |
 |---|---|
@@ -319,7 +319,7 @@ Le résultat central n'est pas « le LLM écrit des règles parfaites ». Il est
 | Encodeur | all-MiniLM-L6-v2 @ `1110a243...` |
 | Machine | CPU 4 cœurs, 16 Go RAM, sans GPU |
 
-## Annexe C — Commandes de reproduction
+## Annexe C - Commandes de reproduction
 
 ```bash
 make setup      # torch CPU, dépendances, SigmaHQ épinglé, OTRF épinglé, scénarios, deux index

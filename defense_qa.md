@@ -1,4 +1,4 @@
-# SigmaForge AI — Préparation à la soutenance (questions individuelles)
+# SigmaForge AI - Préparation à la soutenance (questions individuelles)
 
 > [!IMPORTANT] Règle du cahier
 > Le cahier des charges (p. 1) prévoit des questions individuelles en soutenance. Chaque réponse ci-dessous est ancrée dans un fait vérifiable du dépôt : fichier, mesure ou test. Ne répondez jamais avec un chiffre que vous ne pouvez pas retracer.

@@ -1,4 +1,4 @@
-# Lot A — Connaissance & Intégrité : livraison
+# Lot A - Connaissance & Intégrité : livraison
 
 ## 1. Ce qui est livré (périmètre strict du lot A)
 
@@ -58,11 +58,11 @@ make demo      # Streamlit, 5 onglets
 
 Environnement de vérification : Python 3.14.11, torch 2.16.0+cpu, PyYAML 6.0.5, pySigma 2.5.0, pydantic 2.14.4, chromadb 1.5.9, sentence-transformers 6.3.0, streamlit 1.68.0, pytest 9.1.1. **93 tests passent** (60 Lot A + 19 Lot C + 14 Lot B) ; `make test` reste exécutable sans GPU, sans Ollama, sans clé API et sans index.
 
-**Corpus et index** — `manifest.json` : 3 782 règles SigmaHQ lues, 5 règles cibles exclues (dont la nouvelle cible SC01 `79f4ede3-402e-41c8-bc3e-ebbf5f162581`, HackTool - Empire PowerShell Launch Parameters), **3 777 indexées**, encodeur `all-MiniLM-L6-v2@1110a243fdf4706b3f48f1d95db1a4f5529b4d41`. Construction de l'index officiel : **189,5 s** sur ce CPU sans GPU (2 threads). Index sans garde-fou : 3 782 règles (ablation uniquement).
+**Corpus et index** - `manifest.json` : 3 782 règles SigmaHQ lues, 5 règles cibles exclues (dont la nouvelle cible SC01 `79f4ede3-402e-41c8-bc3e-ebbf5f162581`, HackTool - Empire PowerShell Launch Parameters), **3 777 indexées**, encodeur `all-MiniLM-L6-v2@1110a243fdf4706b3f48f1d95db1a4f5529b4d41`. Construction de l'index officiel : **189,5 s** sur ce CPU sans GPU (2 threads). Index sans garde-fou : 3 782 règles (ablation uniquement).
 
 **Données** : les 5 scénarios sont des extraits réels OTRF (`data/scenarios/`, `DATA.md`), pas des brouillons synthétiques : 28, 210, 401, 232 et 112 événements (983 au total, 14 positifs, 969 négatifs), chacun sur un seul hôte et trié chronologiquement. Les labels sont attribués automatiquement : un événement est malveillant si et seulement si la règle Sigma cible le matche (`scripts/build_dataset.py`, sélection réglée sur la trace complète de l'hôte).
 
-**Recall@4 (20 requêtes, index avec garde-fou)** — `experiments/out/retrieval_eval.json` :
+**Recall@4 (20 requêtes, index avec garde-fou)** - `experiments/out/retrieval_eval.json` :
 
 | Méthode | Recall@4 | Succès | MRR | Latence max |
 |---|---|---|---|---|
@@ -72,7 +72,7 @@ Environnement de vérification : Python 3.14.11, torch 2.16.0+cpu, PyYAML 6.0.5,
 
 Lecture : le jeton exact ATT&CK apporte **+0,30** point de Recall@4 au filtre + vecteur (0,80 contre 0,50) ; le filtre logsource apporte **+0,15** au vecteur seul (0,50 contre 0,35) ; l'écart total hybride contre vecteur seul est **+0,45**. Quatre échecs du bras hybride : Q02, Q03, Q09, Q18 (détail dans le JSON). Aucune annotation n'a été retouchée après la mesure (règle L4).
 
-**Ablation de fuite** — `experiments/out/leakage.csv`, `leakage_details.json` (générateur `template-stub` et bouchons C, donc chiffres provisoires tant que Lot B n'a pas livré le générateur Ollama et Lot C ses vrais modules) :
+**Ablation de fuite** - `experiments/out/leakage.csv`, `leakage_details.json` (générateur `template-stub` et bouchons C, donc chiffres provisoires tant que Lot B n'a pas livré le générateur Ollama et Lot C ses vrais modules) :
 
 | Condition | Cible dans le top 4 | Scorés | TP | FP | TN | FN | P | R | F1 |
 |---|---|---|---|---|---|---|---|---|
