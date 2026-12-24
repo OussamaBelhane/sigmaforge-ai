@@ -286,58 +286,56 @@ detection:
 </section>
 
 <section class="slide" data-partie="Résultats">
-  <h2>Ce que le test révèle : une règle utilisable sur cinq</h2>
+  <h2>Une règle utilisable sur cinq</h2>
   <div class="corps"><table>
-    <tr><th>Scénario</th><th>Ce que le test a révélé</th><th class="n">Statut</th></tr>
-    <tr><td>PowerShell encodé</td><td>Refusée par la validation YAML avant test</td><td class="n">Non testée</td></tr>
-    <tr><td><b class="v">Tâche planifiée</b></td><td class="n"><b class="v">13 attaques sur 13 · 0 fausse alerte · F1 1,00</b></td><td class="n"><b class="v">Utilisable</b></td></tr>
-    <tr><td>Clé de registre Run · Création de compte</td><td class="n">0 attaque détectée sur 13 dans chaque scénario</td><td class="n">Échec de détection</td></tr>
-    <tr><td>Accès à LSASS</td><td class="n">14 attaques sur 14, mais 1&nbsp;999 fausses alertes</td><td class="n">Trop large · non retenue</td></tr>
+    <tr><th>Scénario</th><th>Résultat du test</th><th class="n">Statut</th></tr>
+    <tr><td>PowerShell encodé</td><td>Refusée avant test</td><td class="n">Non testée</td></tr>
+    <tr><td><b class="v">Tâche planifiée</b></td><td class="n"><b class="v">13/13 · 0 FP · F1 1,00</b></td><td class="n"><b class="v">Utilisable</b></td></tr>
+    <tr><td>Clé Run · Compte</td><td class="n">0/13 · 0 fausse alerte</td><td class="n">Échec</td></tr>
+    <tr><td>Accès LSASS</td><td class="n">14/14 mais 1&nbsp;999 FP</td><td class="n">Trop large</td></tr>
   </table></div>
-  <p class="pied">Une règle n'est utilisable que si elle passe les contrôles, détecte les attaques et reste sans fausse alerte. Résultats identiques sur trois passages.</p>
+  <p class="pied">Une règle refusée ou trop large n'est pas comptée comme un succès. Trois passages identiques.</p>
 </section>
 
 <section class="slide" data-partie="Résultats">
-  <h2>Une règle utilisable sur cinq : ce que la mesure démontre</h2>
+  <h2>La mesure retient une seule règle sur cinq</h2>
   <div class="corps">
     <div class="mat">
       <div><b>0</b><span>attaque trouvée par la baseline</span></div>
-      <div class="ok"><b>13/13</b><span>attaques SC02 · 0 FP · F1 1,00</span></div>
-      <div class="ok"><b>5/5</b><span>attaques SC02 jamais montrées retrouvées</span></div>
+      <div class="ok"><b>13/13</b><span>SC02 · 0 FP · F1 1,00</span></div>
+      <div class="ok"><b>5/5</b><span>attaques SC02 jamais montrées</span></div>
       <div><b>1/5</b><span>règles réellement utilisables</span></div>
     </div>
-    <div style="flex:0 0 430px">
+    <div style="flex:0 0 380px">
       <div class="gros">1/5</div>
-      <p style="margin-top:14px">une seule règle passe à la fois la validation, le test et l'usage.</p>
-      <p style="margin-top:22px">La baseline ne trouve aucune attaque.<br>SC01 est refusée avant test.<br>SC03 et SC04 ne détectent rien.<br>SC05 est trop large et non retenue.</p>
+      <p style="margin-top:14px">validation + test + usage</p>
     </div>
   </div>
-  <p class="pied">La mesure ne compte pas une règle refusée ou trop large comme un succès.</p>
+  <p class="pied">La baseline ne trouve aucune attaque.</p>
 </section>
 
 <section class="slide" data-partie="Résultats">
-  <h2>Généralisation : SC02 retrouve les 5 attaques jamais montrées</h2>
+  <h2>Généralisation : 5 attaques jamais montrées retrouvées</h2>
   <div class="corps">
     <table>
-      <tr><th>Scénario</th><th class="n">Attaques jamais montrées</th><th class="n">Retrouvées</th></tr>
+      <tr><th>Scénario</th><th class="n">Jamais montrées</th><th class="n">Retrouvées</th></tr>
       <tr><td><b class="v">Tâche planifiée</b></td><td class="n">5</td><td class="n"><b class="v">5</b></td></tr>
     </table>
-    <div style="flex:0 0 400px">
+    <div style="flex:0 0 380px">
       <div class="gros">8</div>
-      <p style="margin-top:14px">attaques montrées à l'IA au maximum. Les autres servent uniquement au test.</p>
+      <p style="margin-top:14px">attaques montrées au maximum</p>
     </div>
   </div>
-  <p class="pied">SC03 et SC04 : 0 sur 5 · SC05 : 6 sur 6 mais règle trop large, rejetée · SC01 : refusée par la validation.</p>
+  <p class="pied">SC03 · SC04 : 0/5 — SC05 : 6/6 mais règle trop large — SC01 : refusée.</p>
 </section>
 
 <section class="slide" data-partie="Limitations">
-  <h2>Limites assumées — et comment le pipeline les rend visibles</h2>
+  <h2>Limites assumées, mesurées par le pipeline</h2>
   <div class="corps"><ul class="grand">
-    <li><b>Modèle 3B</b> : il peut choisir un mauvais champ ou écrire une règle trop large — la validation et le test le détectent</li>
-    <li><b>Généralisation</b> : le succès SC04 du jeu v1 n'a pas tenu sur le jeu v2 — d'où la séparation stricte vue / test</li>
-    <li><b>Données de laboratoire</b> : 69 attaques et 7&nbsp;139 événements normaux, pas encore les journaux d'une vraie entreprise</li>
-    <li><b>Sigma partiel</b> : notre moteur refuse les comptages et les corrélations</li>
-    <li><b>Garde-fou</b> : son effet est mesuré avec la baseline ; l'ablation avec le LLM réel reste un travail futur</li>
+    <li><b>Petit modèle</b> : erreurs détectées par validation et test</li>
+    <li><b>Généralisation</b> : le succès v1 n'a pas tenu sur le jeu v2</li>
+    <li><b>Données</b> : 69 attaques et 7&nbsp;139 normaux de laboratoire</li>
+    <li><b>Garde-fou</b> : mesuré avec la baseline ; LLM réel = suite</li>
   </ul></div>
 </section>
 
