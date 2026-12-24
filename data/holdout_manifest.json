@@ -1,0 +1,46 @@
+{
+  "created_at": "2026-12-22T23:06:07+00:00",
+  "sigmahq_commit": "5ba74f214919cf937f1f1c37ea0044940913eca0",
+  "total_rules": 3782,
+  "indexed": 3777,
+  "holdout_rule_count": 5,
+  "excluded": [
+    {
+      "scenario_id": "SC03",
+      "rule_id": "20f0ee37-5942-4e45-b7d5-c5b5db9df5cd",
+      "title": "CurrentVersion Autorun Keys Modification",
+      "path": "rules/windows/registry/registry_set/registry_set_asep_reg_keys_modification_currentversion.yml",
+      "sha256": "2719d814c49ece6f42a1b4d8a4a6b6cf9984731d059bda138bc4527018b8d023"
+    },
+    {
+      "scenario_id": "SC05",
+      "rule_id": "5ef9853e-4d0e-4a70-846f-a9ca37d876da",
+      "title": "Potential Credential Dumping Activity Via LSASS",
+      "path": "rules/windows/process_access/proc_access_win_lsass_memdump.yml",
+      "sha256": "79c16987a994b27857b4fda9d6108140a2db6f5b21eb053797c488aeedb344f1"
+    },
+    {
+      "scenario_id": "SC04",
+      "rule_id": "66b6be3d-55d0-4f47-9855-d69df21740ea",
+      "title": "Local User Creation",
+      "path": "rules/windows/builtin/security/win_security_user_creation.yml",
+      "sha256": "9fc3d96fe6a4541ac8b6a3ff8eb1f140785d6bfbe67c14cdd584ceb0fa98a89a"
+    },
+    {
+      "scenario_id": "SC01",
+      "rule_id": "79f4ede3-402e-41c8-bc3e-ebbf5f162581",
+      "title": "HackTool - Empire PowerShell Launch Parameters",
+      "path": "rules/windows/process_creation/proc_creation_win_hktl_empire_powershell_launch.yml",
+      "sha256": "c047a25c052b5008010cad5395f31507ab0662461df01af7ca9a0814a4b85906"
+    },
+    {
+      "scenario_id": "SC02",
+      "rule_id": "92626ddd-662c-49e3-ac59-f6535f12d189",
+      "title": "Scheduled Task Creation Via Schtasks.EXE",
+      "path": "rules/windows/process_creation/proc_creation_win_schtasks_creation.yml",
+      "sha256": "344afb2057a2ddd41d1bb66e03b4e2728a70267626d2a54f3b451d1c3c36321f"
+    }
+  ],
+  "guard": "exclude_holdout() appele avant ChromaDB",
+  "stubs": []
+}

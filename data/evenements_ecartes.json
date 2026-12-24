@@ -1,0 +1,50 @@
+[
+  {
+    "scenario_id": "SC02",
+    "label_initial": "benign",
+    "source": "attack_data/splunk@5950536c6392deaf5332da997ce41c48f4ac4e05/datasets/attack_techniques/T1053.005/atomic_red_team/windows-sysmon.log#L4556",
+    "raison": "cmd.exe parent qui lance la creation de tache : fait partie de l'attaque"
+  },
+  {
+    "scenario_id": "SC02",
+    "label_initial": "benign",
+    "source": "attack_data/splunk@5950536c6392deaf5332da997ce41c48f4ac4e05/datasets/attack_techniques/T1053.005/atomic_red_team/windows-sysmon.log#L4508",
+    "raison": "cmd.exe parent qui lance la creation de tache : fait partie de l'attaque"
+  },
+  {
+    "scenario_id": "SC02",
+    "label_initial": "benign",
+    "source": "attack_data/splunk@5950536c6392deaf5332da997ce41c48f4ac4e05/datasets/attack_techniques/T1053.005/atomic_red_team/windows-sysmon.log#L4477",
+    "raison": "cmd.exe parent qui lance la creation de tache : fait partie de l'attaque"
+  },
+  {
+    "scenario_id": "SC02",
+    "label_initial": "benign",
+    "source": "otrf/Security-Datasets@d9d40ef123d2c87d5d3df28c96bcab4f0faccc87/OTRF-atomic_windows_lateral_movement_host_schtask_create/schtask_create.zip#L465",
+    "raison": "cmd.exe parent qui lance la creation de tache : fait partie de l'attaque"
+  },
+  {
+    "scenario_id": "SC02",
+    "label_initial": "benign",
+    "source": "attack_data/splunk@5950536c6392deaf5332da997ce41c48f4ac4e05/datasets/attack_techniques/T1053.005/asyncrat_highest_priv_schtasks/sysmon.log#L9075",
+    "raison": "cmd.exe parent qui lance la creation de tache : fait partie de l'attaque"
+  },
+  {
+    "scenario_id": "SC04",
+    "label_initial": "malicious",
+    "source": "attack_data/splunk@5950536c6392deaf5332da997ce41c48f4ac4e05/datasets/attack_techniques/T1136.001/atomic_red_team/windows-security.log#L66116",
+    "raison": "compte krbtgt cree par Windows a l'installation du controleur de domaine"
+  },
+  {
+    "scenario_id": "SC04",
+    "label_initial": "malicious",
+    "source": "attack_data/splunk@5950536c6392deaf5332da997ce41c48f4ac4e05/datasets/attack_techniques/T1547.001/atomic_red_team/windows-security.log#L66793",
+    "raison": "compte krbtgt cree par Windows a l'installation du controleur de domaine"
+  },
+  {
+    "scenario_id": "SC05",
+    "label_initial": "benign",
+    "source": "otrf/Security-Datasets@d9d40ef123d2c87d5d3df28c96bcab4f0faccc87/OTRF-compound_LSASS_campaign_04_metasploit_out-minidump_lsass_memory_dump/metasploit_out-minidump_lsass_memory_dump.zip#L19167",
+    "raison": "charge Metasploit qui ouvre LSASS : fait partie de l'attaque"
+  }
+]

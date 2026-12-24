@@ -1,0 +1,469 @@
+{
+  "created_at": "2026-12-24T21:42:38+00:00",
+  "model": "llama3.2:3b",
+  "prompt_version": "sigma-prompt-v1",
+  "k": 4,
+  "passes": [
+    [
+      {
+        "scenario_id": "SC01",
+        "erreur": null,
+        "scored": false,
+        "retrieved": [
+          "e32d4572-9826-4738-b651-95fa63747e8a",
+          "fdb62a13-9a81-4e5c-a38f-ea93a16f6d7c",
+          "fb843269-508c-4b76-8b8d-88679db22ce7",
+          "ca2092a1-c273-4878-9b4b-0d60115bf5ea"
+        ],
+        "rule_yaml": "title: SigmaForge draft - T1059.001\nid: 5f2d4d23-1234-4567-8901-0123456789ab\nstatus: experimental\ndescription: Empire PowerShell launcher avec commande encodee base64\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  selection:\n    CommandLine|contains: \"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" -noP -sta -w 1 -enc\n    CommandLine|contains: \"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" -NoP -NonI -W Hidden\n    CommandLine|contains: \"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" -noP -sta -w 1 -enc\n    CommandLine|contains: \"C:\\Windows\\System32\\cmd.exe\" /c %%COMSPEC%% /C start /b C:\\Windows\\System32\\WindowsPowershell\\v1.0\\powershell -noP -...\n  condition: selection\ntags:\n  - attack.t1059.001\nlevel: medium",
+        "secondes": 21.6,
+        "validation": {
+          "yaml_ok": false,
+          "schema_ok": false,
+          "pysigma_ok": false,
+          "subset_ok": false,
+          "issues": [
+            {
+              "stage": "yaml",
+              "code": "YAML-SYNTAX",
+              "message": "found unknown escape character 'W'",
+              "line": 10
+            }
+          ]
+        }
+      },
+      {
+        "scenario_id": "SC02",
+        "erreur": null,
+        "scored": true,
+        "retrieved": [
+          "89ca78fd-b37c-4310-b3d3-81a023f83936",
+          "81325ce1-be01-4250-944f-b4789644556f",
+          "f91e51c9-f344-4b32-969b-0b6f6b8537d4",
+          "7a02e22e-b885-4404-b38b-1ddc7e65258a"
+        ],
+        "rule_yaml": "title: SigmaForge draft - T1053.005\nid: 5f2d4d23-1234-4567-8901-0123456789ab\nstatus: experimental\ndescription: Creation de tache planifiee de persistance via schtasks.exe\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  selection:\n    CommandLine|contains: /Create\n    Image|contains: schtasks.exe\n  condition: selection\ntags:\n- attack.t1053.005\nlevel: medium",
+        "secondes": 4.9,
+        "validation": {
+          "yaml_ok": true,
+          "schema_ok": true,
+          "pysigma_ok": true,
+          "subset_ok": true,
+          "issues": []
+        },
+        "tp": 13,
+        "fp": 0,
+        "tn": 956,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "vues": 8,
+        "vues_trouvees": 8,
+        "jamais_vues": 5,
+        "jamais_vues_trouvees": 5
+      },
+      {
+        "scenario_id": "SC03",
+        "erreur": null,
+        "scored": true,
+        "retrieved": [
+          "480421f9-417f-4d3b-9552-fd2728443ec8",
+          "b7916c2a-fa2f-4795-9477-32b731f70f11",
+          "02ee49e2-e294-4d0f-9278-f5b3212fc588",
+          "b29aed60-ebd1-442b-9cb5-16a1d0324adb"
+        ],
+        "rule_yaml": "title: SigmaForge draft - T1547.001\nid: 5f2d4d23-1234-4567-8901-0123456789ab\nstatus: experimental\ndescription: Persistance par cle de registre Run CurrentVersion\nlogsource:\n  category: registry_set\n  product: windows\ndetection:\n  selection:\n    EventID: 13\n    TargetUserName: ''\n    TargetObject: HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run\\Updater\n    Details: powershell.exe \"IEX (New-Object Net.WebClient).DownloadString(`\"https://raw.githubusercontent.com/redcanaryco/atomic-...,\n  condition: selection\ntags:\n- attack.t1547.001\nlevel: medium",
+        "secondes": 4.6,
+        "validation": {
+          "yaml_ok": true,
+          "schema_ok": true,
+          "pysigma_ok": true,
+          "subset_ok": true,
+          "issues": []
+        },
+        "tp": 0,
+        "fp": 0,
+        "tn": 2000,
+        "fn": 13,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null,
+        "vues": 8,
+        "vues_trouvees": 0,
+        "jamais_vues": 5,
+        "jamais_vues_trouvees": 0
+      },
+      {
+        "scenario_id": "SC04",
+        "erreur": null,
+        "scored": true,
+        "retrieved": [
+          "1bbf25b9-8038-4154-a50b-118f2a32be27",
+          "7b449a5e-1db5-4dd0-a2dc-4e3a67282538",
+          "c8b00925-926c-47e3-beea-298fd563728e",
+          "8e5c03fa-b7f0-11ea-b242-07e0576828d9"
+        ],
+        "rule_yaml": "title: SigmaForge draft - T1136.001\nid: 5f2d4d23-1234-4567-8901-0123456789ab\nstatus: experimental\ndescription: Creation de compte local Windows (T1136.001)\nlogsource:\n  product: windows\n  service: security\ndetection:\n  selection:\n    EventID: 4720\n    TargetUserName|contains: T1136.001\n    UserWorkstations|contains: '%%1793'\n  condition: selection\ntags:\n- attack.t1136.001\nlevel: medium",
+        "secondes": 4.5,
+        "validation": {
+          "yaml_ok": true,
+          "schema_ok": true,
+          "pysigma_ok": true,
+          "subset_ok": true,
+          "issues": []
+        },
+        "tp": 0,
+        "fp": 0,
+        "tn": 2000,
+        "fn": 13,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null,
+        "vues": 8,
+        "vues_trouvees": 0,
+        "jamais_vues": 5,
+        "jamais_vues_trouvees": 0
+      },
+      {
+        "scenario_id": "SC05",
+        "erreur": null,
+        "scored": true,
+        "retrieved": [
+          "aa35a627-33fb-4d04-a165-d33b4afca3e8",
+          "472159c5-31b9-4f56-b794-b766faa8b0a7",
+          "e5b33f7d-eb93-48b6-9851-09e1e610b6d7",
+          "fa34b441-961a-42fa-a100-ecc28c886725"
+        ],
+        "rule_yaml": "title: SigmaForge draft - T1003.001\nid: 5f2d4d23-1234-4567-8901-0123456789ab\nstatus: experimental\ndescription: Acces memoire au processus LSASS (credential dumping)\nlogsource:\n  category: process_access\n  product: windows\ndetection:\n  selection:\n  - EventID: 10\n  - TargetUserName|contains: lsass\n  - SourceImage|contains: lsass.exe\n  condition: selection\ntags:\n- attack.t1003.001\nlevel: medium",
+        "secondes": 3.6,
+        "validation": {
+          "yaml_ok": true,
+          "schema_ok": true,
+          "pysigma_ok": true,
+          "subset_ok": true,
+          "issues": []
+        },
+        "tp": 14,
+        "fp": 1999,
+        "tn": 0,
+        "fn": 0,
+        "precision": 0.006954793840039742,
+        "recall": 1.0,
+        "f1": 0.013813517513566846,
+        "vues": 8,
+        "vues_trouvees": 8,
+        "jamais_vues": 6,
+        "jamais_vues_trouvees": 6
+      }
+    ],
+    [
+      {
+        "scenario_id": "SC01",
+        "erreur": null,
+        "scored": false,
+        "retrieved": [
+          "e32d4572-9826-4738-b651-95fa63747e8a",
+          "fdb62a13-9a81-4e5c-a38f-ea93a16f6d7c",
+          "fb843269-508c-4b76-8b8d-88679db22ce7",
+          "ca2092a1-c273-4878-9b4b-0d60115bf5ea"
+        ],
+        "rule_yaml": "title: SigmaForge draft - T1059.001\nid: 5f2d4d23-1234-4567-8901-0123456789ab\nstatus: experimental\ndescription: Empire PowerShell launcher avec commande encodee base64\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  selection:\n    CommandLine|contains: \"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" -noP -sta -w 1 -enc\n    CommandLine|contains: \"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" -NoP -NonI -W Hidden\n    CommandLine|contains: \"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" -noP -sta -w 1 -enc\n    CommandLine|contains: \"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\"\n  condition: selection\ntags:\n  - attack.t1059.001\nlevel: medium",
+        "secondes": 6.5,
+        "validation": {
+          "yaml_ok": false,
+          "schema_ok": false,
+          "pysigma_ok": false,
+          "subset_ok": false,
+          "issues": [
+            {
+              "stage": "yaml",
+              "code": "YAML-SYNTAX",
+              "message": "found unknown escape character 'W'",
+              "line": 10
+            }
+          ]
+        }
+      },
+      {
+        "scenario_id": "SC02",
+        "erreur": null,
+        "scored": true,
+        "retrieved": [
+          "89ca78fd-b37c-4310-b3d3-81a023f83936",
+          "81325ce1-be01-4250-944f-b4789644556f",
+          "f91e51c9-f344-4b32-969b-0b6f6b8537d4",
+          "7a02e22e-b885-4404-b38b-1ddc7e65258a"
+        ],
+        "rule_yaml": "title: SigmaForge draft - T1053.005\nid: 5f2d4d23-1234-4567-8901-0123456789ab\nstatus: experimental\ndescription: Creation de tache planifiee de persistance via schtasks.exe\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  selection:\n    CommandLine|contains: /Create\n    Image|contains: schtasks.exe\n  condition: selection\ntags:\n- attack.t1053.005\nlevel: medium",
+        "secondes": 2.7,
+        "validation": {
+          "yaml_ok": true,
+          "schema_ok": true,
+          "pysigma_ok": true,
+          "subset_ok": true,
+          "issues": []
+        },
+        "tp": 13,
+        "fp": 0,
+        "tn": 956,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "vues": 8,
+        "vues_trouvees": 8,
+        "jamais_vues": 5,
+        "jamais_vues_trouvees": 5
+      },
+      {
+        "scenario_id": "SC03",
+        "erreur": null,
+        "scored": true,
+        "retrieved": [
+          "480421f9-417f-4d3b-9552-fd2728443ec8",
+          "b7916c2a-fa2f-4795-9477-32b731f70f11",
+          "02ee49e2-e294-4d0f-9278-f5b3212fc588",
+          "b29aed60-ebd1-442b-9cb5-16a1d0324adb"
+        ],
+        "rule_yaml": "title: SigmaForge draft - T1547.001\nid: 5f2d4d23-1234-4567-8901-0123456789ab\nstatus: experimental\ndescription: Persistance par cle de registre Run CurrentVersion\nlogsource:\n  category: registry_set\n  product: windows\ndetection:\n  selection:\n  - Field|contains: HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run\\Updater\n  - Field|contains: HKU\\S-1-5-21-3125456671-949036322-3048627137-1104\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\Updater\n  - Field|contains: HKU\\S-1-5-21-1043487626-1088152272-4246291469-500\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\RunOnce\\RunScript\n  condition: selection\ntags:\n- attack.t1547.001\nlevel: medium",
+        "secondes": 6.3,
+        "validation": {
+          "yaml_ok": true,
+          "schema_ok": true,
+          "pysigma_ok": true,
+          "subset_ok": true,
+          "issues": []
+        },
+        "tp": 0,
+        "fp": 0,
+        "tn": 2000,
+        "fn": 13,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null,
+        "vues": 8,
+        "vues_trouvees": 0,
+        "jamais_vues": 5,
+        "jamais_vues_trouvees": 0
+      },
+      {
+        "scenario_id": "SC04",
+        "erreur": null,
+        "scored": true,
+        "retrieved": [
+          "1bbf25b9-8038-4154-a50b-118f2a32be27",
+          "7b449a5e-1db5-4dd0-a2dc-4e3a67282538",
+          "c8b00925-926c-47e3-beea-298fd563728e",
+          "8e5c03fa-b7f0-11ea-b242-07e0576828d9"
+        ],
+        "rule_yaml": "title: SigmaForge draft - T1136.001\nid: 5f2d4d23-1234-4567-8901-0123456789ab\nstatus: experimental\ndescription: Creation de compte local Windows (T1136.001)\nlogsource:\n  product: windows\n  service: security\ndetection:\n  selection:\n    EventID: 4720\n    TargetUserName|contains: T1136.001\n    UserWorkstations|contains: '%%1793'\n  condition: selection\ntags:\n- attack.t1136.001\nlevel: medium",
+        "secondes": 2.7,
+        "validation": {
+          "yaml_ok": true,
+          "schema_ok": true,
+          "pysigma_ok": true,
+          "subset_ok": true,
+          "issues": []
+        },
+        "tp": 0,
+        "fp": 0,
+        "tn": 2000,
+        "fn": 13,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null,
+        "vues": 8,
+        "vues_trouvees": 0,
+        "jamais_vues": 5,
+        "jamais_vues_trouvees": 0
+      },
+      {
+        "scenario_id": "SC05",
+        "erreur": null,
+        "scored": true,
+        "retrieved": [
+          "aa35a627-33fb-4d04-a165-d33b4afca3e8",
+          "472159c5-31b9-4f56-b794-b766faa8b0a7",
+          "e5b33f7d-eb93-48b6-9851-09e1e610b6d7",
+          "fa34b441-961a-42fa-a100-ecc28c886725"
+        ],
+        "rule_yaml": "title: SigmaForge draft - T1003.001\nid: 5f2d4d23-1234-4567-8901-0123456789ab\nstatus: experimental\ndescription: Acces memoire au processus LSASS (credential dumping)\nlogsource:\n  category: process_access\n  product: windows\ndetection:\n  selection:\n  - EventID: 10\n  - TargetUserName|contains: lsass\n  - SourceImage|contains: lsass.exe\n  condition: selection\ntags:\n- attack.t1003.001\nlevel: medium",
+        "secondes": 4.4,
+        "validation": {
+          "yaml_ok": true,
+          "schema_ok": true,
+          "pysigma_ok": true,
+          "subset_ok": true,
+          "issues": []
+        },
+        "tp": 14,
+        "fp": 1999,
+        "tn": 0,
+        "fn": 0,
+        "precision": 0.006954793840039742,
+        "recall": 1.0,
+        "f1": 0.013813517513566846,
+        "vues": 8,
+        "vues_trouvees": 8,
+        "jamais_vues": 6,
+        "jamais_vues_trouvees": 6
+      }
+    ],
+    [
+      {
+        "scenario_id": "SC01",
+        "erreur": null,
+        "scored": false,
+        "retrieved": [
+          "e32d4572-9826-4738-b651-95fa63747e8a",
+          "fdb62a13-9a81-4e5c-a38f-ea93a16f6d7c",
+          "fb843269-508c-4b76-8b8d-88679db22ce7",
+          "ca2092a1-c273-4878-9b4b-0d60115bf5ea"
+        ],
+        "rule_yaml": "title: SigmaForge draft - T1059.001\nid: 5f2d4d23-1234-4567-8901-0123456789ab\nstatus: experimental\ndescription: Empire PowerShell launcher avec commande encodee base64\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  selection:\n    CommandLine|contains: \"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" -noP -sta -w 1 -enc\n    CommandLine|contains: \"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" -NoP -NonI -W Hidden\n    CommandLine|contains: \"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" -noP -sta -w 1 -enc\n    CommandLine|contains: \"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\"\n  condition: selection\ntags:\n  - attack.t1059.001\nlevel: medium",
+        "secondes": 7.2,
+        "validation": {
+          "yaml_ok": false,
+          "schema_ok": false,
+          "pysigma_ok": false,
+          "subset_ok": false,
+          "issues": [
+            {
+              "stage": "yaml",
+              "code": "YAML-SYNTAX",
+              "message": "found unknown escape character 'W'",
+              "line": 10
+            }
+          ]
+        }
+      },
+      {
+        "scenario_id": "SC02",
+        "erreur": null,
+        "scored": true,
+        "retrieved": [
+          "89ca78fd-b37c-4310-b3d3-81a023f83936",
+          "81325ce1-be01-4250-944f-b4789644556f",
+          "f91e51c9-f344-4b32-969b-0b6f6b8537d4",
+          "7a02e22e-b885-4404-b38b-1ddc7e65258a"
+        ],
+        "rule_yaml": "title: SigmaForge draft - T1053.005\nid: 5f2d4d23-1234-4567-8901-0123456789ab\nstatus: experimental\ndescription: Creation de tache planifiee de persistance via schtasks.exe\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  selection:\n    CommandLine|contains: /Create\n    Image|contains: schtasks.exe\n  condition: selection\ntags:\n- attack.t1053.005\nlevel: medium",
+        "secondes": 2.7,
+        "validation": {
+          "yaml_ok": true,
+          "schema_ok": true,
+          "pysigma_ok": true,
+          "subset_ok": true,
+          "issues": []
+        },
+        "tp": 13,
+        "fp": 0,
+        "tn": 956,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "vues": 8,
+        "vues_trouvees": 8,
+        "jamais_vues": 5,
+        "jamais_vues_trouvees": 5
+      },
+      {
+        "scenario_id": "SC03",
+        "erreur": null,
+        "scored": true,
+        "retrieved": [
+          "480421f9-417f-4d3b-9552-fd2728443ec8",
+          "b7916c2a-fa2f-4795-9477-32b731f70f11",
+          "02ee49e2-e294-4d0f-9278-f5b3212fc588",
+          "b29aed60-ebd1-442b-9cb5-16a1d0324adb"
+        ],
+        "rule_yaml": "title: SigmaForge draft - T1547.001\nid: 5f2d4d23-1234-4567-8901-0123456789ab\nstatus: experimental\ndescription: Persistance par cle de registre Run CurrentVersion\nlogsource:\n  category: registry_set\n  product: windows\ndetection:\n  selection:\n  - Field|contains: HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run\\Updater\n  - Field|contains: HKU\\S-1-5-21-3125456671-949036322-3048627137-1104\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\Updater\n  - Field|contains: HKU\\S-1-5-21-1043487626-1088152272-4246291469-500\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\RunOnce\\RunScript\n  condition: selection\ntags:\n- attack.t1547.001\nlevel: medium",
+        "secondes": 7.6,
+        "validation": {
+          "yaml_ok": true,
+          "schema_ok": true,
+          "pysigma_ok": true,
+          "subset_ok": true,
+          "issues": []
+        },
+        "tp": 0,
+        "fp": 0,
+        "tn": 2000,
+        "fn": 13,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null,
+        "vues": 8,
+        "vues_trouvees": 0,
+        "jamais_vues": 5,
+        "jamais_vues_trouvees": 0
+      },
+      {
+        "scenario_id": "SC04",
+        "erreur": null,
+        "scored": true,
+        "retrieved": [
+          "1bbf25b9-8038-4154-a50b-118f2a32be27",
+          "7b449a5e-1db5-4dd0-a2dc-4e3a67282538",
+          "c8b00925-926c-47e3-beea-298fd563728e",
+          "8e5c03fa-b7f0-11ea-b242-07e0576828d9"
+        ],
+        "rule_yaml": "title: SigmaForge draft - T1136.001\nid: 5f2d4d23-1234-4567-8901-0123456789ab\nstatus: experimental\ndescription: Creation de compte local Windows (T1136.001)\nlogsource:\n  product: windows\n  service: security\ndetection:\n  selection:\n    EventID: 4720\n    TargetUserName|contains: T1136.001\n    UserWorkstations|contains: '%%1793'\n  condition: selection\ntags:\n- attack.t1136.001\nlevel: medium",
+        "secondes": 2.9,
+        "validation": {
+          "yaml_ok": true,
+          "schema_ok": true,
+          "pysigma_ok": true,
+          "subset_ok": true,
+          "issues": []
+        },
+        "tp": 0,
+        "fp": 0,
+        "tn": 2000,
+        "fn": 13,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null,
+        "vues": 8,
+        "vues_trouvees": 0,
+        "jamais_vues": 5,
+        "jamais_vues_trouvees": 0
+      },
+      {
+        "scenario_id": "SC05",
+        "erreur": null,
+        "scored": true,
+        "retrieved": [
+          "aa35a627-33fb-4d04-a165-d33b4afca3e8",
+          "472159c5-31b9-4f56-b794-b766faa8b0a7",
+          "e5b33f7d-eb93-48b6-9851-09e1e610b6d7",
+          "fa34b441-961a-42fa-a100-ecc28c886725"
+        ],
+        "rule_yaml": "title: SigmaForge draft - T1003.001\nid: 5f2d4d23-1234-4567-8901-0123456789ab\nstatus: experimental\ndescription: Acces memoire au processus LSASS (credential dumping)\nlogsource:\n  category: process_access\n  product: windows\ndetection:\n  selection:\n  - EventID: 10\n  - TargetUserName|contains: lsass\n  - SourceImage|contains: lsass.exe\n  condition: selection\ntags:\n- attack.t1003.001\nlevel: medium",
+        "secondes": 2.9,
+        "validation": {
+          "yaml_ok": true,
+          "schema_ok": true,
+          "pysigma_ok": true,
+          "subset_ok": true,
+          "issues": []
+        },
+        "tp": 14,
+        "fp": 1999,
+        "tn": 0,
+        "fn": 0,
+        "precision": 0.006954793840039742,
+        "recall": 1.0,
+        "f1": 0.013813517513566846,
+        "vues": 8,
+        "vues_trouvees": 8,
+        "jamais_vues": 6,
+        "jamais_vues_trouvees": 6
+      }
+    ]
+  ],
+  "encoder": "all-MiniLM-L6-v2@1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "processeur": "100 % GPU"
+}

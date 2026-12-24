@@ -1,0 +1,30 @@
+SigmaForge AI - mentions de licences des donnees tierces
+
+1. SigmaHQ/sigma (https://github.com/SigmaHQ/sigma)
+   Regles de detection Sigma, utilisees comme corpus de recherche (data/sigmahq/, commit epingle).
+   Licence : Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+   La DRL 1.1 impose de conserver la mention de l'auteur de chaque regle reutilisee ;
+   les regles derivees produites par SigmaForge citent leurs sources dans evidence[].
+
+2. OTRF/Security-Datasets (https://github.com/OTRF/Security-Datasets)
+   Traces d'evenements Sysmon et Windows Security utilisees pour construire les
+   scenarios SC01 a SC05 (data/scenarios/) a partir du commit epingle
+   d9d40ef123d2c87d5d3df28c96bcab4f0faccc87.
+   Licence : MIT (fichier LICENSE du depot) - Copyright (c) 2021 Open Threat Research Forge.
+   Les evenements sont extraits sans modification ; chaque evenement porte sa source
+   (dataset OTRF, zip, ligne) dans le champ source de data/scenarios/SC0*.json.
+   Les zips sources sont telecharges dans data/otrf/ (non versionne) par
+   scripts/fetch_otrf.py et verifies par SHA-256.
+
+3. splunk/attack_data (https://github.com/splunk/attack_data)
+   Traces Sysmon et Security du jeu v2 (SC02, SC03, SC04), commit epingle
+   5950536c6392deaf5332da997ce41c48f4ac4e05. Licence : Apache License 2.0.
+   Modification : champs extraits au format JSON, valeurs inchangees.
+
+4. mdecrevoisier/EVTX-to-MITRE-Attack (https://github.com/mdecrevoisier/EVTX-to-MITRE-Attack)
+   Traces Security du jeu v2 (SC04), commit epingle
+   474856008f037ccd42753f02a631b42690195829. Licence : CC0 1.0.
+
+5. Scripts et code SigmaForge AI
+   Le code du projet est fourni tel quel pour le projet academique EMSI
+   "Detection Engineering avec RAG" (Projet n°11).

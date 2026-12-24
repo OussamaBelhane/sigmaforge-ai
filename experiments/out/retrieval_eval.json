@@ -1,0 +1,1573 @@
+{
+  "created_at": "2026-12-20T12:26:00+00:00",
+  "k": 4,
+  "index": "data/chroma (garde-fou actif, 5 regles cibles exclues)",
+  "encoder": "all-MiniLM-L6-v2@1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "sigmahq_commit": "5ba74f214919cf937f1f1c37ea0044940913eca0",
+  "metric": "Recall@4 = requetes avec >= 1 regle pertinente dans le top 4 / requetes",
+  "hybrid": {
+    "recall_at_k": 0.8,
+    "hits": 16,
+    "n_queries": 20,
+    "mrr": 0.5167,
+    "latency_s": {
+      "max": 0.2509,
+      "p50": 0.0485
+    },
+    "per_query": [
+      {
+        "query_id": "Q01",
+        "technique": "T1059.001",
+        "relevant_indexed": [
+          "ca2092a1-c273-4878-9b4b-0d60115bf5ea",
+          "e32d4572-9826-4738-b651-95fa63747e8a",
+          "36210e0d-5b19-485d-a087-c096088885f0"
+        ],
+        "found": [
+          "ca2092a1-c273-4878-9b4b-0d60115bf5ea"
+        ],
+        "first_rank": 3,
+        "top": [
+          {
+            "rank": 1,
+            "rule_id": "ac175779-025a-4f12-98b0-acdaeb77ea85",
+            "title": "PowerShell Script Run in AppData",
+            "similarity": 0.7491
+          },
+          {
+            "rank": 2,
+            "rule_id": "e6c54d94-498c-4562-a37c-b469d8e9a275",
+            "title": "Suspicious PowerShell Download and Execute Pattern",
+            "similarity": 0.7487
+          },
+          {
+            "rank": 3,
+            "rule_id": "ca2092a1-c273-4878-9b4b-0d60115bf5ea",
+            "title": "Suspicious Encoded PowerShell Command Line",
+            "similarity": 0.7373
+          },
+          {
+            "rank": 4,
+            "rule_id": "754ed792-634f-40ae-b3bc-e0448d33f695",
+            "title": "Suspicious PowerShell Parent Process",
+            "similarity": 0.7314
+          }
+        ]
+      },
+      {
+        "query_id": "Q02",
+        "technique": "T1053.005",
+        "relevant_indexed": [
+          "39019a4e-317f-4ce3-ae63-309a8c6b53c5",
+          "c5c00f49-b3f9-45a6-997e-cfdecc6e1967",
+          "8a8379b8-780b-4dbf-b1e9-31c8d112fefb"
+        ],
+        "found": [],
+        "first_rank": null,
+        "top": [
+          {
+            "rank": 1,
+            "rule_id": "89ca78fd-b37c-4310-b3d3-81a023f83936",
+            "title": "Schtasks Creation Or Modification With SYSTEM Privileges",
+            "similarity": 0.8024
+          },
+          {
+            "rank": 2,
+            "rule_id": "81325ce1-be01-4250-944f-b4789644556f",
+            "title": "Schedule Task Creation From Env Variable Or Potentially Suspicious Path Via Schtasks.EXE",
+            "similarity": 0.7988
+          },
+          {
+            "rank": 3,
+            "rule_id": "f91e51c9-f344-4b32-969b-0b6f6b8537d4",
+            "title": "Renamed Schtasks Execution",
+            "similarity": 0.7927
+          },
+          {
+            "rank": 4,
+            "rule_id": "7a02e22e-b885-4404-b38b-1ddc7e65258a",
+            "title": "Suspicious Schtasks Schedule Type With High Privileges",
+            "similarity": 0.7923
+          }
+        ]
+      },
+      {
+        "query_id": "Q03",
+        "technique": "T1547.001",
+        "relevant_indexed": [
+          "f59c3faf-50f3-464b-9f4c-1b67ab512d99",
+          "b29aed60-ebd1-442b-9cb5-16a1d0324adb"
+        ],
+        "found": [],
+        "first_rank": null,
+        "top": [
+          {
+            "rank": 1,
+            "rule_id": "02ee49e2-e294-4d0f-9278-f5b3212fc588",
+            "title": "New RUN Key Pointing to Suspicious Folder",
+            "similarity": 0.7481
+          },
+          {
+            "rank": 2,
+            "rule_id": "b7916c2a-fa2f-4795-9477-32b731f70f11",
+            "title": "Registry Persistence via Explorer Run Key",
+            "similarity": 0.746
+          },
+          {
+            "rank": 3,
+            "rule_id": "480421f9-417f-4d3b-9552-fd2728443ec8",
+            "title": "Wow6432Node Windows NT CurrentVersion Autorun Keys Modification",
+            "similarity": 0.722
+          },
+          {
+            "rank": 4,
+            "rule_id": "ba226dcf-d390-4642-b9af-b534872f1156",
+            "title": "Windows Event Log Access Tampering Via Registry",
+            "similarity": 0.7208
+          }
+        ]
+      },
+      {
+        "query_id": "Q04",
+        "technique": "T1136.001",
+        "relevant_indexed": [
+          "7b449a5e-1db5-4dd0-a2dc-4e3a67282538"
+        ],
+        "found": [
+          "7b449a5e-1db5-4dd0-a2dc-4e3a67282538"
+        ],
+        "first_rank": 2,
+        "top": [
+          {
+            "rank": 1,
+            "rule_id": "1bbf25b9-8038-4154-a50b-118f2a32be27",
+            "title": "Suspicious Windows ANONYMOUS LOGON Local Account Created",
+            "similarity": 0.7475
+          },
+          {
+            "rank": 2,
+            "rule_id": "7b449a5e-1db5-4dd0-a2dc-4e3a67282538",
+            "title": "Hidden Local User Creation",
+            "similarity": 0.7308
+          },
+          {
+            "rank": 3,
+            "rule_id": "e3c6d245-7b8f-4e2a-c17f-a9d0e5b38f62",
+            "title": "Potentially Suspicious Explicit Credential Local Logon",
+            "similarity": 0.4436
+          },
+          {
+            "rank": 4,
+            "rule_id": "c43c26be-2e87-46c7-8661-284588c5a53e",
+            "title": "A Member Was Added to a Security-Enabled Global Group",
+            "similarity": 0.4392
+          }
+        ]
+      },
+      {
+        "query_id": "Q05",
+        "technique": "T1003.001",
+        "relevant_indexed": [
+          "a18dd26b-6450-46de-8c91-9659150cf088",
+          "9f5c1d59-33be-4e60-bcab-85d2f566effd",
+          "9bd012ee-0dff-44d7-84a0-aa698cfd87a3"
+        ],
+        "found": [
+          "a18dd26b-6450-46de-8c91-9659150cf088"
+        ],
+        "first_rank": 4,
+        "top": [
+          {
+            "rank": 1,
+            "rule_id": "678dfc63-fefb-47a5-a04c-26bcf8cc9f65",
+            "title": "Uncommon GrantedAccess Flags On LSASS",
+            "similarity": 0.7965
+          },
+          {
+            "rank": 2,
+            "rule_id": "472159c5-31b9-4f56-b794-b766faa8b0a7",
+            "title": "Suspicious LSASS Access Via MalSecLogon",
+            "similarity": 0.7945
+          },
+          {
+            "rank": 3,
+            "rule_id": "fa34b441-961a-42fa-a100-ecc28c886725",
+            "title": "LSASS Access From Program In Potentially Suspicious Folder",
+            "similarity": 0.7923
+          },
+          {
+            "rank": 4,
+            "rule_id": "a18dd26b-6450-46de-8c91-9659150cf088",
+            "title": "Potentially Suspicious GrantedAccess Flags On LSASS",
+            "similarity": 0.7816
+          }
+        ]
+      },
+      {
+        "query_id": "Q06",
+        "technique": "T1218.011",
+        "relevant_indexed": [
+          "e593cf51-88db-4ee1-b920-37e89012a3c9",
+          "32b96012-7892-429e-b26c-ac2bf46066ff",
+          "4aa6040b-3f28-44e3-a769-9208e5feb5ec"
+        ],
+        "found": [
+          "e593cf51-88db-4ee1-b920-37e89012a3c9"
+        ],
+        "first_rank": 2,
+        "top": [
+          {
+            "rank": 1,
+            "rule_id": "c3a99af4-35a9-4668-879e-c09aeb4f2bdf",
+            "title": "Rundll32 Execution With Uncommon DLL Extension",
+            "similarity": 0.8164
+          },
+          {
+            "rank": 2,
+            "rule_id": "e593cf51-88db-4ee1-b920-37e89012a3c9",
+            "title": "Potentially Suspicious Rundll32 Activity",
+            "similarity": 0.8132
+          },
+          {
+            "rank": 3,
+            "rule_id": "d7eb979b-c2b5-4a6f-a3a7-c87ce6763819",
+            "title": "Suspicious Control Panel DLL Load",
+            "similarity": 0.8108
+          },
+          {
+            "rank": 4,
+            "rule_id": "731231b9-0b5d-4219-94dd-abb6959aa7ea",
+            "title": "Suspicious Rundll32 Activity Invoking Sys File",
+            "similarity": 0.8092
+          }
+        ]
+      },
+      {
+        "query_id": "Q07",
+        "technique": "T1218.005",
+        "relevant_indexed": [
+          "b98d0db6-511d-45de-ad02-e82a98729620",
+          "67f113fa-e23d-4271-befa-30113b3e08b1",
+          "cc7abbd0-762b-41e3-8a26-57ad50d2eea3",
+          "03cc0c25-389f-4bf8-b48d-11878079f1ca"
+        ],
+        "found": [
+          "03cc0c25-389f-4bf8-b48d-11878079f1ca",
+          "b98d0db6-511d-45de-ad02-e82a98729620",
+          "67f113fa-e23d-4271-befa-30113b3e08b1"
+        ],
+        "first_rank": 1,
+        "top": [
+          {
+            "rank": 1,
+            "rule_id": "03cc0c25-389f-4bf8-b48d-11878079f1ca",
+            "title": "Suspicious MSHTA Child Process",
+            "similarity": 0.82
+          },
+          {
+            "rank": 2,
+            "rule_id": "b98d0db6-511d-45de-ad02-e82a98729620",
+            "title": "Remotely Hosted HTA File Executed Via Mshta.EXE",
+            "similarity": 0.8079
+          },
+          {
+            "rank": 3,
+            "rule_id": "67f113fa-e23d-4271-befa-30113b3e08b1",
+            "title": "Suspicious JavaScript Execution Via Mshta.EXE",
+            "similarity": 0.756
+          },
+          {
+            "rank": 4,
+            "rule_id": "ed5d72a6-f8f4-479d-ba79-02f6a80d7471",
+            "title": "Potential LethalHTA Technique Execution",
+            "similarity": 0.7527
+          }
+        ]
+      },
+      {
+        "query_id": "Q08",
+        "technique": "T1105",
+        "relevant_indexed": [
+          "19b08b1c-861d-4e75-a1ef-ea0c1baf202b",
+          "13e6fe51-d478-4c7e-b0f2-6da9b400a829",
+          "42a5f1e7-9603-4f6d-97ae-3f37d130d794"
+        ],
+        "found": [
+          "13e6fe51-d478-4c7e-b0f2-6da9b400a829",
+          "19b08b1c-861d-4e75-a1ef-ea0c1baf202b",
+          "42a5f1e7-9603-4f6d-97ae-3f37d130d794"
+        ],
+        "first_rank": 1,
+        "top": [
+          {
+            "rank": 1,
+            "rule_id": "13e6fe51-d478-4c7e-b0f2-6da9b400a829",
+            "title": "Suspicious File Downloaded From Direct IP Via Certutil.EXE",
+            "similarity": 0.7544
+          },
+          {
+            "rank": 2,
+            "rule_id": "19b08b1c-861d-4e75-a1ef-ea0c1baf202b",
+            "title": "Suspicious Download Via Certutil.EXE",
+            "similarity": 0.7037
+          },
+          {
+            "rank": 3,
+            "rule_id": "42a5f1e7-9603-4f6d-97ae-3f37d130d794",
+            "title": "Suspicious File Downloaded From File-Sharing Website Via Certutil.EXE",
+            "similarity": 0.6985
+          },
+          {
+            "rank": 4,
+            "rule_id": "b86f6dea-0b2f-41f5-bdcc-a057bd19cd6a",
+            "title": "File Download From IP Based URL Via CertOC.EXE",
+            "similarity": 0.6909
+          }
+        ]
+      },
+      {
+        "query_id": "Q09",
+        "technique": "T1218.010",
+        "relevant_indexed": [
+          "2dd2c217-bf68-437a-b57c-fe9fd01d5de8",
+          "867356ee-9352-41c9-a8f2-1be690d78216",
+          "88a87a10-384b-4ad7-8871-2f9bf9259ce5"
+        ],
+        "found": [],
+        "first_rank": null,
+        "top": [
+          {
+            "rank": 1,
+            "rule_id": "9525dc73-0327-438c-8c04-13c0e037e9da",
+            "title": "Regsvr32 Execution From Potential Suspicious Location",
+            "similarity": 0.7989
+          },
+          {
+            "rank": 2,
+            "rule_id": "ab37a6ec-6068-432b-a64e-2c7bf95b1d22",
+            "title": "Scripting/CommandLine Process Spawned Regsvr32",
+            "similarity": 0.7948
+          },
+          {
+            "rank": 3,
+            "rule_id": "327ff235-94eb-4f06-b9de-aaee571324be",
+            "title": "Regsvr32 Execution From Highly Suspicious Location",
+            "similarity": 0.7865
+          },
+          {
+            "rank": 4,
+            "rule_id": "b236190c-1c61-41e9-84b3-3fe03f6d76b0",
+            "title": "Potential Regsvr32 Commandline Flag Anomaly",
+            "similarity": 0.768
+          }
+        ]
+      },
+      {
+        "query_id": "Q10",
+        "technique": "T1490",
+        "relevant_indexed": [
+          "c947b146-0abc-4c87-9c64-b17e9d7274a2",
+          "639c9081-f482-47d3-a0bd-ddee3d4ecd76"
+        ],
+        "found": [
+          "639c9081-f482-47d3-a0bd-ddee3d4ecd76"
+        ],
+        "first_rank": 4,
+        "top": [
+          {
+            "rank": 1,
+            "rule_id": "41d40bff-377a-43e2-8e1b-2e543069e079",
+            "title": "WannaCry Ransomware Activity",
+            "similarity": 0.7607
+          },
+          {
+            "rank": 2,
+            "rule_id": "29fd07fc-9cfd-4331-b7fd-cc18dfa21052",
+            "title": "Potential Maze Ransomware Activity",
+            "similarity": 0.7374
+          },
+          {
+            "rank": 3,
+            "rule_id": "21ff4ca9-f13a-41ad-b828-0077b2af2e40",
+            "title": "Deletion of Volume Shadow Copies via WMI with PowerShell",
+            "similarity": 0.7126
+          },
+          {
+            "rank": 4,
+            "rule_id": "639c9081-f482-47d3-a0bd-ddee3d4ecd76",
+            "title": "All Backups Deleted Via Wbadmin.EXE",
+            "similarity": 0.7102
+          }
+        ]
+      },
+      {
+        "query_id": "Q11",
+        "technique": "T1543.003",
+        "relevant_indexed": [
+          "85ff530b-261d-48c6-a441-facaa2e81e48",
+          "17a1be64-8d88-40bf-b5ff-a4f7a50ebcc8",
+          "138d3531-8793-4f50-a2cd-f291b2863d78"
+        ],
+        "found": [
+          "17a1be64-8d88-40bf-b5ff-a4f7a50ebcc8",
+          "85ff530b-261d-48c6-a441-facaa2e81e48"
+        ],
+        "first_rank": 2,
+        "top": [
+          {
+            "rank": 1,
+            "rule_id": "431a1fdb-4799-4f3b-91c3-a683b003fc49",
+            "title": "New Kernel Driver Via SC.EXE",
+            "similarity": 0.7036
+          },
+          {
+            "rank": 2,
+            "rule_id": "17a1be64-8d88-40bf-b5ff-a4f7a50ebcc8",
+            "title": "Suspicious New Service Creation",
+            "similarity": 0.6583
+          },
+          {
+            "rank": 3,
+            "rule_id": "85ff530b-261d-48c6-a441-facaa2e81e48",
+            "title": "New Service Creation Using Sc.EXE",
+            "similarity": 0.6552
+          },
+          {
+            "rank": 4,
+            "rule_id": "526be59f-a573-4eea-b5f7-f0973207634d",
+            "title": "Process Creation Attempt via Wmic.EXE",
+            "similarity": 0.385
+          }
+        ]
+      },
+      {
+        "query_id": "Q12",
+        "technique": "T1047",
+        "relevant_indexed": [
+          "526be59f-a573-4eea-b5f7-f0973207634d",
+          "51cbac1e-eee3-4a90-b1b7-358efb81fa0a"
+        ],
+        "found": [
+          "526be59f-a573-4eea-b5f7-f0973207634d"
+        ],
+        "first_rank": 1,
+        "top": [
+          {
+            "rank": 1,
+            "rule_id": "526be59f-a573-4eea-b5f7-f0973207634d",
+            "title": "Process Creation Attempt via Wmic.EXE",
+            "similarity": 0.8304
+          },
+          {
+            "rank": 2,
+            "rule_id": "3c89a1e8-0fba-449e-8f1b-8409d6267ec8",
+            "title": "Suspicious Process Created Via Wmic.EXE",
+            "similarity": 0.811
+          },
+          {
+            "rank": 3,
+            "rule_id": "221b251a-357a-49a9-920a-271802777cc0",
+            "title": "Potential Process Reconnaissance via Wmic.EXE",
+            "similarity": 0.8105
+          },
+          {
+            "rank": 4,
+            "rule_id": "49d9671b-0a0a-4c09-8280-d215bfd30662",
+            "title": "Application Termination Attempt via Wmic.EXE",
+            "similarity": 0.7904
+          }
+        ]
+      },
+      {
+        "query_id": "Q13",
+        "technique": "T1685",
+        "relevant_indexed": [
+          "0eb46774-f1ab-4a74-8238-1155855f2263",
+          "e1aa95de-610a-427d-b9e7-9b46cfafbe6a",
+          "93d298a1-d28f-47f1-a468-d971e7796679"
+        ],
+        "found": [
+          "0eb46774-f1ab-4a74-8238-1155855f2263"
+        ],
+        "first_rank": 3,
+        "top": [
+          {
+            "rank": 1,
+            "rule_id": "bf9e1387-b040-4393-9851-1598f8ecfae9",
+            "title": "Disable Exploit Guard Network Protection on Windows Defender",
+            "similarity": 0.8283
+          },
+          {
+            "rank": 2,
+            "rule_id": "a982fc9c-6333-4ffb-a51d-addb04e8b529",
+            "title": "Windows Defender Exclusions Added - Registry",
+            "similarity": 0.8236
+          },
+          {
+            "rank": 3,
+            "rule_id": "0eb46774-f1ab-4a74-8238-1155855f2263",
+            "title": "Disable Windows Defender Functionalities Via Registry Keys",
+            "similarity": 0.799
+          },
+          {
+            "rank": 4,
+            "rule_id": "9991c683-05aa-47b7-a865-df14dc4b9dc4",
+            "title": "Potential HackTool - Defendnot Security Center AV Registry Modification",
+            "similarity": 0.7905
+          }
+        ]
+      },
+      {
+        "query_id": "Q14",
+        "technique": "T1003.002",
+        "relevant_indexed": [
+          "fd877b94-9bb5-4191-bb25-d79cbd93c167",
+          "1af57a4b-460a-4738-9034-db68b880c665",
+          "e7be6119-fc37-43f0-ad4f-1f3f99be2f9f"
+        ],
+        "found": [
+          "fd877b94-9bb5-4191-bb25-d79cbd93c167",
+          "1af57a4b-460a-4738-9034-db68b880c665"
+        ],
+        "first_rank": 1,
+        "top": [
+          {
+            "rank": 1,
+            "rule_id": "fd877b94-9bb5-4191-bb25-d79cbd93c167",
+            "title": "Dumping of Sensitive Hives Via Reg.EXE",
+            "similarity": 0.7497
+          },
+          {
+            "rank": 2,
+            "rule_id": "a642964e-bead-4bed-8910-1bb4d63e3b4d",
+            "title": "HackTool - Mimikatz Execution",
+            "similarity": 0.7119
+          },
+          {
+            "rank": 3,
+            "rule_id": "1af57a4b-460a-4738-9034-db68b880c665",
+            "title": "PowerShell SAM Copy",
+            "similarity": 0.7056
+          },
+          {
+            "rank": 4,
+            "rule_id": "2f869d59-7f6a-4931-992c-cce556ff2d53",
+            "title": "Potential Adplus.EXE Abuse",
+            "similarity": 0.5566
+          }
+        ]
+      },
+      {
+        "query_id": "Q15",
+        "technique": "T1574.001",
+        "relevant_indexed": [
+          "552b6b65-df37-4d3e-a258-f2fc4771ae54",
+          "6360757a-d460-456c-8b13-74cf0e60cceb",
+          "9ca2bf31-0570-44d8-a543-534c47c33ed7"
+        ],
+        "found": [
+          "6360757a-d460-456c-8b13-74cf0e60cceb"
+        ],
+        "first_rank": 1,
+        "top": [
+          {
+            "rank": 1,
+            "rule_id": "6360757a-d460-456c-8b13-74cf0e60cceb",
+            "title": "Potential DLL Sideloading Via comctl32.dll",
+            "similarity": 0.8395
+          },
+          {
+            "rank": 2,
+            "rule_id": "6414b5cd-b19d-447e-bb5e-9f03940b5784",
+            "title": "Potential DLL Sideloading Of DBGHELP.DLL",
+            "similarity": 0.8394
+          },
+          {
+            "rank": 3,
+            "rule_id": "9313dc13-d04c-46d8-af4a-a930cc55d93b",
+            "title": "Potential DLL Sideloading Via VMware Xfer",
+            "similarity": 0.831
+          },
+          {
+            "rank": 4,
+            "rule_id": "273a8dd8-3742-4302-bcc7-7df5a80fe425",
+            "title": "VMMap Unsigned Dbghelp.DLL Potential Sideloading",
+            "similarity": 0.8309
+          }
+        ]
+      },
+      {
+        "query_id": "Q16",
+        "technique": "T1197",
+        "relevant_indexed": [
+          "d059842b-6b9d-4ed1-b5c3-5b89143c6ede",
+          "99c840f2-2012-46fd-9141-c761987550ef",
+          "2ddef153-167b-4e89-86b6-757a9e65dcac"
+        ],
+        "found": [
+          "2ddef153-167b-4e89-86b6-757a9e65dcac",
+          "99c840f2-2012-46fd-9141-c761987550ef"
+        ],
+        "first_rank": 3,
+        "top": [
+          {
+            "rank": 1,
+            "rule_id": "5b80a791-ad9b-4b75-bcc1-ad4e1e89c200",
+            "title": "File With Suspicious Extension Downloaded Via Bitsadmin",
+            "similarity": 0.7217
+          },
+          {
+            "rank": 2,
+            "rule_id": "8518ed3d-f7c9-4601-a26c-f361a4256a0c",
+            "title": "Suspicious Download From File-Sharing Website Via Bitsadmin",
+            "similarity": 0.7162
+          },
+          {
+            "rank": 3,
+            "rule_id": "2ddef153-167b-4e89-86b6-757a9e65dcac",
+            "title": "File Download Via Bitsadmin To A Suspicious Target Folder",
+            "similarity": 0.7062
+          },
+          {
+            "rank": 4,
+            "rule_id": "99c840f2-2012-46fd-9141-c761987550ef",
+            "title": "Suspicious Download From Direct IP Via Bitsadmin",
+            "similarity": 0.6842
+          }
+        ]
+      },
+      {
+        "query_id": "Q17",
+        "technique": "T1055",
+        "relevant_indexed": [
+          "02d1d718-dd13-41af-989d-ea85c7fab93f",
+          "66d31e5f-52d6-40a4-9615-002d3789a119",
+          "a9d4d3fa-8fc0-41bc-80b1-30b9fda79d6f"
+        ],
+        "found": [
+          "02d1d718-dd13-41af-989d-ea85c7fab93f",
+          "66d31e5f-52d6-40a4-9615-002d3789a119",
+          "a9d4d3fa-8fc0-41bc-80b1-30b9fda79d6f"
+        ],
+        "first_rank": 1,
+        "top": [
+          {
+            "rank": 1,
+            "rule_id": "02d1d718-dd13-41af-989d-ea85c7fab93f",
+            "title": "Rare Remote Thread Creation By Uncommon Source Image",
+            "similarity": 0.7927
+          },
+          {
+            "rank": 2,
+            "rule_id": "66d31e5f-52d6-40a4-9615-002d3789a119",
+            "title": "Remote Thread Creation By Uncommon Source Image",
+            "similarity": 0.7766
+          },
+          {
+            "rank": 3,
+            "rule_id": "a9d4d3fa-8fc0-41bc-80b1-30b9fda79d6f",
+            "title": "Remote Thread Created In Shell Application",
+            "similarity": 0.7669
+          },
+          {
+            "rank": 4,
+            "rule_id": "a1a144b7-5c9b-4853-a559-2172be8d4a03",
+            "title": "Remote Thread Creation In Uncommon Target Image",
+            "similarity": 0.6162
+          }
+        ]
+      },
+      {
+        "query_id": "Q18",
+        "technique": "T1087.002",
+        "relevant_indexed": [
+          "d95de845-b83c-4a9a-8a6a-4fc802ebf6c0",
+          "455b9d50-15a1-4b99-853f-8d37655a4c1b",
+          "514e7e3e-b3b4-4a67-af60-be20f139198b"
+        ],
+        "found": [],
+        "first_rank": null,
+        "top": [
+          {
+            "rank": 1,
+            "rule_id": "183e7ea8-ac4b-4c23-9aec-b3dac4e401ac",
+            "title": "Net.EXE Execution",
+            "similarity": 0.7408
+          },
+          {
+            "rank": 2,
+            "rule_id": "e6313acd-208c-44fc-a0ff-db85d572e90e",
+            "title": "Network Reconnaissance Activity",
+            "similarity": 0.6363
+          },
+          {
+            "rank": 3,
+            "rule_id": "221b251a-357a-49a9-920a-271802777cc0",
+            "title": "Potential Process Reconnaissance via Wmic.EXE",
+            "similarity": 0.4695
+          },
+          {
+            "rank": 4,
+            "rule_id": "efdd8dd5-cee8-4e59-9390-7d4d5e4dd6f6",
+            "title": "Suspicious Program Names",
+            "similarity": 0.4659
+          }
+        ]
+      },
+      {
+        "query_id": "Q19",
+        "technique": "T1548.002",
+        "relevant_indexed": [
+          "46dd5308-4572-4d12-aa43-8938f0184d4f",
+          "9e8894c0-0ae0-11ef-9d85-1f2942bec57c",
+          "5b872a46-3b90-45c1-8419-f675db8053aa"
+        ],
+        "found": [
+          "5b872a46-3b90-45c1-8419-f675db8053aa"
+        ],
+        "first_rank": 3,
+        "top": [
+          {
+            "rank": 1,
+            "rule_id": "6597be7b-ac61-4ac8-bef4-d3ec88174853",
+            "title": "UAC Bypass Abusing Winsat Path Parsing - Registry",
+            "similarity": 0.7534
+          },
+          {
+            "rank": 2,
+            "rule_id": "6ea3bf32-9680-422d-9f50-e90716b12a66",
+            "title": "UAC Bypass Via Wsreset",
+            "similarity": 0.7327
+          },
+          {
+            "rank": 3,
+            "rule_id": "5b872a46-3b90-45c1-8419-f675db8053aa",
+            "title": "UAC Bypass via Sdclt",
+            "similarity": 0.7211
+          },
+          {
+            "rank": 4,
+            "rule_id": "48437c39-9e5f-47fb-af95-3d663c3f2919",
+            "title": "UAC Disabled",
+            "similarity": 0.7115
+          }
+        ]
+      },
+      {
+        "query_id": "Q20",
+        "technique": "T1569.002",
+        "relevant_indexed": [
+          "d08a2711-ee8b-4323-bdec-b7d85e892b31",
+          "2a072a96-a086-49fa-bcb5-15cc5a619093"
+        ],
+        "found": [
+          "d08a2711-ee8b-4323-bdec-b7d85e892b31"
+        ],
+        "first_rank": 1,
+        "top": [
+          {
+            "rank": 1,
+            "rule_id": "d08a2711-ee8b-4323-bdec-b7d85e892b31",
+            "title": "PUA - CsExec Execution",
+            "similarity": 0.7431
+          },
+          {
+            "rank": 2,
+            "rule_id": "730fc21b-eaff-474b-ad23-90fd265d4988",
+            "title": "Psexec Execution",
+            "similarity": 0.6263
+          },
+          {
+            "rank": 3,
+            "rule_id": "fdfcbd78-48f1-4a4b-90ac-d82241e368c5",
+            "title": "PsExec Service Execution",
+            "similarity": 0.5141
+          },
+          {
+            "rank": 4,
+            "rule_id": "8834e2f7-6b4b-4f09-8906-d2276470ee23",
+            "title": "PsExec/PAExec Escalation to LOCAL SYSTEM",
+            "similarity": 0.5041
+          }
+        ]
+      }
+    ]
+  },
+  "filter_vector": {
+    "recall_at_k": 0.5,
+    "hits": 10,
+    "n_queries": 20,
+    "mrr": 0.3583,
+    "latency_s": {
+      "max": 0.0776,
+      "p50": 0.0467
+    }
+  },
+  "vector_only": {
+    "recall_at_k": 0.35,
+    "hits": 7,
+    "n_queries": 20,
+    "mrr": 0.3125,
+    "latency_s": {
+      "max": 0.0419,
+      "p50": 0.0338
+    }
+  },
+  "delta_recall_hybrid_minus_filter_vector": 0.3,
+  "delta_recall_filter_vector_minus_vector": 0.15,
+  "delta_recall_hybrid_minus_vector": 0.45,
+  "vector_only_per_query": [
+    {
+      "query_id": "Q01",
+      "technique": "T1059.001",
+      "relevant_indexed": [
+        "ca2092a1-c273-4878-9b4b-0d60115bf5ea",
+        "e32d4572-9826-4738-b651-95fa63747e8a",
+        "36210e0d-5b19-485d-a087-c096088885f0"
+      ],
+      "found": [],
+      "first_rank": null,
+      "top": [
+        {
+          "rank": 1,
+          "rule_id": "0b0cd537-fc77-4e6e-a973-e53495c1083d",
+          "title": "Renamed Office Binary Execution",
+          "similarity": 0.7585
+        },
+        {
+          "rank": 2,
+          "rule_id": "438025f9-5856-4663-83f7-52f878a70a50",
+          "title": "Suspicious Microsoft Office Child Process",
+          "similarity": 0.6884
+        },
+        {
+          "rank": 3,
+          "rule_id": "69483748-1525-4a6c-95ca-90dc8d431b68",
+          "title": "Suspicious Microsoft Office Child Process - MacOS",
+          "similarity": 0.6616
+        },
+        {
+          "rank": 4,
+          "rule_id": "aa3a6f94-890e-4e22-b634-ffdfd54792cc",
+          "title": "Suspicious Binary In User Directory Spawned From Office Application",
+          "similarity": 0.6498
+        }
+      ]
+    },
+    {
+      "query_id": "Q02",
+      "technique": "T1053.005",
+      "relevant_indexed": [
+        "39019a4e-317f-4ce3-ae63-309a8c6b53c5",
+        "c5c00f49-b3f9-45a6-997e-cfdecc6e1967",
+        "8a8379b8-780b-4dbf-b1e9-31c8d112fefb"
+      ],
+      "found": [],
+      "first_rank": null,
+      "top": [
+        {
+          "rank": 1,
+          "rule_id": "89ca78fd-b37c-4310-b3d3-81a023f83936",
+          "title": "Schtasks Creation Or Modification With SYSTEM Privileges",
+          "similarity": 0.7178
+        },
+        {
+          "rank": 2,
+          "rule_id": "81325ce1-be01-4250-944f-b4789644556f",
+          "title": "Schedule Task Creation From Env Variable Or Potentially Suspicious Path Via Schtasks.EXE",
+          "similarity": 0.7125
+        },
+        {
+          "rank": 3,
+          "rule_id": "f91e51c9-f344-4b32-969b-0b6f6b8537d4",
+          "title": "Renamed Schtasks Execution",
+          "similarity": 0.7039
+        },
+        {
+          "rank": 4,
+          "rule_id": "7a02e22e-b885-4404-b38b-1ddc7e65258a",
+          "title": "Suspicious Schtasks Schedule Type With High Privileges",
+          "similarity": 0.7032
+        }
+      ]
+    },
+    {
+      "query_id": "Q03",
+      "technique": "T1547.001",
+      "relevant_indexed": [
+        "f59c3faf-50f3-464b-9f4c-1b67ab512d99",
+        "b29aed60-ebd1-442b-9cb5-16a1d0324adb"
+      ],
+      "found": [],
+      "first_rank": null,
+      "top": [
+        {
+          "rank": 1,
+          "rule_id": "275641a5-a492-45e2-a817-7c81e9d9d3e9",
+          "title": "Add DisallowRun Execution to Registry",
+          "similarity": 0.6917
+        },
+        {
+          "rank": 2,
+          "rule_id": "b2ddd389-f676-4ac4-845a-e00781a48e5f",
+          "title": "Using SettingSyncHost.exe as LOLBin",
+          "similarity": 0.6821
+        },
+        {
+          "rank": 3,
+          "rule_id": "fe20dda1-6f37-4379-bbe0-a98d400cae90",
+          "title": "Potential Persistence Via Scrobj.dll COM Hijacking",
+          "similarity": 0.68
+        },
+        {
+          "rank": 4,
+          "rule_id": "07743f65-7ec9-404a-a519-913db7118a8d",
+          "title": "COM Hijack via Sdclt",
+          "similarity": 0.6787
+        }
+      ]
+    },
+    {
+      "query_id": "Q04",
+      "technique": "T1136.001",
+      "relevant_indexed": [
+        "7b449a5e-1db5-4dd0-a2dc-4e3a67282538"
+      ],
+      "found": [],
+      "first_rank": null,
+      "top": [
+        {
+          "rank": 1,
+          "rule_id": "07a99744-56ac-40d2-97b7-2095967b0e03",
+          "title": "Potential Privilege Escalation Attempt Via .Exe.Local Technique",
+          "similarity": 0.6796
+        },
+        {
+          "rank": 2,
+          "rule_id": "cc36992a-4671-4f21-a91d-6c2b72a2edf5",
+          "title": "Suspicious Eventlog Clearing or Configuration Change Activity",
+          "similarity": 0.6604
+        },
+        {
+          "rank": 3,
+          "rule_id": "b2ddd389-f676-4ac4-845a-e00781a48e5f",
+          "title": "Using SettingSyncHost.exe as LOLBin",
+          "similarity": 0.6571
+        },
+        {
+          "rank": 4,
+          "rule_id": "d6a9b252-c666-4de6-8806-5561bbbd3bdc",
+          "title": "Wdigest Enable UseLogonCredential",
+          "similarity": 0.6557
+        }
+      ]
+    },
+    {
+      "query_id": "Q05",
+      "technique": "T1003.001",
+      "relevant_indexed": [
+        "a18dd26b-6450-46de-8c91-9659150cf088",
+        "9f5c1d59-33be-4e60-bcab-85d2f566effd",
+        "9bd012ee-0dff-44d7-84a0-aa698cfd87a3"
+      ],
+      "found": [],
+      "first_rank": null,
+      "top": [
+        {
+          "rank": 1,
+          "rule_id": "a0a278fe-2c0e-4de2-ac3c-c68b08a9ba98",
+          "title": "LSASS Access Detected via Attack Surface Reduction",
+          "similarity": 0.7715
+        },
+        {
+          "rank": 2,
+          "rule_id": "678dfc63-fefb-47a5-a04c-26bcf8cc9f65",
+          "title": "Uncommon GrantedAccess Flags On LSASS",
+          "similarity": 0.7092
+        },
+        {
+          "rank": 3,
+          "rule_id": "472159c5-31b9-4f56-b794-b766faa8b0a7",
+          "title": "Suspicious LSASS Access Via MalSecLogon",
+          "similarity": 0.7065
+        },
+        {
+          "rank": 4,
+          "rule_id": "4a1b6da0-d94f-4fc3-98fc-2d9cb9e5ee76",
+          "title": "Potentially Suspicious AccessMask Requested From LSASS",
+          "similarity": 0.7056
+        }
+      ]
+    },
+    {
+      "query_id": "Q06",
+      "technique": "T1218.011",
+      "relevant_indexed": [
+        "e593cf51-88db-4ee1-b920-37e89012a3c9",
+        "32b96012-7892-429e-b26c-ac2bf46066ff",
+        "4aa6040b-3f28-44e3-a769-9208e5feb5ec"
+      ],
+      "found": [
+        "e593cf51-88db-4ee1-b920-37e89012a3c9"
+      ],
+      "first_rank": 4,
+      "top": [
+        {
+          "rank": 1,
+          "rule_id": "9248c7e1-2bf3-4661-a22c-600a8040b446",
+          "title": "Potential Rundll32 Execution With DLL Stored In ADS",
+          "similarity": 0.7513
+        },
+        {
+          "rank": 2,
+          "rule_id": "2569ed8c-1147-498a-9b8c-2ad3656b10ed",
+          "title": "Potential Renamed Rundll32 Execution",
+          "similarity": 0.7445
+        },
+        {
+          "rank": 3,
+          "rule_id": "c3a99af4-35a9-4668-879e-c09aeb4f2bdf",
+          "title": "Rundll32 Execution With Uncommon DLL Extension",
+          "similarity": 0.7377
+        },
+        {
+          "rank": 4,
+          "rule_id": "e593cf51-88db-4ee1-b920-37e89012a3c9",
+          "title": "Potentially Suspicious Rundll32 Activity",
+          "similarity": 0.7331
+        }
+      ]
+    },
+    {
+      "query_id": "Q07",
+      "technique": "T1218.005",
+      "relevant_indexed": [
+        "b98d0db6-511d-45de-ad02-e82a98729620",
+        "67f113fa-e23d-4271-befa-30113b3e08b1",
+        "cc7abbd0-762b-41e3-8a26-57ad50d2eea3",
+        "03cc0c25-389f-4bf8-b48d-11878079f1ca"
+      ],
+      "found": [
+        "03cc0c25-389f-4bf8-b48d-11878079f1ca",
+        "b98d0db6-511d-45de-ad02-e82a98729620"
+      ],
+      "first_rank": 1,
+      "top": [
+        {
+          "rank": 1,
+          "rule_id": "03cc0c25-389f-4bf8-b48d-11878079f1ca",
+          "title": "Suspicious MSHTA Child Process",
+          "similarity": 0.7429
+        },
+        {
+          "rank": 2,
+          "rule_id": "b98d0db6-511d-45de-ad02-e82a98729620",
+          "title": "Remotely Hosted HTA File Executed Via Mshta.EXE",
+          "similarity": 0.7256
+        },
+        {
+          "rank": 3,
+          "rule_id": "e32f92d1-523e-49c3-9374-bdb13b46a3ba",
+          "title": "Suspicious Mshta.EXE Execution Patterns",
+          "similarity": 0.7025
+        },
+        {
+          "rank": 4,
+          "rule_id": "526be59f-a573-4eea-b5f7-f0973207634d",
+          "title": "Process Creation Attempt via Wmic.EXE",
+          "similarity": 0.6693
+        }
+      ]
+    },
+    {
+      "query_id": "Q08",
+      "technique": "T1105",
+      "relevant_indexed": [
+        "19b08b1c-861d-4e75-a1ef-ea0c1baf202b",
+        "13e6fe51-d478-4c7e-b0f2-6da9b400a829",
+        "42a5f1e7-9603-4f6d-97ae-3f37d130d794"
+      ],
+      "found": [
+        "13e6fe51-d478-4c7e-b0f2-6da9b400a829"
+      ],
+      "first_rank": 1,
+      "top": [
+        {
+          "rank": 1,
+          "rule_id": "13e6fe51-d478-4c7e-b0f2-6da9b400a829",
+          "title": "Suspicious File Downloaded From Direct IP Via Certutil.EXE",
+          "similarity": 0.6492
+        },
+        {
+          "rank": 2,
+          "rule_id": "0dba975d-a193-4ed1-a067-424df57570d1",
+          "title": "Uncommon Network Connection Initiated By Certutil.EXE",
+          "similarity": 0.6366
+        },
+        {
+          "rank": 3,
+          "rule_id": "7b434893-c57d-4f41-908d-6a17bf1ae98f",
+          "title": "Network Connection Initiated From Process Located In Potentially Suspicious Or Uncommon Location",
+          "similarity": 0.5876
+        },
+        {
+          "rank": 4,
+          "rule_id": "c8e35e96-19ce-4f16-aeb6-fd5588dc5365",
+          "title": "Suspicious Named Error",
+          "similarity": 0.5827
+        }
+      ]
+    },
+    {
+      "query_id": "Q09",
+      "technique": "T1218.010",
+      "relevant_indexed": [
+        "2dd2c217-bf68-437a-b57c-fe9fd01d5de8",
+        "867356ee-9352-41c9-a8f2-1be690d78216",
+        "88a87a10-384b-4ad7-8871-2f9bf9259ce5"
+      ],
+      "found": [],
+      "first_rank": null,
+      "top": [
+        {
+          "rank": 1,
+          "rule_id": "9525dc73-0327-438c-8c04-13c0e037e9da",
+          "title": "Regsvr32 Execution From Potential Suspicious Location",
+          "similarity": 0.7127
+        },
+        {
+          "rank": 2,
+          "rule_id": "ab37a6ec-6068-432b-a64e-2c7bf95b1d22",
+          "title": "Scripting/CommandLine Process Spawned Regsvr32",
+          "similarity": 0.7068
+        },
+        {
+          "rank": 3,
+          "rule_id": "327ff235-94eb-4f06-b9de-aaee571324be",
+          "title": "Regsvr32 Execution From Highly Suspicious Location",
+          "similarity": 0.695
+        },
+        {
+          "rank": 4,
+          "rule_id": "b236190c-1c61-41e9-84b3-3fe03f6d76b0",
+          "title": "Potential Regsvr32 Commandline Flag Anomaly",
+          "similarity": 0.6686
+        }
+      ]
+    },
+    {
+      "query_id": "Q10",
+      "technique": "T1490",
+      "relevant_indexed": [
+        "c947b146-0abc-4c87-9c64-b17e9d7274a2",
+        "639c9081-f482-47d3-a0bd-ddee3d4ecd76"
+      ],
+      "found": [],
+      "first_rank": null,
+      "top": [
+        {
+          "rank": 1,
+          "rule_id": "5325945e-f1f0-406e-97b8-65104d393fff",
+          "title": "Potential Snatch Ransomware Activity",
+          "similarity": 0.6919
+        },
+        {
+          "rank": 2,
+          "rule_id": "999e8307-a775-4d5f-addc-4855632335be",
+          "title": "Potential BlackByte Ransomware Activity",
+          "similarity": 0.6629
+        },
+        {
+          "rank": 3,
+          "rule_id": "79aeeb41-8156-4fac-a0cd-076495ab82a1",
+          "title": "NotPetya Ransomware Activity",
+          "similarity": 0.6586
+        },
+        {
+          "rank": 4,
+          "rule_id": "41d40bff-377a-43e2-8e1b-2e543069e079",
+          "title": "WannaCry Ransomware Activity",
+          "similarity": 0.6582
+        }
+      ]
+    },
+    {
+      "query_id": "Q11",
+      "technique": "T1543.003",
+      "relevant_indexed": [
+        "85ff530b-261d-48c6-a441-facaa2e81e48",
+        "17a1be64-8d88-40bf-b5ff-a4f7a50ebcc8",
+        "138d3531-8793-4f50-a2cd-f291b2863d78"
+      ],
+      "found": [],
+      "first_rank": null,
+      "top": [
+        {
+          "rank": 1,
+          "rule_id": "431a1fdb-4799-4f3b-91c3-a683b003fc49",
+          "title": "New Kernel Driver Via SC.EXE",
+          "similarity": 0.5766
+        },
+        {
+          "rank": 2,
+          "rule_id": "526be59f-a573-4eea-b5f7-f0973207634d",
+          "title": "Process Creation Attempt via Wmic.EXE",
+          "similarity": 0.55
+        },
+        {
+          "rank": 3,
+          "rule_id": "5e95028c-5229-4214-afae-d653d573d0ec",
+          "title": "Security Service Disabled Via Reg.EXE",
+          "similarity": 0.5349
+        },
+        {
+          "rank": 4,
+          "rule_id": "6a5f68d1-c4b5-46b9-94ee-5324892ea939",
+          "title": "Uninstall Sysinternals Sysmon",
+          "similarity": 0.5337
+        }
+      ]
+    },
+    {
+      "query_id": "Q12",
+      "technique": "T1047",
+      "relevant_indexed": [
+        "526be59f-a573-4eea-b5f7-f0973207634d",
+        "51cbac1e-eee3-4a90-b1b7-358efb81fa0a"
+      ],
+      "found": [
+        "526be59f-a573-4eea-b5f7-f0973207634d"
+      ],
+      "first_rank": 1,
+      "top": [
+        {
+          "rank": 1,
+          "rule_id": "526be59f-a573-4eea-b5f7-f0973207634d",
+          "title": "Process Creation Attempt via Wmic.EXE",
+          "similarity": 0.7577
+        },
+        {
+          "rank": 2,
+          "rule_id": "3c89a1e8-0fba-449e-8f1b-8409d6267ec8",
+          "title": "Suspicious Process Created Via Wmic.EXE",
+          "similarity": 0.73
+        },
+        {
+          "rank": 3,
+          "rule_id": "221b251a-357a-49a9-920a-271802777cc0",
+          "title": "Potential Process Reconnaissance via Wmic.EXE",
+          "similarity": 0.7294
+        },
+        {
+          "rank": 4,
+          "rule_id": "49d9671b-0a0a-4c09-8280-d215bfd30662",
+          "title": "Application Termination Attempt via Wmic.EXE",
+          "similarity": 0.7006
+        }
+      ]
+    },
+    {
+      "query_id": "Q13",
+      "technique": "T1685",
+      "relevant_indexed": [
+        "0eb46774-f1ab-4a74-8238-1155855f2263",
+        "e1aa95de-610a-427d-b9e7-9b46cfafbe6a",
+        "93d298a1-d28f-47f1-a468-d971e7796679"
+      ],
+      "found": [],
+      "first_rank": null,
+      "top": [
+        {
+          "rank": 1,
+          "rule_id": "bf9e1387-b040-4393-9851-1598f8ecfae9",
+          "title": "Disable Exploit Guard Network Protection on Windows Defender",
+          "similarity": 0.7547
+        },
+        {
+          "rank": 2,
+          "rule_id": "a982fc9c-6333-4ffb-a51d-addb04e8b529",
+          "title": "Windows Defender Exclusions Added - Registry",
+          "similarity": 0.7479
+        },
+        {
+          "rank": 3,
+          "rule_id": "5e95028c-5229-4214-afae-d653d573d0ec",
+          "title": "Security Service Disabled Via Reg.EXE",
+          "similarity": 0.7473
+        },
+        {
+          "rank": 4,
+          "rule_id": "a1b2c3d4-e5f6-a7b8-c9d0-e1f2a3b4c5d6",
+          "title": "Disabling Windows Defender WMI Autologger Session via Reg.exe",
+          "similarity": 0.7187
+        }
+      ]
+    },
+    {
+      "query_id": "Q14",
+      "technique": "T1003.002",
+      "relevant_indexed": [
+        "fd877b94-9bb5-4191-bb25-d79cbd93c167",
+        "1af57a4b-460a-4738-9034-db68b880c665",
+        "e7be6119-fc37-43f0-ad4f-1f3f99be2f9f"
+      ],
+      "found": [
+        "fd877b94-9bb5-4191-bb25-d79cbd93c167"
+      ],
+      "first_rank": 1,
+      "top": [
+        {
+          "rank": 1,
+          "rule_id": "fd877b94-9bb5-4191-bb25-d79cbd93c167",
+          "title": "Dumping of Sensitive Hives Via Reg.EXE",
+          "similarity": 0.6425
+        },
+        {
+          "rank": 2,
+          "rule_id": "4e87b8e2-2ee9-4b2a-a715-4727d297ece0",
+          "title": "Potential SAM Database Dump",
+          "similarity": 0.6247
+        },
+        {
+          "rank": 3,
+          "rule_id": "b655a06a-31c0-477a-95c2-3726b83d649d",
+          "title": "Suspicious Userinit Child Process",
+          "similarity": 0.6065
+        },
+        {
+          "rank": 4,
+          "rule_id": "a642964e-bead-4bed-8910-1bb4d63e3b4d",
+          "title": "HackTool - Mimikatz Execution",
+          "similarity": 0.5884
+        }
+      ]
+    },
+    {
+      "query_id": "Q15",
+      "technique": "T1574.001",
+      "relevant_indexed": [
+        "552b6b65-df37-4d3e-a258-f2fc4771ae54",
+        "6360757a-d460-456c-8b13-74cf0e60cceb",
+        "9ca2bf31-0570-44d8-a543-534c47c33ed7"
+      ],
+      "found": [
+        "6360757a-d460-456c-8b13-74cf0e60cceb"
+      ],
+      "first_rank": 1,
+      "top": [
+        {
+          "rank": 1,
+          "rule_id": "6360757a-d460-456c-8b13-74cf0e60cceb",
+          "title": "Potential DLL Sideloading Via comctl32.dll",
+          "similarity": 0.7707
+        },
+        {
+          "rank": 2,
+          "rule_id": "6414b5cd-b19d-447e-bb5e-9f03940b5784",
+          "title": "Potential DLL Sideloading Of DBGHELP.DLL",
+          "similarity": 0.7706
+        },
+        {
+          "rank": 3,
+          "rule_id": "799a5f48-0ac1-4e0f-9152-71d137d48c2a",
+          "title": "Abusable DLL Potential Sideloading From Suspicious Location",
+          "similarity": 0.7612
+        },
+        {
+          "rank": 4,
+          "rule_id": "9313dc13-d04c-46d8-af4a-a930cc55d93b",
+          "title": "Potential DLL Sideloading Via VMware Xfer",
+          "similarity": 0.7586
+        }
+      ]
+    },
+    {
+      "query_id": "Q16",
+      "technique": "T1197",
+      "relevant_indexed": [
+        "d059842b-6b9d-4ed1-b5c3-5b89143c6ede",
+        "99c840f2-2012-46fd-9141-c761987550ef",
+        "2ddef153-167b-4e89-86b6-757a9e65dcac"
+      ],
+      "found": [],
+      "first_rank": null,
+      "top": [
+        {
+          "rank": 1,
+          "rule_id": "1ff315dc-2a3a-4b71-8dde-873818d25d39",
+          "title": "New BITS Job Created Via Bitsadmin",
+          "similarity": 0.6095
+        },
+        {
+          "rank": 2,
+          "rule_id": "5b80a791-ad9b-4b75-bcc1-ad4e1e89c200",
+          "title": "File With Suspicious Extension Downloaded Via Bitsadmin",
+          "similarity": 0.6024
+        },
+        {
+          "rank": 3,
+          "rule_id": "6d44fb93-e7d2-475c-9d3d-54c9c1e33427",
+          "title": "BITS Transfer Job With Uncommon Or Suspicious Remote TLD",
+          "similarity": 0.6015
+        },
+        {
+          "rank": 4,
+          "rule_id": "8518ed3d-f7c9-4601-a26c-f361a4256a0c",
+          "title": "Suspicious Download From File-Sharing Website Via Bitsadmin",
+          "similarity": 0.5946
+        }
+      ]
+    },
+    {
+      "query_id": "Q17",
+      "technique": "T1055",
+      "relevant_indexed": [
+        "02d1d718-dd13-41af-989d-ea85c7fab93f",
+        "66d31e5f-52d6-40a4-9615-002d3789a119",
+        "a9d4d3fa-8fc0-41bc-80b1-30b9fda79d6f"
+      ],
+      "found": [
+        "02d1d718-dd13-41af-989d-ea85c7fab93f",
+        "66d31e5f-52d6-40a4-9615-002d3789a119",
+        "a9d4d3fa-8fc0-41bc-80b1-30b9fda79d6f"
+      ],
+      "first_rank": 1,
+      "top": [
+        {
+          "rank": 1,
+          "rule_id": "02d1d718-dd13-41af-989d-ea85c7fab93f",
+          "title": "Rare Remote Thread Creation By Uncommon Source Image",
+          "similarity": 0.7038
+        },
+        {
+          "rank": 2,
+          "rule_id": "66d31e5f-52d6-40a4-9615-002d3789a119",
+          "title": "Remote Thread Creation By Uncommon Source Image",
+          "similarity": 0.6808
+        },
+        {
+          "rank": 3,
+          "rule_id": "a9d4d3fa-8fc0-41bc-80b1-30b9fda79d6f",
+          "title": "Remote Thread Created In Shell Application",
+          "similarity": 0.667
+        },
+        {
+          "rank": 4,
+          "rule_id": "a1a144b7-5c9b-4853-a559-2172be8d4a03",
+          "title": "Remote Thread Creation In Uncommon Target Image",
+          "similarity": 0.666
+        }
+      ]
+    },
+    {
+      "query_id": "Q18",
+      "technique": "T1087.002",
+      "relevant_indexed": [
+        "d95de845-b83c-4a9a-8a6a-4fc802ebf6c0",
+        "455b9d50-15a1-4b99-853f-8d37655a4c1b",
+        "514e7e3e-b3b4-4a67-af60-be20f139198b"
+      ],
+      "found": [],
+      "first_rank": null,
+      "top": [
+        {
+          "rank": 1,
+          "rule_id": "e6313acd-208c-44fc-a0ff-db85d572e90e",
+          "title": "Network Reconnaissance Activity",
+          "similarity": 0.6947
+        },
+        {
+          "rank": 2,
+          "rule_id": "221b251a-357a-49a9-920a-271802777cc0",
+          "title": "Potential Process Reconnaissance via Wmic.EXE",
+          "similarity": 0.6707
+        },
+        {
+          "rank": 3,
+          "rule_id": "efdd8dd5-cee8-4e59-9390-7d4d5e4dd6f6",
+          "title": "Suspicious Program Names",
+          "similarity": 0.6656
+        },
+        {
+          "rank": 4,
+          "rule_id": "526be59f-a573-4eea-b5f7-f0973207634d",
+          "title": "Process Creation Attempt via Wmic.EXE",
+          "similarity": 0.6642
+        }
+      ]
+    },
+    {
+      "query_id": "Q19",
+      "technique": "T1548.002",
+      "relevant_indexed": [
+        "46dd5308-4572-4d12-aa43-8938f0184d4f",
+        "9e8894c0-0ae0-11ef-9d85-1f2942bec57c",
+        "5b872a46-3b90-45c1-8419-f675db8053aa"
+      ],
+      "found": [],
+      "first_rank": null,
+      "top": [
+        {
+          "rank": 1,
+          "rule_id": "42205c73-75c8-4a63-9db1-e3782e06fda0",
+          "title": "Suspicious Application Allowed Through Exploit Guard",
+          "similarity": 0.6738
+        },
+        {
+          "rank": 2,
+          "rule_id": "dc5c24af-6995-49b2-86eb-a9ff62199e82",
+          "title": "COM Hijacking via TreatAs",
+          "similarity": 0.666
+        },
+        {
+          "rank": 3,
+          "rule_id": "07743f65-7ec9-404a-a519-913db7118a8d",
+          "title": "COM Hijack via Sdclt",
+          "similarity": 0.6606
+        },
+        {
+          "rank": 4,
+          "rule_id": "f1edd233-30b5-4823-9e6a-c4171b24d316",
+          "title": "Rundll32 Registered COM Objects",
+          "similarity": 0.6597
+        }
+      ]
+    },
+    {
+      "query_id": "Q20",
+      "technique": "T1569.002",
+      "relevant_indexed": [
+        "d08a2711-ee8b-4323-bdec-b7d85e892b31",
+        "2a072a96-a086-49fa-bcb5-15cc5a619093"
+      ],
+      "found": [],
+      "first_rank": null,
+      "top": [
+        {
+          "rank": 1,
+          "rule_id": "fdfcbd78-48f1-4a4b-90ac-d82241e368c5",
+          "title": "PsExec Service Execution",
+          "similarity": 0.7344
+        },
+        {
+          "rank": 2,
+          "rule_id": "8834e2f7-6b4b-4f09-8906-d2276470ee23",
+          "title": "PsExec/PAExec Escalation to LOCAL SYSTEM",
+          "similarity": 0.7201
+        },
+        {
+          "rank": 3,
+          "rule_id": "ea011323-7045-460b-b2d7-0f7442ea6b38",
+          "title": "Potential PsExec Remote Execution",
+          "similarity": 0.7146
+        },
+        {
+          "rank": 4,
+          "rule_id": "a0459f02-ac51-4c09-b511-b8c9203fc429",
+          "title": "Potential Process Execution Proxy Via CL_Invocation.ps1",
+          "similarity": 0.7125
+        }
+      ]
+    }
+  ]
+}

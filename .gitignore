@@ -1,0 +1,33 @@
+# Python / virtual environments
+.venv/
+venv/
+env/
+ENV/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+
+# Generated Chroma indexes (rebuilt by LANCER.bat / scripts/build_index.py)
+data/chroma/
+data/chroma_leaky/
+
+# Logs and local secrets
+logs/
+*.log
+.streamlit/secrets.toml
+.env
+.env.*
+
+# Editors / OS
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*~

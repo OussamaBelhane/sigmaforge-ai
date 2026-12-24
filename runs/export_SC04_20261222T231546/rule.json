@@ -1,0 +1,57 @@
+{
+  "scenario_id": "SC04",
+  "version": 1,
+  "origin": "rag_llm",
+  "rule_yaml": "title: SigmaForge draft - T1136.001\nid: 5f2d4d23-1234-4567-8901-0123456789ab\nstatus: experimental\ndescription: Creation d'un compte local via WMI (compte backdoor)\nlogsource:\n  product: windows\n  service: security\ndetection:\n  selection:\n    TargetUserName|contains: backdoor\n    UserWorkstations|contains: '%%1793'\n  condition: selection\ntags:\n- attack.t1136.001\nlevel: medium",
+  "evidence": [
+    {
+      "kind": "retrieved_rule",
+      "rule_id": "1bbf25b9-8038-4154-a50b-118f2a32be27",
+      "title": "Suspicious Windows ANONYMOUS LOGON Local Account Created",
+      "similarity": 0.6957,
+      "note": null
+    },
+    {
+      "kind": "retrieved_rule",
+      "rule_id": "7b449a5e-1db5-4dd0-a2dc-4e3a67282538",
+      "title": "Hidden Local User Creation",
+      "similarity": 0.6789,
+      "note": null
+    },
+    {
+      "kind": "retrieved_rule",
+      "rule_id": "5af54681-df95-4c26-854f-2565e13cfab0",
+      "title": "Successful Account Login Via WMI",
+      "similarity": 0.5051,
+      "note": null
+    },
+    {
+      "kind": "retrieved_rule",
+      "rule_id": "f6c68d5f-e101-4b86-8c84-7d96851fd65c",
+      "title": "T1047 Wmiprvse Wbemcomn DLL Hijack",
+      "similarity": 0.4963,
+      "note": null
+    }
+  ],
+  "validation": {
+    "yaml_ok": true,
+    "schema_ok": true,
+    "pysigma_ok": true,
+    "subset_ok": true,
+    "issues": []
+  },
+  "tests": {
+    "tp": 1,
+    "fp": 0,
+    "tn": 231,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "false_positives": []
+  },
+  "model": "llama3.2:3b",
+  "prompt_version": "sigma-prompt-v1",
+  "created_at": "2026-12-22T23:15:46.463306Z",
+  "exported_at": "2026-12-22T23:15:46+00:00"
+}

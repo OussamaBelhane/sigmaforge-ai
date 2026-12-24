@@ -1,0 +1,15 @@
+title: SigmaForge draft - T1136.001
+id: 5f2d4d23-1234-4567-8901-0123456789ab
+status: experimental
+description: Creation d'un compte local via WMI (compte backdoor)
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    TargetUserName|contains: backdoor
+    UserWorkstations|contains: '%%1793'
+  condition: selection
+tags:
+- attack.t1136.001
+level: medium

@@ -1,0 +1,14 @@
+condition,scenario_id,target_in_top4,scored,tp,fp,tn,fn,precision,recall,f1
+sans_garde_fou,SC01,False,True,0,0,184,16,n/a,0.00,n/a
+sans_garde_fou,SC02,False,False,,,,,n/a,n/a,n/a
+sans_garde_fou,SC03,False,True,0,0,2000,13,n/a,0.00,n/a
+sans_garde_fou,SC04,False,True,0,0,2000,13,n/a,0.00,n/a
+sans_garde_fou,SC05,True,True,0,0,1999,14,n/a,0.00,n/a
+sans_garde_fou,TOTAL (micro),1,4,0,0,6183,56,n/a,0.00,n/a
+avec_garde_fou,SC01,False,True,0,0,184,16,n/a,0.00,n/a
+avec_garde_fou,SC02,False,False,,,,,n/a,n/a,n/a
+avec_garde_fou,SC03,False,True,0,0,2000,13,n/a,0.00,n/a
+avec_garde_fou,SC04,False,True,0,0,2000,13,n/a,0.00,n/a
+avec_garde_fou,SC05,False,True,0,0,1999,14,n/a,0.00,n/a
+avec_garde_fou,TOTAL (micro),0,4,0,0,6183,56,n/a,0.00,n/a
+ecart (avec - sans),TOTAL (micro),,,,,,,n/a,0.00,n/a

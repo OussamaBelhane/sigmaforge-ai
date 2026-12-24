@@ -1,0 +1,8 @@
+{
+  "sigmahq_commit": "5ba74f214919cf937f1f1c37ea0044940913eca0",
+  "embedding_model": "all-MiniLM-L6-v2@1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "holdout_rule_count": 5,
+  "indexed_rules": 3777,
+  "total_rules": 3782,
+  "chunk_policy": "one_rule_per_document"
+}

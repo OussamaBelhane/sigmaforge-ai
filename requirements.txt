@@ -1,0 +1,9 @@
+# Lot A - versions epinglees (Python 3.12+, CPU uniquement)
+# torch CPU : installe separement, version epinglee dans Makefile et run_windows.ps1
+pydantic==2.14.4
+PyYAML==6.0.5
+pySigma==2.5.0
+chromadb==1.5.9
+sentence-transformers==6.3.0
+streamlit==1.68.0
+pytest==9.1.1

@@ -1,0 +1,15 @@
+title: SigmaForge draft - T1053.005
+id: 5f2d4d23-1234-4567-8901-0123456789ab
+status: experimental
+description: Creation de tache planifiee de persistance via schtasks.exe
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    CommandLine|contains: /Create
+    Image|contains: schtasks.exe
+  condition: selection
+tags:
+- attack.t1053.005
+level: medium

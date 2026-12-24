@@ -1,0 +1,90 @@
+# SigmaForge AI - configuration commune (seuils, chemins, modeles)
+paths:
+  sigmahq: data/sigmahq
+  otrf: data/otrf
+  chroma: data/chroma
+  chroma_leaky: data/chroma_leaky        # index SANS garde-fou, pour l'ablation de fuite uniquement
+  scenarios: data/scenarios
+  eval_queries: data/eval/retrieval_queries.json
+  holdout_manifest: data/holdout_manifest.json
+  manifest: manifest.json
+  retrieval_eval: experiments/out/retrieval_eval.json
+  leakage: experiments/out/leakage.csv
+
+sigmahq:
+  repo: https://github.com/SigmaHQ/sigma.git
+  commit: 5ba74f214919cf937f1f1c37ea0044940913eca0   # commit epingle
+  rule_dirs: [rules, rules-emerging-threats, rules-threat-hunting, rules-dfir, rules-compliance]
+
+# Traces OTRF reelles (OTRF/Security-Datasets, commit epingle, licence MIT).
+# Les zips sont telecharges dans data/otrf/ (ignore par Git) par scripts/fetch_otrf.py.
+otrf:
+  repo: https://github.com/OTRF/Security-Datasets
+  raw_base: https://raw.githubusercontent.com/OTRF/Security-Datasets
+  commit: d9d40ef123d2c87d5d3df28c96bcab4f0faccc87
+  files:
+    SDWIN-190518210652:
+      path: datasets/atomic/windows/lateral_movement/host/empire_psexec_dcerpc_tcp_svcctl.zip
+      sha256: 8f40e7fc86bbbf31ebd50b3ba537cf0f4378392ae3e74de84bee00aeb0de1fa5
+    SDWIN-190518211456:
+      path: datasets/atomic/windows/lateral_movement/host/empire_psremoting_stager.zip
+      sha256: 214355730c8cf903f4423c96aa7459fed7b74258e2a6766b794ba316e9d3a46e
+    SDWIN-190518210125:
+      path: datasets/atomic/windows/lateral_movement/host/empire_smbexec_dcerpc_smb_svcctl.zip
+      sha256: c0fc435c9ce0ecdc7cd57b4055977b949ac6b1cae9d7f4ce7aa0f0e5eae7d7f1
+    SDWIN-190518213907:
+      path: datasets/atomic/windows/lateral_movement/host/empire_msbuild_dcerpc_wmi_smb.zip
+      sha256: edbc2fdd9e118da0999d7b941c78501cd4142e2afe9e794aed4349101fb59ca8
+    SDWIN-190319024742:
+      path: datasets/atomic/windows/persistence/host/empire_schtasks_creation_standard_user.zip
+      sha256: b073a18420c90394cd2b6ad7589c78d90eba32dc155ed04b12ac824a8fc591b4
+    SDWIN-200921175806:
+      path: datasets/atomic/windows/persistence/host/empire_schtasks_creation_execution_elevated_user.zip
+      sha256: 74662dc5c52f4ac2fc9dcb336bae7fb4e101217169c65adf5784b03015501d3b
+    SDWIN-190319023812:
+      path: datasets/atomic/windows/persistence/host/empire_persistence_registry_modification_run_keys_standard_user.zip
+      sha256: 2965f791bcaf5e6ccfc4059985e81fd7e67ec87f17855b6c383edd1b03a19c36
+    SDWIN-200914080546:
+      path: datasets/atomic/windows/lateral_movement/host/empire_wmic_add_user_backdoor.zip
+      sha256: 88502d9a8d90f17aa638d7331120d52e7295480ea5fc4a156463399181d1c6e1
+    SDWIN-201018225619:
+      path: datasets/atomic/windows/credential_access/host/cmd_lsass_memory_dumpert_syscalls.zip
+      sha256: a28dbf708685a80edfb0b3d2a00c9bf196dd394fc1d61a933878841f4872a7ed
+    SDWIN-201018195009:
+      path: datasets/atomic/windows/credential_access/host/psh_lsass_memory_dump_comsvcs.zip
+      sha256: 0af9e920220d746432f0972be83ad057629695540aecd68c15869d190786e1ae
+
+# Sources ajoutees au jeu v2 (commits epingles), voir scripts/verify_sources.py
+attack_data:
+  repo: https://github.com/splunk/attack_data
+  raw_base: https://media.githubusercontent.com/media/splunk/attack_data
+  commit: 5950536c6392deaf5332da997ce41c48f4ac4e05     # licence Apache 2.0
+evtx_mitre:
+  repo: https://github.com/mdecrevoisier/EVTX-to-MITRE-Attack
+  raw_base: https://raw.githubusercontent.com/mdecrevoisier/EVTX-to-MITRE-Attack
+  commit: 474856008f037ccd42753f02a631b42690195829     # licence CC0 1.0
+
+# L1 - les cinq regles cibles (une par scenario), retirees de l'index AVANT ChromaDB
+holdout:
+  SC01: 79f4ede3-402e-41c8-bc3e-ebbf5f162581   # HackTool - Empire PowerShell Launch Parameters (correspond aux traces OTRF)
+  SC02: 92626ddd-662c-49e3-ac59-f6535f12d189   # Scheduled Task Creation Via Schtasks.EXE
+  SC03: 20f0ee37-5942-4e45-b7d5-c5b5db9df5cd   # CurrentVersion Autorun Keys Modification
+  SC04: 66b6be3d-55d0-4f47-9855-d69df21740ea   # Local User Creation
+  SC05: 5ef9853e-4d0e-4a70-846f-a9ca37d876da   # Potential Credential Dumping Activity Via LSASS
+
+embedding:
+  model: sentence-transformers/all-MiniLM-L6-v2
+  revision: 1110a243fdf4706b3f48f1d95db1a4f5529b4d41   # commit epingle de all-MiniLM-L6-v2
+  dim: 384
+  allow_fallback: true      # si le modele est introuvable hors ligne : encodeur a hachage 384 dim (consigne au manifeste)
+
+retrieval:
+  k: 4
+  candidates: 40            # candidats vectoriels avant fusion
+  weight_vector: 0.7
+  weight_exact: 0.3         # bonus jeton exact (ID ATT&CK dans les tags)
+  max_latency_s: 1.0
+
+validation:
+  max_yaml_bytes: 65536
+  max_yaml_lines: 2000

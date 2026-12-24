@@ -1,0 +1,145 @@
+"""Onglet Tests du lot C : tableau des metriques et autopsie des faux positifs.
+
+    render(S) -> None
+
+S est l'etat partage Streamlit de interface/app.py. Le calcul utilise
+rag.deps.parse_sigma / rag.deps.score (modules reels du lot C). Aucun score
+n'est calcule si la validation a refuse la regle (subset_ok=False).
+"""
+from __future__ import annotations
+
+import difflib
+from collections.abc import Mapping, MutableMapping
+from typing import Any
+
+import streamlit as st
+
+from rag import deps
+from refinement.loop import revise
+from testing.autopsy import explain
+from validation.chain import validate
+
+
+def _get(S: Any, key: str, default: Any = None) -> Any:
+    if isinstance(S, Mapping):
+        return S.get(key, default)
+    return getattr(S, key, default)
+
+
+def _set(S: Any, key: str, value: Any) -> None:
+    if isinstance(S, MutableMapping):
+        S[key] = value
+    else:
+        setattr(S, key, value)
+
+
+def _fmt_metric(value: Any) -> str:
+    if value is None:
+        return "n/a"
+    if isinstance(value, float):
+        return f"{value:.2f}"
+    return str(value)
+
+
+def _false_positive_rows(false_positives: list[Any], rule: Any = None,
+                          events: list[Any] | None = None) -> list[dict[str, Any]]:
+    rows: list[dict[str, Any]] = []
+    events_by_index = {getattr(ev, "index", i): ev for i, ev in enumerate(events or [])}
+    for fp in false_positives:
+        clause = getattr(fp, "matched_clause", "") or ""
+        reason = getattr(fp, "reason", "") or ""
+        idx = getattr(fp, "event_index", None)
+        if rule is not None and idx in events_by_index:
+            detail = explain(getattr(events_by_index[idx], "event", {}), rule)
+            if detail:
+                clause = detail
+        rows.append({"event_index": idx, "matched_clause": clause, "reason": reason})
+    return rows
+
+
+def render(S: Any) -> None:
+    st.subheader("Tests de la règle")
+    rule_yaml = _get(S, "rule_yaml", "") or ""
+    validation = _get(S, "validation", None)
+    scenario = _get(S, "scenario", None)
+    if not rule_yaml or validation is None:
+        st.info("Produisez et validez un brouillon d'abord.")
+        return
+    if not getattr(validation, "subset_ok", False):
+        st.error("Règle refusée par la validation : aucun score n'est calculé.")
+        for issue in getattr(validation, "issues", []) or []:
+            st.caption(f"[{getattr(issue, 'stage', '?')}] {getattr(issue, 'code', '?')} "
+                       f"{getattr(issue, 'message', '')}")
+        return
+    if scenario is None:
+        st.info("Chargez un scénario avant de lancer les tests.")
+        return
+
+    rule_origin = _get(S, "rule_scenario", None)
+    scenario_id = getattr(scenario, "scenario_id", None)
+    if rule_origin is not None and scenario_id is not None and rule_origin != scenario_id:
+        st.error(f"Désaccord de scénarios : la règle en cours a été générée pour "
+                 f"**{rule_origin}**, le scénario actif est **{scenario_id}**. "
+                 f"Rechargez le scénario {rule_origin} ou générez un nouveau brouillon.")
+        return
+
+    if st.button("Exécuter les tests", type="primary", key="lot_c_run_tests"):
+        try:
+            rule = deps.parse_sigma(rule_yaml)
+            result = deps.score(rule, scenario.events)
+            _set(S, "tests", result)
+        except Exception as exc:  # erreur reelle affichee, pas de score invente
+            st.error(f"Calcul des tests impossible : {type(exc).__name__} : {exc}")
+            return
+
+    outcome = _get(S, "tests", None)
+    if outcome is None:
+        st.info("Aucun test exécuté pour l'instant.")
+        return
+
+    cols = st.columns(7)
+    metrics = [
+        ("TP", outcome.tp), ("FP", outcome.fp), ("TN", outcome.tn), ("FN", outcome.fn),
+        ("Precision", outcome.precision), ("Rappel", outcome.recall), ("F1", outcome.f1),
+    ]
+    for col, (label, value) in zip(cols, metrics):
+        col.metric(label, _fmt_metric(value))
+
+    if outcome.false_positives:
+        st.markdown("#### Faux positifs et autopsie")
+        rule = None
+        try:
+            rule = deps.parse_sigma(rule_yaml)
+        except Exception:
+            rule = None
+        rows = _false_positive_rows(outcome.false_positives, rule,
+                                    getattr(scenario, "events", None))
+        st.dataframe(rows, width="stretch", hide_index=True)
+        for row in rows:
+            st.caption(f"Événement {row['event_index']} : {row['matched_clause']}")
+
+        if st.button("F5 · Réviser (retirer le faux positif)", key="lot_c_revise"):
+            false_positive = outcome.false_positives[0]
+            retrieved = _get(S, "retrieved", []) or []
+            try:
+                revised_yaml = revise(rule_yaml, false_positive,
+                                      scenario=scenario, retrieved=retrieved)
+            except Exception as exc:  # erreur reelle affichee, aucune substitution
+                st.error(f"Révision échouée : {type(exc).__name__} : {exc}")
+                return
+            _set(S, "rule_yaml_prev", rule_yaml)
+            _set(S, "rule_yaml", revised_yaml)
+            _set(S, "validation", validate(revised_yaml))
+            _set(S, "tests", None)
+            st.success("Version n+1 générée par Ollama local et validée. "
+                       "Relancez les tests pour mesurer le nouvel impact.")
+            diff_lines = difflib.unified_diff(
+                rule_yaml.splitlines(), revised_yaml.splitlines(),
+                fromfile="v1", tofile="v2", lineterm="")
+            st.markdown("**Différentiel v1 → v2**")
+            st.code("\n".join(diff_lines), language="diff")
+    else:
+        st.success("Aucun faux positif sur ce jeu de test.")
+
+
+__all__ = ["render"]

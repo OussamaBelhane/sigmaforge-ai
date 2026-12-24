@@ -1,0 +1,305 @@
+{
+  "annotation": "Requetes et regles pertinentes choisies a la main par le lot A le 19/12/2026 (lecture des titres et des sections detection). Une requete est un succes si au moins une regle pertinente presente dans l'index figure dans le top 4. Les regles cibles du holdout restent listees mais sont absentes de l'index : elles ne peuvent pas compter.",
+  "sigmahq_commit": "5ba74f214919cf937f1f1c37ea0044940913eca0",
+  "queries": [
+    {
+      "query_id": "Q01",
+      "scenario_id": "SC01",
+      "technique": "T1059.001",
+      "description": "Execution PowerShell encodee depuis un document Office",
+      "logsource": {
+        "product": "windows",
+        "category": "process_creation"
+      },
+      "relevant": [
+        "ca2092a1-c273-4878-9b4b-0d60115bf5ea",
+        "e32d4572-9826-4738-b651-95fa63747e8a",
+        "36210e0d-5b19-485d-a087-c096088885f0"
+      ]
+    },
+    {
+      "query_id": "Q02",
+      "scenario_id": "SC02",
+      "technique": "T1053.005",
+      "description": "Creation de tache planifiee de persistance via schtasks.exe",
+      "logsource": {
+        "product": "windows",
+        "category": "process_creation"
+      },
+      "relevant": [
+        "92626ddd-662c-49e3-ac59-f6535f12d189",
+        "39019a4e-317f-4ce3-ae63-309a8c6b53c5",
+        "c5c00f49-b3f9-45a6-997e-cfdecc6e1967",
+        "8a8379b8-780b-4dbf-b1e9-31c8d112fefb"
+      ]
+    },
+    {
+      "query_id": "Q03",
+      "scenario_id": "SC03",
+      "technique": "T1547.001",
+      "description": "Persistance par cle de registre Run / RunOnce",
+      "logsource": {
+        "product": "windows",
+        "category": "registry_set"
+      },
+      "relevant": [
+        "20f0ee37-5942-4e45-b7d5-c5b5db9df5cd",
+        "f59c3faf-50f3-464b-9f4c-1b67ab512d99",
+        "b29aed60-ebd1-442b-9cb5-16a1d0324adb"
+      ]
+    },
+    {
+      "query_id": "Q04",
+      "scenario_id": "SC04",
+      "technique": "T1136.001",
+      "description": "Creation d'un compte local (persistance)",
+      "logsource": {
+        "product": "windows",
+        "service": "security"
+      },
+      "relevant": [
+        "66b6be3d-55d0-4f47-9855-d69df21740ea",
+        "7b449a5e-1db5-4dd0-a2dc-4e3a67282538"
+      ]
+    },
+    {
+      "query_id": "Q05",
+      "scenario_id": "SC05",
+      "technique": "T1003.001",
+      "description": "Acces memoire au processus LSASS (vol d'identifiants)",
+      "logsource": {
+        "product": "windows",
+        "category": "process_access"
+      },
+      "relevant": [
+        "5ef9853e-4d0e-4a70-846f-a9ca37d876da",
+        "a18dd26b-6450-46de-8c91-9659150cf088",
+        "9f5c1d59-33be-4e60-bcab-85d2f566effd",
+        "9bd012ee-0dff-44d7-84a0-aa698cfd87a3"
+      ]
+    },
+    {
+      "query_id": "Q06",
+      "scenario_id": null,
+      "technique": "T1218.011",
+      "description": "Execution de DLL malveillante via rundll32",
+      "logsource": {
+        "product": "windows",
+        "category": "process_creation"
+      },
+      "relevant": [
+        "e593cf51-88db-4ee1-b920-37e89012a3c9",
+        "32b96012-7892-429e-b26c-ac2bf46066ff",
+        "4aa6040b-3f28-44e3-a769-9208e5feb5ec"
+      ]
+    },
+    {
+      "query_id": "Q07",
+      "scenario_id": null,
+      "technique": "T1218.005",
+      "description": "Execution d'un fichier HTA distant via mshta",
+      "logsource": {
+        "product": "windows",
+        "category": "process_creation"
+      },
+      "relevant": [
+        "b98d0db6-511d-45de-ad02-e82a98729620",
+        "67f113fa-e23d-4271-befa-30113b3e08b1",
+        "cc7abbd0-762b-41e3-8a26-57ad50d2eea3",
+        "03cc0c25-389f-4bf8-b48d-11878079f1ca"
+      ]
+    },
+    {
+      "query_id": "Q08",
+      "scenario_id": null,
+      "technique": "T1105",
+      "description": "Telechargement d'outil via certutil depuis une IP",
+      "logsource": {
+        "product": "windows",
+        "category": "process_creation"
+      },
+      "relevant": [
+        "19b08b1c-861d-4e75-a1ef-ea0c1baf202b",
+        "13e6fe51-d478-4c7e-b0f2-6da9b400a829",
+        "42a5f1e7-9603-4f6d-97ae-3f37d130d794"
+      ]
+    },
+    {
+      "query_id": "Q09",
+      "scenario_id": null,
+      "technique": "T1218.010",
+      "description": "Chargement de scriptlet distant via regsvr32",
+      "logsource": {
+        "product": "windows",
+        "category": "process_creation"
+      },
+      "relevant": [
+        "2dd2c217-bf68-437a-b57c-fe9fd01d5de8",
+        "867356ee-9352-41c9-a8f2-1be690d78216",
+        "88a87a10-384b-4ad7-8871-2f9bf9259ce5"
+      ]
+    },
+    {
+      "query_id": "Q10",
+      "scenario_id": null,
+      "technique": "T1490",
+      "description": "Suppression des copies d'ombre avant chiffrement ransomware",
+      "logsource": {
+        "product": "windows",
+        "category": "process_creation"
+      },
+      "relevant": [
+        "c947b146-0abc-4c87-9c64-b17e9d7274a2",
+        "639c9081-f482-47d3-a0bd-ddee3d4ecd76"
+      ]
+    },
+    {
+      "query_id": "Q11",
+      "scenario_id": null,
+      "technique": "T1543.003",
+      "description": "Installation d'un nouveau service Windows via sc.exe",
+      "logsource": {
+        "product": "windows",
+        "category": "process_creation"
+      },
+      "relevant": [
+        "85ff530b-261d-48c6-a441-facaa2e81e48",
+        "17a1be64-8d88-40bf-b5ff-a4f7a50ebcc8",
+        "138d3531-8793-4f50-a2cd-f291b2863d78"
+      ]
+    },
+    {
+      "query_id": "Q12",
+      "scenario_id": null,
+      "technique": "T1047",
+      "description": "Creation de processus a distance via WMIC",
+      "logsource": {
+        "product": "windows",
+        "category": "process_creation"
+      },
+      "relevant": [
+        "526be59f-a573-4eea-b5f7-f0973207634d",
+        "51cbac1e-eee3-4a90-b1b7-358efb81fa0a"
+      ]
+    },
+    {
+      "query_id": "Q13",
+      "scenario_id": null,
+      "technique": "T1685",
+      "description": "Desactivation de Windows Defender par modification du registre",
+      "logsource": {
+        "product": "windows",
+        "category": "registry_set"
+      },
+      "relevant": [
+        "0eb46774-f1ab-4a74-8238-1155855f2263",
+        "e1aa95de-610a-427d-b9e7-9b46cfafbe6a",
+        "93d298a1-d28f-47f1-a468-d971e7796679"
+      ]
+    },
+    {
+      "query_id": "Q14",
+      "scenario_id": null,
+      "technique": "T1003.002",
+      "description": "Extraction de la base SAM via reg save",
+      "logsource": {
+        "product": "windows",
+        "category": "process_creation"
+      },
+      "relevant": [
+        "fd877b94-9bb5-4191-bb25-d79cbd93c167",
+        "1af57a4b-460a-4738-9034-db68b880c665",
+        "e7be6119-fc37-43f0-ad4f-1f3f99be2f9f"
+      ]
+    },
+    {
+      "query_id": "Q15",
+      "scenario_id": null,
+      "technique": "T1574.001",
+      "description": "Chargement lateral de DLL (DLL sideloading)",
+      "logsource": {
+        "product": "windows",
+        "category": "image_load"
+      },
+      "relevant": [
+        "552b6b65-df37-4d3e-a258-f2fc4771ae54",
+        "6360757a-d460-456c-8b13-74cf0e60cceb",
+        "9ca2bf31-0570-44d8-a543-534c47c33ed7"
+      ]
+    },
+    {
+      "query_id": "Q16",
+      "scenario_id": null,
+      "technique": "T1197",
+      "description": "Telechargement de charge utile via bitsadmin",
+      "logsource": {
+        "product": "windows",
+        "category": "process_creation"
+      },
+      "relevant": [
+        "d059842b-6b9d-4ed1-b5c3-5b89143c6ede",
+        "99c840f2-2012-46fd-9141-c761987550ef",
+        "2ddef153-167b-4e89-86b6-757a9e65dcac"
+      ]
+    },
+    {
+      "query_id": "Q17",
+      "scenario_id": null,
+      "technique": "T1055",
+      "description": "Injection de code par creation de thread distant",
+      "logsource": {
+        "product": "windows",
+        "category": "create_remote_thread"
+      },
+      "relevant": [
+        "02d1d718-dd13-41af-989d-ea85c7fab93f",
+        "66d31e5f-52d6-40a4-9615-002d3789a119",
+        "a9d4d3fa-8fc0-41bc-80b1-30b9fda79d6f"
+      ]
+    },
+    {
+      "query_id": "Q18",
+      "scenario_id": null,
+      "technique": "T1087.002",
+      "description": "Reconnaissance des comptes et groupes du domaine",
+      "logsource": {
+        "product": "windows",
+        "category": "process_creation"
+      },
+      "relevant": [
+        "d95de845-b83c-4a9a-8a6a-4fc802ebf6c0",
+        "455b9d50-15a1-4b99-853f-8d37655a4c1b",
+        "514e7e3e-b3b4-4a67-af60-be20f139198b"
+      ]
+    },
+    {
+      "query_id": "Q19",
+      "scenario_id": null,
+      "technique": "T1548.002",
+      "description": "Contournement UAC par detournement de cle de registre shell open",
+      "logsource": {
+        "product": "windows",
+        "category": "registry_set"
+      },
+      "relevant": [
+        "46dd5308-4572-4d12-aa43-8938f0184d4f",
+        "9e8894c0-0ae0-11ef-9d85-1f2942bec57c",
+        "5b872a46-3b90-45c1-8419-f675db8053aa"
+      ]
+    },
+    {
+      "query_id": "Q20",
+      "scenario_id": null,
+      "technique": "T1569.002",
+      "description": "Execution de service a distance facon PsExec",
+      "logsource": {
+        "product": "windows",
+        "category": "process_creation"
+      },
+      "relevant": [
+        "d08a2711-ee8b-4323-bdec-b7d85e892b31",
+        "2a072a96-a086-49fa-bcb5-15cc5a619093"
+      ]
+    }
+  ]
+}
