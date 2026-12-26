@@ -18,6 +18,6 @@ if errorlevel 1 (
   start "Ollama serveur" /min "%OL%" serve
   timeout /t 6 /nobreak >nul
 )
-"%OL%" pull llama3.2:3b >> logs\ollama_pull.log 2>&1 && echo ok> logs\ollama.ok
+"%OL%" pull qwen2.5-coder:3b >> logs\ollama_pull.log 2>&1 && echo ok> logs\ollama.ok
 rem Precharge le modele (GPU si disponible) et le garde 60 minutes en memoire
-"%OL%" run llama3.2:3b "OK" --keepalive 60m >nul 2>&1
+"%OL%" run qwen2.5-coder:3b "OK" --keepalive 60m >nul 2>&1

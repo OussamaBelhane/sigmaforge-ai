@@ -25,7 +25,7 @@ Les fichiers réels des lots B et C sont maintenant livrés dans le dépôt :
 - Lot B : `llm/ollama_client.py`, `llm/generator.py`, `llm/template_gen.py`, `prompts/sigma_v1.py`, `refinement/loop.py`, `interface/tabs/draft.py`, `experiments/ablation.py`, `tests/test_lot_b.py`.
 - Lot C : `testing/`, `metrics/`, `export/`, `validation/subset_check.py`, `rag/holdout.py`, `interface/tabs/tests.py`, `tests/test_lot_c.py`. L'onglet Tests expose aussi le bouton **F5 Réviser** : quand un faux positif est détecté, `refinement.loop.revise()` est appelé avec Ollama local et le différentiel v1 -> v2 est affiché.
 
-`rag/deps.py` charge automatiquement les vrais modules ; les dossiers `stubs_lot_b/` et `stubs_lot_c/` ont été supprimés. Le générateur par gabarit reste réservé aux tests et à l'ablation de fuite ; la démonstration LLM utilise **Ollama local** via `llm/ollama_client.py` (variables `OLLAMA_HOST` défaut `http://127.0.0.1:11434`, `SIGMAFORGE_OLLAMA_MODEL` défaut `llama3.2:3b`, `SIGMAFORGE_OLLAMA_TIMEOUT` défaut 600 s).
+`rag/deps.py` charge automatiquement les vrais modules ; les dossiers `stubs_lot_b/` et `stubs_lot_c/` ont été supprimés. Le générateur par gabarit reste réservé aux tests et à l'ablation de fuite ; la démonstration LLM utilise **Ollama local** via `llm/ollama_client.py` (variables `OLLAMA_HOST` défaut `http://127.0.0.1:11434`, `SIGMAFORGE_OLLAMA_MODEL` défaut `qwen2.5-coder:3b`, `SIGMAFORGE_OLLAMA_TIMEOUT` défaut 600 s).
 
 ✅ Contrat figé pour `exclude_holdout(rule_paths) -> list[str]` : la fonction retourne la liste **triée et dédoublonnée des `rule_id` exclus** (pas les chemins conservés) et n'écrit aucun fichier. `scripts/build_index.py` (A) vérifie que cette liste correspond exactement aux 5 identifiants de `config.yaml`, puis écrit lui-même `holdout_manifest.json` (identifiants + empreintes SHA-256). Sinon, il s'arrête avant ChromaDB.
 
@@ -47,7 +47,7 @@ make demo      # Streamlit, 5 onglets
 
 - Ollama **0.40.25** est installé dans `/usr/local` (`/usr/local/bin/ollama`, bibliothèques `/usr/local/lib/ollama`).
 - Service utilisateur systemd `~/.config/systemd/user/ollama.service` activé et actif, écoute sur `127.0.0.1:11434` : `systemctl --user status ollama`.
-- Modèle local téléchargé : `llama3.2:3b` (environ 2,0 Go) : `ollama list` doit l'afficher.
+- Modèle local téléchargé : `qwen2.5-coder:3b` (environ 1,9 Go) : `ollama list` doit l'afficher.
 - Vérification rapide : `curl -s http://127.0.0.1:11434/api/tags`.
 - Sur ce PC sans GPU, une génération prend environ 90 à 150 s quand la machine est chargée (mesuré : 140,65 s sur `SC01`). Le client attend 600 s par défaut (`SIGMAFORGE_OLLAMA_TIMEOUT` pour ajuster).
 - Prompt `prompts/sigma_v1.py` durci pour le modèle 3B : syntaxe des modificateurs, UUID valide, priorité aux lignes `malicious`, match exact pour les champs numériques (`EventID: 4720`, jamais `EventID|contains`).

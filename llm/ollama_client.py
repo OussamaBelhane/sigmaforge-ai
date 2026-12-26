@@ -33,7 +33,7 @@ def _base_url() -> str:
 
 
 def _model() -> str:
-    return os.environ.get("SIGMAFORGE_OLLAMA_MODEL", "llama3.2:3b")
+    return os.environ.get("SIGMAFORGE_OLLAMA_MODEL", "qwen2.5-coder:3b")
 
 
 def _opener() -> urllib.request.OpenerDirector:

@@ -7,7 +7,7 @@ Projet EMSI 5CIRA G3, IA pour la Cybersécurité.
 ## Installer et lancer (Windows)
 
 1. Installer Python 3.11.
-2. Double-cliquer sur `RUN.bat`. La première fois, il installe tout (bibliothèques, Ollama, modèle llama3.2:3b) et construit la base de règles. Il faut Internet et de la patience : plusieurs minutes.
+2. Double-cliquer sur `RUN.bat`. La première fois, il installe tout (bibliothèques, Ollama, modèle qwen2.5-coder:3b) et construit la base de règles. Il faut Internet et de la patience : plusieurs minutes.
 3. L'application s'ouvre sur http://localhost:8501
 
 L'antivirus peut bloquer `SC01.json` ou `SC02.json` dans `data/scenarios/` : ces fichiers contiennent de vraies commandes d'attaque, sous forme de texte.
