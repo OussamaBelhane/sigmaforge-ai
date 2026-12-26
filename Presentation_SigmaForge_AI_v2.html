@@ -297,7 +297,7 @@ detection:
   <h2>Le pipeline complet sur le test : 25 / 26 attaques trouvées, F1 0,86</h2>
   <div class="corps"><table>
     <tr><th></th><th class="n">Baseline<br>retrieval</th><th class="n">RAG + LLM<br>sans réparation</th><th class="n">RAG + LLM<br>+ réparation</th></tr>
-    <tr><td>Principe</td><td class="n">Recopie la règle<br>la plus proche</td><td class="n">Spécification JSON<br>sans boucle F5</td><td class="n">Spécification JSON<br>+ contre-exemples dev</td></tr>
+    <tr><td>Principe</td><td class="n">Recopie la règle<br>la plus proche</td><td class="n">Spécification JSON<br>sans révision</td><td class="n">Spécification JSON<br>+ contre-exemples dev</td></tr>
     <tr><td>Règles valides</td><td class="n">4 / 5</td><td class="n">5 / 5</td><td class="n"><b class="v">5 / 5</b></td></tr>
     <tr><td>Attaques trouvées</td><td class="n">0 / 26</td><td class="n">25 / 26</td><td class="n"><b class="v">25 / 26</b></td></tr>
     <tr><td>Fausses alertes</td><td class="n"><b class="v">0</b></td><td class="n">7</td><td class="n">7</td></tr>
@@ -405,23 +405,27 @@ detection:
 </section>
 
 <section class="slide" data-partie="Démonstration">
-  <h2>Démonstration sur une entrée nouvelle : SC04_etendu</h2>
-  <div class="corps">
-    <ul style="flex:0 0 470px">
-      <li><b>Scénario</b> : 253 événements, 2 attaques</li>
-      <li><b>Retrieval</b> et <b>brouillon</b> JSON puis YAML compilé</li>
-      <li><b>Validation</b> : quatre contrôles</li>
-      <li><b>Tests</b> puis <b>F5</b> : corriger les faux positifs</li>
-      <li><b>Export</b> : règle, preuves et rapport</li>
-    </ul>
-    <div class="mat" style="flex:1;align-self:center">
-      <div class="ok"><b>253</b><span>événements</span></div>
-      <div><b>2</b><span>attaques</span></div>
-      <div><b>4/4</b><span>contrôles</span></div>
-      <div><b>0</b><span>événement de test</span></div>
+  <h2 style="font-size:88px;line-height:1;letter-spacing:-.035em;max-width:none">Démonstration</h2>
+  <div class="corps" style="padding-top:0">
+    <div>
+      <p style="font-size:32px;max-width:760px">L'application SigmaForge AI en direct.</p>
+      <div style="display:flex;gap:48px;margin-top:46px">
+        <div style="flex:1;border-top:6px solid var(--vert);padding-top:16px">
+          <b style="display:block;font-size:28px">Générer</b>
+          <span style="font-size:22px">Spécification structurée</span>
+        </div>
+        <div style="flex:1;border-top:6px solid var(--vert);padding-top:16px">
+          <b style="display:block;font-size:28px">Vérifier</b>
+          <span style="font-size:22px">Contrôles et mesures</span>
+        </div>
+        <div style="flex:1;border-top:6px solid var(--vert);padding-top:16px">
+          <b style="display:block;font-size:28px">Expliquer</b>
+          <span style="font-size:22px">Décisions et preuves</span>
+        </div>
+      </div>
     </div>
   </div>
-  <p class="pied">Scénario séparé du développement et du test. Toute sortie LLM passe par le compilateur et les quatre contrôles.</p>
+  <p class="pied">De la menace à la règle Sigma, chaque décision est traçable.</p>
 </section>
 
 </main>
