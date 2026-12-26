@@ -2,7 +2,7 @@
 
 Génération et test de règles de détection Sigma avec un LLM local, sur des traces
 Windows réelles. Projet EMSI 5CIRA G3, module IA pour la Cybersécurité.
-Équipe : Otman Saadouni, Salah-Eddine Kouhail, Oussama Belhane.
+Projet réalisé par Oussama Belhane.
 
 ## Ce que fait le système
 
@@ -46,6 +46,10 @@ fichiers contiennent de vraies commandes d'attaque sous forme de texte.
 
 # Évaluation complète sur le split de test séparé
 .venv\Scripts\python.exe -m experiments.eval_v3 --evaluate-test
+
+# Extensions IA : Best-of-N, benchmark modèles/représentation
+.venv\Scripts\python.exe -m experiments.best_of_n_eval --evaluate-test
+.venv\Scripts\python.exe -m experiments.model_benchmark --evaluate-test
 ```
 
 Sous Linux/macOS, remplacer `.venv\Scripts\python.exe` par `python3`.
@@ -92,3 +96,23 @@ sur le développement.
 
 Captures de vérification de l'interface, de la présentation et du rapport :
 `docs/screenshots/` (voir `docs/screenshots/README.md`).
+
+## Extensions IA
+
+- **Best-of-N avec vérificateur** (`refinement/best_of_n.py`) : K=3 candidats,
+  compilation et validation, sélection sur le développement par F1, erreurs,
+  faux positifs et parcimonie, puis réparation. Sur le test : même F1 0,862 que
+  le single-shot, 22 appels et 510 s contre 9 appels et 373 s ; auto-consistance
+  élevée (désaccord 0 à 4,8 %).
+- **Benchmark modèles** (`experiments/model_benchmark.py`) : `qwen2.5-coder:3b`
+  structuré 5/5 règles valides, TP 25/26, FP 7, F1 0,862 ; `qwen2.5:3b`
+  structuré 2/5 valides, TP 11/26, FP 0, F1 0,595. YAML brut sur SC04 rejeté
+  par le schéma (`condition: 1`), alors que le JSON compilé est valide.
+- **Explicabilité** (`testing/counterfactual.py`) : trace des clauses actives
+  et contre-factuels minimaux avec des valeurs réelles (`EventID 4720 -> 4690`,
+  `GrantedAccess 0x1fffff -> 0x40`). L'onglet Tests affiche ces explications
+  (capture : `docs/screenshots/13_xai_counterfactuals.png`).
+
+Résultats détaillés : `experiments/out/eval_v3.json`,
+`experiments/out/best_of_n_eval.json`, `experiments/out/model_benchmark.json`,
+`experiments/out/xai_v3.json`.

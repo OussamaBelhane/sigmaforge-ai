@@ -141,6 +141,8 @@ def generate(prompt: str, schema: dict | str | None = None, temperature: float =
 
     # 2e essai seulement si le 1er a boucle : memes consignes, repetition penalisee.
     attempts: tuple[dict[str, Any], ...] = ({}, {"repeat_penalty": 1.2, "repeat_last_n": 256})
+    max_attempts = int(os.environ.get("SIGMAFORGE_OLLAMA_MAX_ATTEMPTS", "2"))
+    attempts = attempts[:max(1, min(len(attempts), max_attempts))]
     for extra in attempts:
         body = {**payload, "options": {**payload["options"], **extra}}
         data = _post_json("/api/generate", body, timeout=timeout)

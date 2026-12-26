@@ -20,6 +20,8 @@ from rag import deps
 from refinement.counterexample_loop import revise_spec_with_counterexample
 from refinement.loop import revise
 from testing.autopsy import explain
+from testing.counterfactual import explain_case, format_counterfactual
+from testing.matcher import match, parse_sigma
 from validation.chain import validate
 
 
@@ -58,6 +60,72 @@ def _false_positive_rows(false_positives: list[Any], rule: Any = None,
                 clause = detail
         rows.append({"event_index": idx, "matched_clause": clause, "reason": reason})
     return rows
+
+
+def _short(value: Any, limit: int = 90) -> str:
+    if value is None:
+        return "(absent)"
+    text = str(value).replace("\n", " ").replace("\r", " ")
+    return text if len(text) <= limit else text[:limit - 3] + "..."
+
+
+def _render_counterfactuals(rule_yaml: str, outcome: Any, scenario: Any) -> None:
+    """Render XAI trace and minimal single-field counterfactuals for one event."""
+    try:
+        by_index = {ev.index: ev for ev in getattr(scenario, "events", [])}
+        target = None
+        if outcome.false_positives:
+            target = by_index.get(outcome.false_positives[0].event_index)
+        if target is None:
+            try:
+                rule = parse_sigma(rule_yaml)
+                target = next(
+                    (ev for ev in getattr(scenario, "events", [])
+                     if ev.label == "malicious" and match(rule, ev.event)),
+                    None,
+                )
+                if target is None:
+                    target = next(
+                        (ev for ev in getattr(scenario, "events", [])
+                         if ev.label == "malicious"), None
+                    )
+            except Exception:  # noqa: BLE001
+                target = None
+        if target is None:
+            return
+        case = explain_case(rule_yaml, target.event, scenario)
+        if case.get("error"):
+            return
+        st.markdown("#### Autopsie et contre-factuels (XAI)")
+        if case.get("matched"):
+            st.caption(
+                f"Événement {target.index} détecté. Clause active : "
+                f"{case.get('explanation') or '(non identifiée)'}"
+            )
+        else:
+            st.caption(f"Événement {target.index} non détecté par la règle.")
+        cfs = case.get("counterfactuals") or []
+        if cfs:
+            st.dataframe(
+                [
+                    {
+                        "champ": cf["field"],
+                        "valeur actuelle": _short(cf["original"]),
+                        "valeur alternative": _short(cf["replacement"]),
+                        "avant": "détecté" if cf["before"] else "non détecté",
+                        "après": "détecté" if cf["after"] else "non détecté",
+                        "source": f"événement {cf['source_event_index']} ({cf['source_label']})",
+                    }
+                    for cf in cfs
+                ],
+                width="stretch",
+                hide_index=True,
+            )
+            st.caption(format_counterfactual(cfs[0]))
+        else:
+            st.caption("Aucun contre-factuel minimal à un champ trouvé.")
+    except Exception:  # noqa: BLE001 - l'explication ne doit pas casser les tests
+        return
 
 
 def render(S: Any) -> None:
@@ -107,6 +175,8 @@ def render(S: Any) -> None:
         if flash.get("diff"):
             st.markdown("**Différentiel v1 → v2**")
             st.code(str(flash["diff"]), language="diff")
+
+    _render_counterfactuals(rule_yaml, outcome, scenario)
 
     cols = st.columns(7)
     metrics = [

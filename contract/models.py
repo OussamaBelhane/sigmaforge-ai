@@ -1,12 +1,10 @@
 """Contrat de regle SigmaForge AI (SF-ARCH-02, section 04) - fige J1.
 
-Ce fichier est partage par les lots A, B et C. Il ne se modifie qu'en revue des trois.
-Si votre depot contient deja contract/models.py (redige par C), GARDEZ LE VOTRE :
-cette copie sert uniquement a faire tourner le lot A seul.
+Ce fichier definit le contrat commun aux modules de generation, de validation
+et d'evaluation de SigmaForge AI.
 
-Les classes AnnotatedEvent et Scenario (en bas) sont une PROPOSITION du lot A :
-elles apparaissent dans les signatures figees mais pas dans l'extrait SF-ARCH-02.
-A valider par B et C avant usage.
+Les classes AnnotatedEvent et Scenario (en bas) decrivent les evenements
+annotes et les scenarios utilises par le pipeline v3.
 """
 from datetime import datetime
 from typing import Literal
@@ -85,7 +83,7 @@ class RuleEnvelope(BaseModel):
     created_at: datetime
 
 
-# --- PROPOSITION LOT A (a valider en revue des trois) -----------------------
+# --- Specification de generation structuree (v3) ---------------------------
 
 class AnnotatedEvent(BaseModel):
     index: int

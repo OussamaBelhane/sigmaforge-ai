@@ -1,0 +1,6 @@
+scenario_id,usable,tp,fp,tn,fn,precision,recall,f1,selected_index,valid_candidates,disagreement_rate,generator_calls,accepted_revisions,seconds,error
+SC01,True,5,1,82,0,0.8333,1.0,0.9091,0,3,0.0476,4,0,82.62,
+SC02,True,5,6,376,0,0.4545,1.0,0.625,0,3,0.0,6,0,125.07,
+SC03,True,4,0,800,1,1.0,0.8,0.8889,2,3,0.0006,5,0,182.23,
+SC04,True,5,0,800,0,1.0,1.0,1.0,0,3,0.0,3,0,37.94,
+SC05,True,6,0,1552,0,1.0,1.0,1.0,0,3,0.0,4,0,81.77,

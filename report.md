@@ -1,7 +1,7 @@
 # SigmaForge AI - Rapport expérimental (v3)
 
 **Projet 11 - Génération assistée de règles Sigma par LLM local**
-Équipe : Otman Saadouni, Salah-Eddine Kouhail, Oussama Belhane - décembre 2026
+Réalisé par Oussama Belhane - décembre 2026
 Encadrant : Pr. Idriss MOUMEN
 
 ---
@@ -51,8 +51,9 @@ protocole et le cœur technique :
 - Pipeline de génération structurée, validation à quatre drapeaux et réparation
   par contre-exemples.
 - Comparaison expérimentale sur test séparé et rapport d'erreurs et de limites.
-- Application Streamlit à cinq onglets, export YAML/JSON/rapport et 102 tests
-  automatiques.
+- Application Streamlit à cinq onglets, export YAML/JSON/rapport, 110 tests
+  automatiques et trois extensions IA : Best-of-N avec vérificateur, benchmark
+  de modèles et de représentation, contre-factuels et auto-consistance.
 
 ---
 
@@ -301,6 +302,96 @@ dégradation proposée par le modèle.
   trois valeurs par clause et est rejetée par Pydantic, puis une seconde réponse
   valide est acceptée.
 
+
+### 4.6 Extension IA : génération Best-of-N avec vérificateur
+
+Pour dépasser la génération en un seul appel, `refinement/best_of_n.py` échantillonne
+**K = 3 candidats** par scénario avec des températures `0.0, 0.5, 0.8`. Chaque
+candidat est compilé et validé ; une erreur de schéma ou de compilation déclenche
+un unique nouvel essai avec retour d'erreur. Les candidats valides sont notés
+**uniquement sur le développement**, puis le vérificateur choisit le meilleur
+selon F1, nombre d'erreurs, faux positifs et parcimonie (nombre de clauses et de
+valeurs). La règle sélectionnée passe ensuite dans la boucle de réparation par
+contre-exemples, puis le test final est évalué une seule fois.
+
+| Scénario | F1 test single-shot | F1 test Best-of-N | Candidats valides | Règles distinctes | Désaccord | Appels |
+|---|---:|---:|---:|---:|---:|---:|
+| SC01 | 0,909 | 0,909 | 3 | 3 | 0,0476 | 4 |
+| SC02 | 0,625 | 0,625 | 3 | 2 | 0,0000 | 6 |
+| SC03 | 0,889 | 0,889 | 3 | 3 | 0,0006 | 5 |
+| SC04 | 1,000 | 1,000 | 3 | 1 | 0,0000 | 3 |
+| SC05 | 1,000 | 1,000 | 3 | 2 | 0,0000 | 4 |
+| **Total** | **0,862** | **0,862** | **15/15** | | | **22** |
+
+Sur le développement, Best-of-N atteint le même F1 micro que le single-shot
+(0,884) et sélectionne un candidat équivalent sur le test (TP 25, FP 7, FN 1,
+F1 0,862). Aucune révision n'a été acceptée. Le coût passe de 373 secondes et
+9 appels à 510 secondes et 22 appels. Le résultat est honnête : sur ce petit
+modèle et ce prompt, l'échantillonnage à température contrôlée produit peu de
+diversité utile, et les candidats convergent vers les mêmes décisions. Best-of-N
+sert ici de garde-fou et de mesure d'incertitude, pas d'amélioration de score.
+
+### 4.7 Extension IA : benchmark des modèles et de la représentation
+
+Le benchmark compare deux modèles locaux de 3 milliards de paramètres avec la même
+sortie JSON structurée et le même compilateur, ainsi qu'une ablation de
+représentation sur le cas SC04.
+
+| Configuration | Modèle | Règles valides | TP | FP | Précision | Rappel | F1 micro | Macro-F1 | Temps |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| JSON structuré + compilateur | qwen2.5-coder:3b | 5/5 | 25/26 | 7 | 0,781 | 0,962 | 0,862 | 0,885 | 201 s |
+| JSON structuré + compilateur | qwen2.5:3b | 2/5 | 11/26 | 0 | 1,000 | 0,423 | 0,595 | 0,400 | 484 s |
+
+Le modèle spécialisé code `qwen2.5-coder:3b` respecte le schéma sur les cinq
+scénarios et atteint le meilleur F1 (0,862). Le modèle général `qwen2.5:3b`
+n'est valide que sur SC04 et SC05 (2/5) : sur SC01 et SC03 il invente des
+valeurs absentes du développement (`base64`, chemins de registre tronqués), et
+sur SC02 il produit plus de trois valeurs par clause, rejetées par le schéma.
+Quand il est valide, il obtient une précision de 1,000 mais un rappel de 0,423,
+pour un temps CPU plus long (484 s contre 201 s). La spécialisation code et le
+respect du format comptent donc autant que la taille du modèle.
+
+**Ablation de représentation (cas SC04).** Avec le même prompt, les mêmes
+exemples de développement, le même retrieval et le même modèle
+`qwen2.5-coder:3b`, le YAML brut sans compilateur a produit une règle dont la
+condition était `condition: 1` au lieu de `condition: selection`. La validation
+a rejeté la règle (`SCHEMA-DETECTION`) après 92 secondes. Le JSON structuré de
+la même configuration produit une règle valide et parfaite sur SC04 (5/5,
+0 faux positif). Le compilateur déterministe n'est donc pas cosmétique : il
+transforme une sortie de modèle faillible en YAML exploitable.
+
+**Note sur Llama 3.2 3B.** Une exécution structurée a été lancée sur
+`llama3.2:3b` : SC01 et SC02 ont été terminés (2/2 valides, TP 4 sur 10,
+F1 partiel 0,571) avant arrêt pour latence CPU excessive (358 s pour deux
+scénarios). Ce modèle n'entre pas dans le tableau agrégé complet ; le détail
+partiel est dans `experiments/out/model_benchmark_llama_partial.json`.
+
+### 4.8 Extension IA : explication par contre-factuels et auto-consistance
+
+`testing/counterfactual.py` produit deux niveaux d'explication pour une règle et
+un événement :
+
+1. **Trace de décision** : clauses exactes qui déclenchent (via pySigma) ;
+2. **Contre-factuel minimal** : une modification d'un seul champ, utilisant une
+   valeur réelle observée dans un événement de la classe opposée, qui inverse la
+   décision de la règle.
+
+Exemples produits sur les règles finales (`experiments/out/xai_v3.json`) :
+
+| Scénario | Sens | Modification minimale | Source de la valeur |
+|---|---|---|---|
+| SC02 | détecté vers bénin | `Image` : `schtasks.exe` vers `sc.exe` | événement bénin 645 |
+| SC04 | détecté vers bénin | `EventID` : `4720` vers `4690` | événement bénin 7 |
+| SC05 | détecté vers bénin | `GrantedAccess` : `0x1fffff` vers `0x40` | événement bénin 88 |
+
+L'onglet Tests de l'interface affiche la clause active et le tableau des
+contre-factuels pour le premier événement détecté ou le premier faux positif.
+La seconde mesure d'incertitude est l'**auto-consistance** entre les K candidats
+Best-of-N : accord moyen par paires sur les décisions de développement. Le
+désaccord reste faible (0 à 4,8 %), avec un écart de F1 de développement allant
+jusqu'à 0,17 sur SC01 et 0,12 sur SC03. Les candidats sont donc globalement
+stables, mais leur qualité varie encore selon l'échantillon.
+
 ---
 
 ## 5. Limites et menaces sur la validité
@@ -336,7 +427,9 @@ dégradation proposée par le modèle.
 La v3 transforme SigmaForge AI en système expérimental traçable : le LLM ne produit
 plus du YAML libre mais une spécification JSON vérifiée, les exemples et la
 réparation viennent exclusivement du développement, et le test final n'est touché
-qu'après la règle figée. Les résultats mesurés sont présentés ci-dessus avec leurs
+qu'après la règle figée. Trois extensions IA complètent le dispositif : Best-of-N
+avec vérificateur, benchmark de modèles et de représentation, et explication par
+contre-factuels avec mesure d'auto-consistance. Les résultats mesurés sont présentés ci-dessus avec leurs
 limites ; la comparaison montre ce qu'apportent le retrieval et la réparation par
 contre-exemples sur un test séparé. Les priorités suivantes sont un modèle local
 plus grand sur GPU, davantage de positifs réels par scénario et une séparation par
@@ -379,4 +472,4 @@ python -m pytest -q
   `eval_v3_scenarios.csv`.
 - Code : `rag/`, `llm/`, `prompts/`, `validation/`, `refinement/`, `testing/`,
   `metrics/`, `export/`, `interface/`, `scripts/`.
-- Tests : 102 tests dans `tests/`, sans Ollama ni réseau.
+- Tests : 110 tests dans `tests/`, sans Ollama ni réseau.

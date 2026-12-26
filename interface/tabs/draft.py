@@ -1,4 +1,4 @@
-"""Streamlit Draft tab (Lot B, pipeline v3).
+"""Streamlit Draft tab (pipeline v3).
 
 Le LLM produit une specification JSON (RuleSpec) ; le compilateur deterministe
 llm/sigma_compiler.py construit le YAML Sigma et les controles de validation

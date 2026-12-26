@@ -12,3 +12,5 @@ Ils ne sont utilisés par aucune évaluation active.
 
 Les résultats actifs sont dans `experiments/out/eval_v3.json` et
 `experiments/out/eval_v3_summary.csv`.
+
+- `README_LOT_A_legacy.md` : note historique de l’ancien découpage en lots.

@@ -101,7 +101,35 @@ non par campagne complète, label « normal » défini par la règle cible, huit
 exclusions d'annotation documentées, périmètre Sigma limité (pas d'agrégation ni
 de corrélation) et latence CPU élevée.
 
-## 4. Vérification
+## 4. Extensions IA
+
+**Pourquoi Best-of-N ?**
+Pour dépasser le prompt unique, le pipeline échantillonne K=3 spécifications
+(températures 0,0, 0,5 et 0,8), les compile, les valide et les note sur le
+développement. Le vérificateur choisit selon F1, erreurs, faux positifs et
+parcimonie, puis la réparation par contre-exemples s'applique. Résultat mesuré :
+même F1 test 0,862 que le single-shot, 22 appels et 510 s contre 9 appels et
+373 s, aucune révision acceptée. L'auto-consistance montre un désaccord très
+faible (0 à 4,8 %). Conclusion honnête : avec ce petit modèle, les candidats
+convergent et Best-of-N n'améliore pas le score ; il sert de garde-fou et de
+mesure d'incertitude.
+
+**Que montre le benchmark des modèles et de la représentation ?**
+Le benchmark compare deux modèles locaux avec la même sortie structurée :
+- `qwen2.5-coder:3b` : 5/5 règles valides, 25/26 attaques, 7 faux positifs, F1 0,862, 201 s.
+- `qwen2.5:3b` : 2/5 règles valides (SC04, SC05), 11/26 attaques, 0 faux positif, F1 0,595, 484 s ; sur les autres scénarios il invente des valeurs ou dépasse le schéma.
+- YAML brut avec le même prompt sur SC04 : `condition: 1` produit par le modèle, règle rejetée par le schéma (`SCHEMA-DETECTION`) après 92 s, alors que le JSON compilé donne une règle valide à 5/5.
+- `llama3.2:3b` a été lancé mais terminé sur 2 scénarios seulement (latence CPU excessive) ; détail partiel dans `model_benchmark_llama_partial.json`.
+
+**Comment fonctionnent les contre-factuels ?**
+`testing/counterfactual.py` identifie les clauses actives avec pySigma et cherche
+la modification d'un seul champ, à partir d'une valeur réelle d'un événement de
+label opposé, qui inverse la décision. Exemples : SC02 `Image schtasks.exe` vers
+`sc.exe` (événement bénin 645), SC04 `EventID 4720` vers `4690` (événement bénin
+7), SC05 `GrantedAccess 0x1fffff` vers `0x40` (événement bénin 88). L'onglet
+Tests affiche la trace et le tableau des contre-factuels.
+
+## 5. Vérification
 
 ```bash
 python scripts/build_dataset.py --check

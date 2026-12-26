@@ -1,0 +1,298 @@
+{
+  "created_at": "2026-12-26T12:41:07+00:00",
+  "note": "llama3.2:3b structured: SC01 et SC02 executes, arretes pour latence CPU",
+  "rows": [
+    {
+      "config_id": "llama32_3b_structured",
+      "model": "llama3.2:3b",
+      "representation": "structured_json_compiler",
+      "prompt_version": "sigma-prompt-v3-structured",
+      "scenario_id": "SC01",
+      "dev": {
+        "scored": true,
+        "usable": true,
+        "tp": 2,
+        "fp": 0,
+        "tn": 101,
+        "fn": 9,
+        "precision": 1.0,
+        "recall": 0.18181818181818182,
+        "f1": 0.3076923076923077,
+        "false_positives": [],
+        "false_positive_count": 0
+      },
+      "test": {
+        "scored": true,
+        "usable": true,
+        "tp": 4,
+        "fp": 0,
+        "tn": 83,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.8,
+        "f1": 0.888888888888889,
+        "false_positives": [],
+        "false_positive_count": 0
+      },
+      "usable": true,
+      "rule_yaml": "title: SigmaForge AI - T1059.001 - SC01\nid: dff0de93-041a-5995-885a-8581ef1d4e25\nstatus: experimental\ndescription: Empire PowerShell launcher avec commande encodee base64\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  selection:\n    Image|endswith: powershell.exe\n    CommandLine|contains: powershell.exe\n  filter:\n    Image|endswith: cmd.exe\n  condition: selection and not filter\ntags:\n- attack.t1059.001\nlevel: medium\n",
+      "spec": {
+        "selection": [
+          {
+            "field": "Image",
+            "modifier": "endswith",
+            "values": [
+              "powershell.exe"
+            ]
+          },
+          {
+            "field": "CommandLine",
+            "modifier": "contains",
+            "values": [
+              "powershell.exe"
+            ]
+          }
+        ],
+        "filter": [
+          {
+            "field": "Image",
+            "modifier": "endswith",
+            "values": [
+              "cmd.exe"
+            ]
+          }
+        ]
+      },
+      "validation": {
+        "yaml_ok": true,
+        "schema_ok": true,
+        "pysigma_ok": true,
+        "subset_ok": true,
+        "issues": []
+      },
+      "raw_response": "{\n  \"selection\": [\n    {\n      \"field\": \"Image\",\n      \"modifier\": \"endswith\",\n      \"values\": [\"powershell.exe\"]\n    },\n    {\n      \"field\": \"CommandLine\",\n      \"modifier\": \"contains\",\n      \"values\": [\"powershell.exe\"]\n    }\n  ],\n  \"filter\": [\n    {\n      \"field\": \"Image\",\n      \"modifier\": \"endswith\",\n      \"values\": [\"cmd.exe\"]\n    }\n  ]\n}",
+      "steps": [
+        {
+          "version": 1,
+          "kind": "initial",
+          "accepted": true,
+          "note": "initial candidate valid",
+          "prompt_version": "sigma-prompt-v3-structured",
+          "raw_response": "{\n  \"selection\": [\n    {\n      \"field\": \"Image\",\n      \"modifier\": \"endswith\",\n      \"values\": [\"powershell.exe\"]\n    },\n    {\n      \"field\": \"CommandLine\",\n      \"modifier\": \"contains\",\n      \"values\": [\"powershell.exe\"]\n    }\n  ],\n  \"filter\": [\n    {\n      \"field\": \"Image\",\n      \"modifier\": \"endswith\",\n      \"values\": [\"cmd.exe\"]\n    }\n  ]\n}",
+          "spec": {
+            "selection": [
+              {
+                "field": "Image",
+                "modifier": "endswith",
+                "values": [
+                  "powershell.exe"
+                ]
+              },
+              {
+                "field": "CommandLine",
+                "modifier": "contains",
+                "values": [
+                  "powershell.exe"
+                ]
+              }
+            ],
+            "filter": [
+              {
+                "field": "Image",
+                "modifier": "endswith",
+                "values": [
+                  "cmd.exe"
+                ]
+              }
+            ]
+          },
+          "rule_yaml": "title: SigmaForge AI - T1059.001 - SC01\nid: dff0de93-041a-5995-885a-8581ef1d4e25\nstatus: experimental\ndescription: Empire PowerShell launcher avec commande encodee base64\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  selection:\n    Image|endswith: powershell.exe\n    CommandLine|contains: powershell.exe\n  filter:\n    Image|endswith: cmd.exe\n  condition: selection and not filter\ntags:\n- attack.t1059.001\nlevel: medium\n",
+          "validation": {
+            "yaml_ok": true,
+            "schema_ok": true,
+            "pysigma_ok": true,
+            "subset_ok": true,
+            "issues": []
+          },
+          "dev": {
+            "tp": 2,
+            "fp": 0,
+            "tn": 101,
+            "fn": 9,
+            "precision": 1.0,
+            "recall": 0.18181818181818182,
+            "f1": 0.3076923076923077,
+            "false_positives": []
+          },
+          "seconds": 203.28
+        }
+      ],
+      "calls": 1,
+      "seconds": 203.57,
+      "error": null,
+      "retrieved": [
+        "e32d4572-9826-4738-b651-95fa63747e8a",
+        "fdb62a13-9a81-4e5c-a38f-ea93a16f6d7c",
+        "fb843269-508c-4b76-8b8d-88679db22ce7",
+        "ca2092a1-c273-4878-9b4b-0d60115bf5ea"
+      ]
+    },
+    {
+      "config_id": "llama32_3b_structured",
+      "model": "llama3.2:3b",
+      "representation": "structured_json_compiler",
+      "prompt_version": "sigma-prompt-v3-structured",
+      "scenario_id": "SC02",
+      "dev": {
+        "scored": true,
+        "usable": true,
+        "tp": 0,
+        "fp": 0,
+        "tn": 574,
+        "fn": 8,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null,
+        "false_positives": [],
+        "false_positive_count": 0
+      },
+      "test": {
+        "scored": true,
+        "usable": true,
+        "tp": 0,
+        "fp": 0,
+        "tn": 382,
+        "fn": 5,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null,
+        "false_positives": [],
+        "false_positive_count": 0
+      },
+      "usable": true,
+      "rule_yaml": "title: SigmaForge AI - T1053.005 - SC02\nid: 0f14e655-b364-5754-967a-77e09893cc15\nstatus: experimental\ndescription: Creation de tache planifiee de persistance via schtasks.exe\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  selection:\n    Image|endswith: schtasks.exe\n    CommandLine|contains: schtasks  /create\n  filter:\n    ParentImage|endswith: cmd.exe\n  condition: selection and not filter\ntags:\n- attack.t1053.005\nlevel: medium\n",
+      "spec": {
+        "selection": [
+          {
+            "field": "Image",
+            "modifier": "endswith",
+            "values": [
+              "schtasks.exe"
+            ]
+          },
+          {
+            "field": "CommandLine",
+            "modifier": "contains",
+            "values": [
+              "schtasks  /create"
+            ]
+          }
+        ],
+        "filter": [
+          {
+            "field": "ParentImage",
+            "modifier": "endswith",
+            "values": [
+              "cmd.exe"
+            ]
+          }
+        ]
+      },
+      "validation": {
+        "yaml_ok": true,
+        "schema_ok": true,
+        "pysigma_ok": true,
+        "subset_ok": true,
+        "issues": []
+      },
+      "raw_response": "{\n  \"selection\": [\n    {\n      \"field\": \"Image\",\n      \"modifier\": \"endswith\",\n      \"values\": [\"schtasks.exe\"]\n    },\n    {\n      \"field\": \"CommandLine\",\n      \"modifier\": \"contains\",\n      \"values\": [\"schtasks  /create\"]\n    }\n  ],\n  \"filter\": [\n    {\n      \"field\": \"ParentImage\",\n      \"modifier\": \"endswith\",\n      \"values\": [\"cmd.exe\"]\n    }\n  ]\n}",
+      "steps": [
+        {
+          "version": 1,
+          "kind": "initial",
+          "accepted": true,
+          "note": "initial candidate valid",
+          "prompt_version": "sigma-prompt-v3-structured",
+          "raw_response": "{\n  \"selection\": [\n    {\n      \"field\": \"Image\",\n      \"modifier\": \"endswith\",\n      \"values\": [\"schtasks.exe\"]\n    },\n    {\n      \"field\": \"CommandLine\",\n      \"modifier\": \"contains\",\n      \"values\": [\"schtasks  /create\"]\n    }\n  ],\n  \"filter\": [\n    {\n      \"field\": \"ParentImage\",\n      \"modifier\": \"endswith\",\n      \"values\": [\"cmd.exe\"]\n    }\n  ]\n}",
+          "spec": {
+            "selection": [
+              {
+                "field": "Image",
+                "modifier": "endswith",
+                "values": [
+                  "schtasks.exe"
+                ]
+              },
+              {
+                "field": "CommandLine",
+                "modifier": "contains",
+                "values": [
+                  "schtasks  /create"
+                ]
+              }
+            ],
+            "filter": [
+              {
+                "field": "ParentImage",
+                "modifier": "endswith",
+                "values": [
+                  "cmd.exe"
+                ]
+              }
+            ]
+          },
+          "rule_yaml": "title: SigmaForge AI - T1053.005 - SC02\nid: 0f14e655-b364-5754-967a-77e09893cc15\nstatus: experimental\ndescription: Creation de tache planifiee de persistance via schtasks.exe\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  selection:\n    Image|endswith: schtasks.exe\n    CommandLine|contains: schtasks  /create\n  filter:\n    ParentImage|endswith: cmd.exe\n  condition: selection and not filter\ntags:\n- attack.t1053.005\nlevel: medium\n",
+          "validation": {
+            "yaml_ok": true,
+            "schema_ok": true,
+            "pysigma_ok": true,
+            "subset_ok": true,
+            "issues": []
+          },
+          "dev": {
+            "tp": 0,
+            "fp": 0,
+            "tn": 574,
+            "fn": 8,
+            "precision": null,
+            "recall": 0.0,
+            "f1": null,
+            "false_positives": []
+          },
+          "seconds": 153.73
+        }
+      ],
+      "calls": 1,
+      "seconds": 154.09,
+      "error": null,
+      "retrieved": [
+        "89ca78fd-b37c-4310-b3d3-81a023f83936",
+        "81325ce1-be01-4250-944f-b4789644556f",
+        "f91e51c9-f344-4b32-969b-0b6f6b8537d4",
+        "7a02e22e-b885-4404-b38b-1ddc7e65258a"
+      ]
+    }
+  ],
+  "summary_partial_test": {
+    "llama32_3b_structured": {
+      "model": "llama3.2:3b",
+      "representation": "structured_json_compiler",
+      "prompt_version": "sigma-prompt-v3-structured",
+      "scenarios": 2,
+      "usable": 2,
+      "valid_rate": 1.0,
+      "micro": {
+        "tp": 4,
+        "fp": 0,
+        "tn": 465,
+        "fn": 6,
+        "precision": 1.0,
+        "recall": 0.4,
+        "f1": 0.5714285714285715
+      },
+      "macro_f1": 0.4444,
+      "total_calls": 2,
+      "total_seconds": 357.66
+    }
+  }
+}

@@ -16,6 +16,7 @@ modèle avec `ollama run qwen2.5-coder:3b "OK"` avant la soutenance et prévoir
    Ollama est vert dans la barre latérale.
 4. Optionnel : préparer `experiments/out/eval_v3_summary.csv` et
    `experiments/out/eval_v3_scenarios.csv` pour montrer les chiffres du test.
+5. Vérifier `pytest -q` : 110 tests verts avant la démonstration.
 
 ## Déroulé (7 minutes)
 
@@ -47,8 +48,10 @@ contre-exemples, puis la teste une seule fois sur un test séparé. »
    - le YAML compilé ;
    - les quatre drapeaux de validation (YAML, Schéma, pySigma, Sous-ensemble).
 4. Onglet **Tests** : cliquer sur « Exécuter les tests ». Montrer TP / FP / TN /
-   FN et l'autopsie. Le brouillon attendu détecte les deux créations de compte
-   (`EventID: 4720`) sans fausse alerte.
+   FN et l'autopsie. La section « Autopsie et contre-factuels (XAI) » trace la
+   clause active et propose un contre-factuel réel (`EventID 4720` vers `5158`)
+   qui fait basculer la décision. Le brouillon attendu détecte les deux créations
+   de compte (`EventID: 4720`) sans fausse alerte.
 5. Pour montrer la correction d'un faux positif : revenir dans **Brouillon** et
    cliquer sur **« Démo F5 large »**. Le brouillon large sélectionne
    `Channel: Security` et déclenche donc les 251 événements normaux. Relancer
@@ -60,7 +63,7 @@ contre-exemples, puis la teste une seule fois sur un test séparé. »
 6. Onglet **Export** : cliquer sur « Exporter les preuves ». Montrer les trois
    fichiers écrits et relus : `rule.yml`, `rule.json`, `report.md`.
 
-### 3:00 - 5:30 · Résultats sur le test séparé
+### 3:00 - 4:45 · Résultats sur le test séparé
 
 Résultats mesurés sur le split de test séparé (26 attaques, 3 617 normaux),
 modèle `qwen2.5-coder:3b`, CPU 4 cœurs sans GPU, 5 scénarios :
@@ -87,7 +90,20 @@ modèle `qwen2.5-coder:3b`, CPU 4 cœurs sans GPU, 5 scénarios :
 - Détail complet et historique des décisions : `experiments/out/eval_v3.json`,
   `experiments/out/eval_v3_summary.csv`, `experiments/out/eval_v3_scenarios.csv`.
 
-### 5:30 - 7:00 · Limites et conclusion
+### 4:45 - 5:45 · Extensions IA mesurées
+
+- **Best-of-N avec vérificateur** : K=3 candidats, 15/15 valides, même F1 test
+  0,862, 22 appels et 510 s contre 9 et 373 s. Résultat négatif honnête sur le
+  score ; auto-consistance élevée (désaccord 0 à 4,8 %).
+- **Benchmark modèles et représentation** : `qwen2.5-coder:3b` structuré 5/5
+  valides, TP 25/26, FP 7, F1 0,862, 201 s ; `qwen2.5:3b` structuré 2/5 valides,
+  TP 11/26, FP 0, F1 0,595, 484 s. YAML brut sur SC04 rejeté par le schéma
+  (`condition: 1`), JSON compilé valide et parfait sur SC04.
+- **Contre-factuels** : `EventID 4720 -> 4690` (SC04), `GrantedAccess
+  0x1fffff -> 0x40` (SC05) ; l'onglet Tests affiche la trace et le tableau XAI.
+- 110 tests automatiques verts ; captures dans `docs/screenshots/`.
+
+### 5:45 - 7:00 · Limites et conclusion
 
 - 26 positifs au test seulement : métriques descriptives, pas inférentielles.
 - Modèle 3B sur CPU : lent et imparfait ; une erreur de forme est bloquée par le

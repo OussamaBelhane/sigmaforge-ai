@@ -1,0 +1,19 @@
+{
+  "observed_at": "2026-12-26T13:20:12+00:00",
+  "scenario_id": "SC04",
+  "model": "qwen2.5-coder:3b",
+  "representation": "raw_yaml_same_prompt",
+  "prompt_version": "sigma-prompt-v3-yaml-raw",
+  "seconds": 91.6,
+  "calls": 1,
+  "rule_yaml": "title: Suspicious Windows Local Account Creation\nid: 5f2d4d23-1234-4567-8901-0123456789ab\nstatus: experimental\ndescription: Detection of suspicious local account creation events.\nlogsource:\n  product: windows\n  service: security\ndetection:\n  selection:\n    EventID: 4720\n    Channel: Security\n  condition: 1\ntags:\n- attack.t1136.001\nlevel: high\n",
+  "schema_issues": [
+    {
+      "stage": "schema",
+      "code": "SCHEMA-DETECTION",
+      "message": "detection.condition doit etre une chaine"
+    }
+  ],
+  "usable": false,
+  "note": "YAML brut avec le meme prompt et les memes exemples que le pipeline JSON; le modele ecrit condition: 1 au lieu de condition: selection."
+}
