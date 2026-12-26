@@ -97,8 +97,10 @@ modèle `qwen2.5-coder:3b`, CPU 4 cœurs sans GPU, 5 scénarios :
   score ; auto-consistance élevée (désaccord 0 à 4,8 %).
 - **Benchmark modèles et représentation** : `qwen2.5-coder:3b` structuré 5/5
   valides, TP 25/26, FP 7, F1 0,862, 201 s ; `qwen2.5:3b` structuré 2/5 valides,
-  TP 11/26, FP 0, F1 0,595, 484 s. YAML brut sur SC04 rejeté par le schéma
-  (`condition: 1`), JSON compilé valide et parfait sur SC04.
+  TP 11/26, FP 0, F1 0,595, 484 s. `llama3.2:3b` partiel sur SC01-SC02 : 2/2
+  valides, TP 4/10, FP 0, F1 0,571, 358 s, arrêté pour latence CPU. YAML brut sur
+  SC04 rejeté par le schéma (`condition: 1`), JSON compilé valide et parfait sur
+  SC04.
 - **Contre-factuels** : `EventID 4720 -> 4690` (SC04), `GrantedAccess
   0x1fffff -> 0x40` (SC05) ; l'onglet Tests affiche la trace et le tableau XAI.
 - 110 tests automatiques verts ; captures dans `docs/screenshots/`.

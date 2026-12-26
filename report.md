@@ -335,12 +335,14 @@ sert ici de garde-fou et de mesure d'incertitude, pas d'amélioration de score.
 
 Le benchmark compare deux modèles locaux de 3 milliards de paramètres avec la même
 sortie JSON structurée et le même compilateur, ainsi qu'une ablation de
-représentation sur le cas SC04.
+représentation sur le cas SC04. Une exécution partielle de `llama3.2:3b` est
+aussi reportée dans le tableau.
 
 | Configuration | Modèle | Règles valides | TP | FP | Précision | Rappel | F1 micro | Macro-F1 | Temps |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
 | JSON structuré + compilateur | qwen2.5-coder:3b | 5/5 | 25/26 | 7 | 0,781 | 0,962 | 0,862 | 0,885 | 201 s |
 | JSON structuré + compilateur | qwen2.5:3b | 2/5 | 11/26 | 0 | 1,000 | 0,423 | 0,595 | 0,400 | 484 s |
+| JSON structuré + compilateur | llama3.2:3b (partiel)* | 2/2* | 4/10 | 0 | 1,000 | 0,400 | 0,571 | 0,444 | 358 s |
 
 Le modèle spécialisé code `qwen2.5-coder:3b` respecte le schéma sur les cinq
 scénarios et atteint le meilleur F1 (0,862). Le modèle général `qwen2.5:3b`
@@ -362,9 +364,10 @@ transforme une sortie de modèle faillible en YAML exploitable.
 
 **Note sur Llama 3.2 3B.** Une exécution structurée a été lancée sur
 `llama3.2:3b` : SC01 et SC02 ont été terminés (2/2 valides, TP 4 sur 10,
-F1 partiel 0,571) avant arrêt pour latence CPU excessive (358 s pour deux
-scénarios). Ce modèle n'entre pas dans le tableau agrégé complet ; le détail
-partiel est dans `experiments/out/model_benchmark_llama_partial.json`.
+0 faux positif, F1 partiel 0,571) avant arrêt pour latence CPU excessive
+(358 s pour deux scénarios). La ligne étoilée est donc un résultat partiel sur
+deux scénarios seulement, pas une comparaison complète sur les cinq ; le détail
+est dans `experiments/out/model_benchmark_llama_partial.json`.
 
 ### 4.8 Extension IA : explication par contre-factuels et auto-consistance
 

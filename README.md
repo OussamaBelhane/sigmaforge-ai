@@ -106,8 +106,10 @@ Captures de vérification de l'interface, de la présentation et du rapport :
   élevée (désaccord 0 à 4,8 %).
 - **Benchmark modèles** (`experiments/model_benchmark.py`) : `qwen2.5-coder:3b`
   structuré 5/5 règles valides, TP 25/26, FP 7, F1 0,862 ; `qwen2.5:3b`
-  structuré 2/5 valides, TP 11/26, FP 0, F1 0,595. YAML brut sur SC04 rejeté
-  par le schéma (`condition: 1`), alors que le JSON compilé est valide.
+  structuré 2/5 valides, TP 11/26, FP 0, F1 0,595. `llama3.2:3b` a été exécuté
+  partiellement sur SC01 et SC02 (2/2 valides, TP 4/10, FP 0, F1 0,571, 358 s)
+  avant arrêt pour latence CPU. YAML brut sur SC04 rejeté par le schéma
+  (`condition: 1`), alors que le JSON compilé est valide.
 - **Explicabilité** (`testing/counterfactual.py`) : trace des clauses actives
   et contre-factuels minimaux avec des valeurs réelles (`EventID 4720 -> 4690`,
   `GrantedAccess 0x1fffff -> 0x40`). L'onglet Tests affiche ces explications

@@ -332,6 +332,7 @@ detection:
       <tr><th>Modèle, JSON structuré</th><th class="n">Valides</th><th class="n">TP / FP</th><th class="n">F1 test</th><th class="n">Temps</th></tr>
       <tr><td class="v"><b class="v">qwen2.5-coder:3b</b></td><td class="n"><b class="v">5 / 5</b></td><td class="n">25 / 7</td><td class="n"><b class="v">0,86</b></td><td class="n">201 s</td></tr>
       <tr><td><b>qwen2.5:3b</b></td><td class="n">2 / 5</td><td class="n">11 / 0</td><td class="n">0,60</td><td class="n">484 s</td></tr>
+      <tr><td><b>llama3.2:3b*</b></td><td class="n">2 / 2*</td><td class="n">4 / 0</td><td class="n">0,57*</td><td class="n">358 s</td></tr>
     </table>
     <div style="flex:0 0 470px">
       <p style="margin-bottom:16px"><b>YAML brut, même prompt (SC04)</b></p>
@@ -340,7 +341,7 @@ detection:
       <p style="margin-top:18px">Le JSON structuré de la même configuration produit une règle valide et parfaite sur SC04.</p>
     </div>
   </div>
-  <p class="pied">Même prompt, mêmes exemples dev, même retrieval. Llama3.2:3b arrêté après 2 scénarios (latence CPU).</p>
+  <p class="pied">* llama3.2:3b : résultat partiel sur SC01 et SC02, arrêté pour latence CPU. Même prompt, mêmes exemples dev, même retrieval.</p>
 </section>
 
 <section class="slide" data-partie="Résultats">
