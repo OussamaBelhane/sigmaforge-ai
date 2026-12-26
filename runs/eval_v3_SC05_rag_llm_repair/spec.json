@@ -1,0 +1,20 @@
+{
+  "selection": [
+    {
+      "field": "TargetImage",
+      "modifier": "endswith",
+      "values": [
+        "lsass.exe"
+      ]
+    },
+    {
+      "field": "GrantedAccess",
+      "modifier": "exact",
+      "values": [
+        "0x1438",
+        "0x1fffff"
+      ]
+    }
+  ],
+  "filter": []
+}

@@ -1,0 +1,63 @@
+{
+  "scenario_id": "SC01",
+  "version": 1,
+  "origin": "rag_llm",
+  "rule_yaml": "title: SigmaForge AI - T1059.001 - SC01\nid: dff0de93-041a-5995-885a-8581ef1d4e25\nstatus: experimental\ndescription: Empire PowerShell launcher avec commande encodee base64\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  selection:\n    Image|endswith:\n    - powershell.exe\n    - cmd.exe\n    CommandLine|contains:\n    - powershell\n    - cmd\n  condition: selection\ntags:\n- attack.t1059.001\nlevel: medium\n",
+  "evidence": [
+    {
+      "kind": "retrieved_rule",
+      "rule_id": "e32d4572-9826-4738-b651-95fa63747e8a",
+      "title": "Base64 Encoded PowerShell Command Detected",
+      "similarity": 0.8087,
+      "note": null
+    },
+    {
+      "kind": "retrieved_rule",
+      "rule_id": "fdb62a13-9a81-4e5c-a38f-ea93a16f6d7c",
+      "title": "PowerShell Base64 Encoded FromBase64String Cmdlet",
+      "similarity": 0.8028,
+      "note": null
+    },
+    {
+      "kind": "retrieved_rule",
+      "rule_id": "fb843269-508c-4b76-8b8d-88679db22ce7",
+      "title": "Suspicious Execution of Powershell with Base64",
+      "similarity": 0.7953,
+      "note": null
+    },
+    {
+      "kind": "retrieved_rule",
+      "rule_id": "ca2092a1-c273-4878-9b4b-0d60115bf5ea",
+      "title": "Suspicious Encoded PowerShell Command Line",
+      "similarity": 0.7923,
+      "note": null
+    }
+  ],
+  "validation": {
+    "yaml_ok": true,
+    "schema_ok": true,
+    "pysigma_ok": true,
+    "subset_ok": true,
+    "issues": []
+  },
+  "tests": {
+    "tp": 5,
+    "fp": 1,
+    "tn": 82,
+    "fn": 0,
+    "precision": 0.8333333333333334,
+    "recall": 1.0,
+    "f1": 0.9090909090909091,
+    "false_positives": [
+      {
+        "event_index": 117,
+        "matched_clause": "selection.Image|endswith = \"*cmd.exe\"; selection.CommandLine|contains = \"*cmd*\"",
+        "reason": "evenement benin detecte par selection.Image|endswith = \"*cmd.exe\"; selection.CommandLine|contains = \"*cmd*\""
+      }
+    ]
+  },
+  "model": "qwen2.5-coder:3b",
+  "prompt_version": "sigma-prompt-v3-structured",
+  "created_at": "2026-12-26T11:30:34.610752Z",
+  "exported_at": "2026-12-26T11:30:34+00:00"
+}

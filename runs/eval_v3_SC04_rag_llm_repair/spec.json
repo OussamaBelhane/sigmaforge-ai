@@ -1,0 +1,19 @@
+{
+  "selection": [
+    {
+      "field": "EventID",
+      "modifier": "exact",
+      "values": [
+        "4720"
+      ]
+    },
+    {
+      "field": "Channel",
+      "modifier": "exact",
+      "values": [
+        "Security"
+      ]
+    }
+  ],
+  "filter": []
+}

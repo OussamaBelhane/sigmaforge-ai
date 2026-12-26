@@ -1,0 +1,57 @@
+{
+  "scenario_id": "SC03",
+  "version": 1,
+  "origin": "rag_llm",
+  "rule_yaml": "title: SigmaForge AI - T1547.001 - SC03\nid: 7829da61-87ba-5483-935b-c280554c06b2\nstatus: experimental\ndescription: Persistance par cle de registre Run CurrentVersion\nlogsource:\n  category: registry_set\n  product: windows\ndetection:\n  selection:\n    TargetObject|contains:\n    - HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run\n    - HKU\\S-1-5-21-3125456671-949036322-3048627137-1104\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\n    - HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\RunOnce\n    Image|startswith:\n    - C:\\Windows\\System32\\reg.exe\n    - C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\n  condition: selection\ntags:\n- attack.t1547.001\nlevel: medium\n",
+  "evidence": [
+    {
+      "kind": "retrieved_rule",
+      "rule_id": "480421f9-417f-4d3b-9552-fd2728443ec8",
+      "title": "Wow6432Node Windows NT CurrentVersion Autorun Keys Modification",
+      "similarity": 0.7325,
+      "note": null
+    },
+    {
+      "kind": "retrieved_rule",
+      "rule_id": "b7916c2a-fa2f-4795-9477-32b731f70f11",
+      "title": "Registry Persistence via Explorer Run Key",
+      "similarity": 0.7318,
+      "note": null
+    },
+    {
+      "kind": "retrieved_rule",
+      "rule_id": "02ee49e2-e294-4d0f-9278-f5b3212fc588",
+      "title": "New RUN Key Pointing to Suspicious Folder",
+      "similarity": 0.7317,
+      "note": null
+    },
+    {
+      "kind": "retrieved_rule",
+      "rule_id": "b29aed60-ebd1-442b-9cb5-16a1d0324adb",
+      "title": "Wow6432Node CurrentVersion Autorun Keys Modification",
+      "similarity": 0.7269,
+      "note": null
+    }
+  ],
+  "validation": {
+    "yaml_ok": true,
+    "schema_ok": true,
+    "pysigma_ok": true,
+    "subset_ok": true,
+    "issues": []
+  },
+  "tests": {
+    "tp": 4,
+    "fp": 0,
+    "tn": 800,
+    "fn": 1,
+    "precision": 1.0,
+    "recall": 0.8,
+    "f1": 0.888888888888889,
+    "false_positives": []
+  },
+  "model": "qwen2.5-coder:3b",
+  "prompt_version": "sigma-prompt-v3-structured",
+  "created_at": "2026-12-26T11:30:34.610752Z",
+  "exported_at": "2026-12-26T11:30:34+00:00"
+}

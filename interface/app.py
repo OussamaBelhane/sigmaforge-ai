@@ -93,7 +93,9 @@ section[data-testid="stSidebar"] * { color: var(--text); }
 st.markdown(_CSS, unsafe_allow_html=True)
 
 STATE_KEYS = {"scenario": None, "retrieved": [], "rule_yaml": "", "validation": None,
-              "tests": None, "search_ms": None, "rule_scenario": None}
+              "tests": None, "search_ms": None, "rule_scenario": None,
+              "rule_spec": None, "rule_yaml_from_spec": None, "rule_raw": None,
+              "rule_yaml_prev": None, "repair_history": [], "prompt_version": None}
 for key, default in STATE_KEYS.items():
     st.session_state.setdefault(key, default)
 S = st.session_state
@@ -130,13 +132,18 @@ def tab_scenario() -> None:
     mode = st.radio("Source", ["Scénario annoté", "Saisie libre"], horizontal=True)
     if mode == "Scénario annoté" and files:
         ids = list(files)
-        sid = st.selectbox("Scénario", ids, index=ids.index("SC04") if "SC04" in ids else 0)
+        default_id = "SC04_etendu" if "SC04_etendu" in ids else ("SC04" if "SC04" in ids else ids[0])
+        sid = st.selectbox("Scénario", ids, index=ids.index(default_id))
         try:
             text = files[sid].read_text(encoding="utf-8")
         except OSError as exc:  # ex. fichier bloque par l'antivirus Windows
             st.error(f"{sid} ne peut pas être lu : Windows bloque l'accès au fichier, "
                      f"souvent à cause de l'antivirus ({type(exc).__name__} {exc.errno}).")
             return
+        if sid == "SC04_etendu":
+            st.caption("Scénario de démonstration séparé du développement et du test d'évaluation.")
+        elif sid in {"SC01", "SC02", "SC03", "SC04", "SC05"}:
+            st.caption("Scénario d'évaluation : le split strict développement / test est dans data/splits/v3.json.")
         sc = Scenario.model_validate_json(text)
     else:
         c1, c2 = st.columns(2)
@@ -165,6 +172,9 @@ def tab_scenario() -> None:
         S.scenario = sc
         S.retrieved, S.rule_yaml, S.validation, S.tests = [], "", None, None
         S.rule_scenario = None
+        S.rule_spec = S.rule_yaml_from_spec = S.rule_raw = S.rule_yaml_prev = None
+        S.repair_history = []
+        S.prompt_version = None
         st.success(f"Scénario {sc.scenario_id} chargé. Passez à l'onglet Retrieval.")
     with st.expander("Événements"):
         st.dataframe([{"index": e.index, "label": e.label, **e.event} for e in sc.events],
@@ -216,6 +226,10 @@ def fallback_draft() -> None:
         return
     if st.button("Produire un brouillon (générateur de repli)", type="primary"):
         S.rule_yaml = deps.get_generator().generate(S.scenario, S.retrieved, [])
+        S.rule_yaml_from_spec = S.rule_yaml
+        S.rule_spec = None
+        S.rule_raw = None
+        S.rule_scenario = S.scenario.scenario_id
         S.validation, S.tests = None, None
     S.rule_yaml = st.text_area("YAML Sigma", S.rule_yaml, height=320)
     if S.rule_yaml and st.button("F3 · Valider"):

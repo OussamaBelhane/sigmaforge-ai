@@ -25,11 +25,15 @@ from rag.ingest import ingest  # noqa: E402
 
 
 def sigmahq_commit(repo: Path) -> str:
-    try:
-        return subprocess.check_output(["git", "-C", str(repo), "rev-parse", "HEAD"],
-                                       text=True).strip()
-    except (OSError, subprocess.CalledProcessError):
-        return load_config()["sigmahq"]["commit"] + " (non verifie)"
+    # Sans .git interne (snapshot livre dans le depot), ne pas interroger le git parent :
+    # le commit epingle de config.yaml fait foi.
+    if (repo / ".git").exists():
+        try:
+            return subprocess.check_output(["git", "-C", str(repo), "rev-parse", "HEAD"],
+                                           text=True).strip()
+        except (OSError, subprocess.CalledProcessError):
+            pass
+    return str(load_config()["sigmahq"]["commit"])
 
 
 def update_manifest(fields: dict) -> None:

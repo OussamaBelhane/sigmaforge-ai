@@ -112,8 +112,9 @@ def processor_label(timeout: float = 3.0) -> str:
 def generate(prompt: str, schema: dict | str | None = None, temperature: float = 0) -> str:
     """Generate text from a local Ollama model.
 
-    The schema argument is accepted for interface compatibility; this implementation
-    relies on prompt constraints and does not require a remote schema service.
+    When schema is provided it is sent as Ollama's structured-output ``format``
+    (JSON schema), which constrains the response to a valid JSON object. The
+    default temperature is 0 for reproducible runs.
     """
     if not isinstance(prompt, str) or not prompt.strip():
         raise ValueError("prompt must be a non-empty string")
@@ -121,14 +122,18 @@ def generate(prompt: str, schema: dict | str | None = None, temperature: float =
     timeout = float(os.environ.get("SIGMAFORGE_OLLAMA_TIMEOUT", "600"))
     # Une regle Sigma fait environ 250 tokens : sans plafond, un petit modele peut boucler
     # sans fin (ex. en recopiant une commande base64).
-    max_tokens = int(os.environ.get("SIGMAFORGE_OLLAMA_NUM_PREDICT", "1024"))
+    max_tokens = int(os.environ.get("SIGMAFORGE_OLLAMA_NUM_PREDICT", "640"))
     payload: dict[str, Any] = {
         "model": _model(),
         "prompt": prompt,
         "stream": False,
         # garde le modele en memoire entre deux generations (defaut Ollama : 5 min)
         "keep_alive": os.environ.get("SIGMAFORGE_OLLAMA_KEEP_ALIVE", "60m"),
-        "options": {"temperature": temperature, "num_predict": max_tokens},
+        "options": {
+            "temperature": temperature,
+            "num_predict": max_tokens,
+            "num_thread": int(os.environ.get("SIGMAFORGE_OLLAMA_NUM_THREADS", "4")),
+        },
     }
     # Keep schema accepted but do not depend on it; callers may pass JSON schema.
     if schema is not None:

@@ -1,37 +1,91 @@
 # SigmaForge AI
 
-Outil qui écrit et teste des règles de détection Sigma avec une IA locale.
-Projet EMSI 5CIRA G3, IA pour la Cybersécurité.
+Génération et test de règles de détection Sigma avec un LLM local, sur des traces
+Windows réelles. Projet EMSI 5CIRA G3, module IA pour la Cybersécurité.
 Équipe : Otman Saadouni, Salah-Eddine Kouhail, Oussama Belhane.
+
+## Ce que fait le système
+
+1. **Recherche (F1)** : retrouve les règles SigmaHQ proches d'un scénario, avec un
+   garde-fou qui exclut les cinq règles cibles de l'index.
+2. **Génération structurée (F2)** : `qwen2.5-coder:3b` local via Ollama produit une
+   spécification JSON (`selection` / `filter`), pas du YAML brut.
+3. **Compilation déterministe** : `llm/sigma_compiler.py` vérifie les champs et les
+   valeurs sur le split de développement puis construit le YAML Sigma.
+4. **Validation (F3)** : YAML, schéma Pydantic, pySigma et sous-ensemble supporté.
+5. **Tests (F4)** : matrice TP / FP / TN / FN et autopsie des faux positifs sur le
+   split de développement.
+6. **Réparation par contre-exemples (F5)** : les faux positifs et faux négatifs du
+   développement sont renvoyés au modèle pour une nouvelle spécification.
+7. **Test final et export (F6)** : la règle figée est évaluée une seule fois sur le
+   split de test jamais vu ; les preuves et décisions sont exportées.
+
+Le protocole complet est décrit dans `DATA.md` et `report.md`.
 
 ## Installer et lancer (Windows)
 
 1. Installer Python 3.11.
-2. Double-cliquer sur `RUN.bat`. La première fois, il installe tout (bibliothèques, Ollama, modèle qwen2.5-coder:3b) et construit la base de règles. Il faut Internet et de la patience : plusieurs minutes.
-3. L'application s'ouvre sur http://localhost:8501
+2. Double-cliquer sur `RUN.bat`. La première fois, il installe les dépendances,
+   Ollama et le modèle `qwen2.5-coder:3b`, puis construit l'index des règles. Il
+   faut Internet et plusieurs minutes.
+3. L'application s'ouvre sur http://localhost:8501. Le scénario de démonstration
+   `SC04_etendu` est séparé du développement et du test.
 
-L'antivirus peut bloquer `SC01.json` ou `SC02.json` dans `data/scenarios/` : ces fichiers contiennent de vraies commandes d'attaque, sous forme de texte.
+L'antivirus peut bloquer `SC01.json` ou `SC02.json` dans `data/scenarios/` : ces
+fichiers contiennent de vraies commandes d'attaque sous forme de texte.
 
-## Vérifier
+## Vérifier et reproduire
 
-- Tests automatiques : `.venv\Scripts\python.exe -m pytest -q`
-- Évaluation complète de l'IA : `EVALUER.bat`
+```bash
+# Tests automatiques (sans Ollama, sans réseau)
+.venv\Scripts\python.exe -m pytest -q
+
+# Vérification des données et du split
+.venv\Scripts\python.exe scripts\build_dataset.py --check
+.venv\Scripts\python.exe scripts\build_splits.py --check
+
+# Évaluation complète sur le split de test séparé
+.venv\Scripts\python.exe -m experiments.eval_v3 --evaluate-test
+```
+
+Sous Linux/macOS, remplacer `.venv\Scripts\python.exe` par `python3`.
+
+`EVALUER.bat` enchaîne la vérification des données, du split, l'évaluation v3 et
+les tests. Les résultats sont écrits dans `experiments/out/eval_v3.json`,
+`experiments/out/eval_v3_summary.csv` et `experiments/out/eval_v3_scenarios.csv`.
 
 ## Dossiers
 
 | Dossier | Contenu |
 |---|---|
-| `interface/` | Application Streamlit, cinq onglets |
-| `rag/` | Recherche de règles proches et garde-fou anti-fuite |
-| `llm/`, `prompts/` | Génération avec Ollama |
-| `validation/` | Les quatre contrôles de la règle |
-| `testing/`, `metrics/` | Moteur de test et scores |
-| `refinement/`, `export/` | Révision et export des preuves |
-| `contract/` | Format de données commun |
-| `experiments/` | Baseline, garde-fou, évaluation de l'IA |
-| `scripts/` | Préparation et vérification des données |
-| `data/` | Scénarios, règles SigmaHQ, requêtes d'évaluation |
-| `runs/` | Exports et preuves |
+| `interface/` | Application Streamlit à cinq onglets |
+| `rag/` | Recherche hybride et garde-fou anti-fuite |
+| `prompts/`, `llm/` | Prompt structuré v3, client Ollama, compilateur Sigma |
+| `refinement/` | Boucle de réparation par contre-exemples |
+| `validation/` | Quatre contrôles de validation |
+| `testing/`, `metrics/` | Matcher pySigma, autopsie, métriques, runs |
+| `export/` | Export YAML / JSON / rapport avec preuves |
+| `experiments/` | Évaluation v3, ablations et retrieval |
+| `scripts/` | Préparation, partition et vérification des données |
+| `data/` | Scénarios, split v3, règles SigmaHQ, holdout |
 | `tests/` | Tests automatiques |
+| `runs/` | Exports et traces d'exécution |
 
-Données, licences et schéma : `DATA.md` et `NOTICE`. Résultats : `report.md`.
+Données, licences et schéma : `DATA.md` et `NOTICE`.
+Répartition des contributions : `CONTRIBUTIONS.md`.
+Résultats et limites : `report.md` et `Rapport_SigmaForge_AI.pdf`.
+Démonstration orale : `demo_script.md` et `defense_qa.md`.
+
+## Résultats v3 (test séparé, 26 attaques, 3 617 normaux)
+
+| Configuration | Règles valides | Attaques trouvées | Fausses alertes | F1 micro |
+|---|---:|---:|---:|---:|
+| Baseline copie retrieval | 4/5 | 0/26 | 0 | n/a |
+| LLM sans RAG | 3/5 | 16/26 | 0 | 0,762 |
+| RAG + LLM sans réparation | 5/5 | 25/26 | 7 | 0,862 |
+| RAG + LLM + réparation | 5/5 | 25/26 | 7 | 0,862 |
+
+Le détail par scénario, les erreurs et l'historique des révisions sont dans
+`experiments/out/eval_v3.json` et `report.md`. La boucle de réparation n'a accepté
+aucune révision sur ce run ; les propositions étaient identiques ou moins bonnes
+sur le développement.

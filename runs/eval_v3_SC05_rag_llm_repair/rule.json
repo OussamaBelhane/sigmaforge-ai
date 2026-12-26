@@ -1,0 +1,57 @@
+{
+  "scenario_id": "SC05",
+  "version": 1,
+  "origin": "rag_llm",
+  "rule_yaml": "title: SigmaForge AI - T1003.001 - SC05\nid: 502ab549-14f8-570f-8e73-e391686ce51b\nstatus: experimental\ndescription: Acces memoire au processus LSASS (credential dumping)\nlogsource:\n  category: process_access\n  product: windows\ndetection:\n  selection:\n    TargetImage|endswith: lsass.exe\n    GrantedAccess:\n    - '0x1438'\n    - '0x1fffff'\n  condition: selection\ntags:\n- attack.t1003.001\nlevel: medium\n",
+  "evidence": [
+    {
+      "kind": "retrieved_rule",
+      "rule_id": "aa35a627-33fb-4d04-a165-d33b4afca3e8",
+      "title": "Remote LSASS Process Access Through Windows Remote Management",
+      "similarity": 0.8085,
+      "note": null
+    },
+    {
+      "kind": "retrieved_rule",
+      "rule_id": "472159c5-31b9-4f56-b794-b766faa8b0a7",
+      "title": "Suspicious LSASS Access Via MalSecLogon",
+      "similarity": 0.8079,
+      "note": null
+    },
+    {
+      "kind": "retrieved_rule",
+      "rule_id": "e5b33f7d-eb93-48b6-9851-09e1e610b6d7",
+      "title": "Credential Dumping Attempt Via WerFault",
+      "similarity": 0.7976,
+      "note": null
+    },
+    {
+      "kind": "retrieved_rule",
+      "rule_id": "fa34b441-961a-42fa-a100-ecc28c886725",
+      "title": "LSASS Access From Program In Potentially Suspicious Folder",
+      "similarity": 0.7973,
+      "note": null
+    }
+  ],
+  "validation": {
+    "yaml_ok": true,
+    "schema_ok": true,
+    "pysigma_ok": true,
+    "subset_ok": true,
+    "issues": []
+  },
+  "tests": {
+    "tp": 6,
+    "fp": 0,
+    "tn": 1552,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "false_positives": []
+  },
+  "model": "qwen2.5-coder:3b",
+  "prompt_version": "sigma-prompt-v3-structured",
+  "created_at": "2026-12-26T11:30:34.610752Z",
+  "exported_at": "2026-12-26T11:30:34+00:00"
+}

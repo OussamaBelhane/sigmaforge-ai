@@ -1,0 +1,17 @@
+title: SigmaForge AI - T1003.001 - SC05
+id: 502ab549-14f8-570f-8e73-e391686ce51b
+status: experimental
+description: Acces memoire au processus LSASS (credential dumping)
+logsource:
+  category: process_access
+  product: windows
+detection:
+  selection:
+    TargetImage|endswith: lsass.exe
+    GrantedAccess:
+    - '0x1438'
+    - '0x1fffff'
+  condition: selection
+tags:
+- attack.t1003.001
+level: medium

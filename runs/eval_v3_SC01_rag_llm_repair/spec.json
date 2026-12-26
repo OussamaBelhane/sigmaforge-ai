@@ -1,0 +1,21 @@
+{
+  "selection": [
+    {
+      "field": "Image",
+      "modifier": "endswith",
+      "values": [
+        "powershell.exe",
+        "cmd.exe"
+      ]
+    },
+    {
+      "field": "CommandLine",
+      "modifier": "contains",
+      "values": [
+        "powershell",
+        "cmd"
+      ]
+    }
+  ],
+  "filter": []
+}

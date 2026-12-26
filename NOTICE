@@ -17,12 +17,12 @@ SigmaForge AI - mentions de licences des donnees tierces
    scripts/fetch_otrf.py et verifies par SHA-256.
 
 3. splunk/attack_data (https://github.com/splunk/attack_data)
-   Traces Sysmon et Security du jeu v2 (SC02, SC03, SC04), commit epingle
+   Traces Sysmon et Security du jeu actif v3 (SC02, SC03, SC04), commit epingle
    5950536c6392deaf5332da997ce41c48f4ac4e05. Licence : Apache License 2.0.
    Modification : champs extraits au format JSON, valeurs inchangees.
 
 4. mdecrevoisier/EVTX-to-MITRE-Attack (https://github.com/mdecrevoisier/EVTX-to-MITRE-Attack)
-   Traces Security du jeu v2 (SC04), commit epingle
+   Traces Security du jeu actif v3 (SC04), commit epingle
    474856008f037ccd42753f02a631b42690195829. Licence : CC0 1.0.
 
 5. Scripts et code SigmaForge AI

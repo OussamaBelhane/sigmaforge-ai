@@ -1,5 +1,5 @@
 {
-  "created_at": "2026-12-20T12:26:00+00:00",
+  "created_at": "2026-12-26T11:19:25+00:00",
   "k": 4,
   "index": "data/chroma (garde-fou actif, 5 regles cibles exclues)",
   "encoder": "all-MiniLM-L6-v2@1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
@@ -11,8 +11,8 @@
     "n_queries": 20,
     "mrr": 0.5167,
     "latency_s": {
-      "max": 0.2509,
-      "p50": 0.0485
+      "max": 2.1876,
+      "p50": 1.0782
     },
     "per_query": [
       {
@@ -799,8 +799,8 @@
     "n_queries": 20,
     "mrr": 0.3583,
     "latency_s": {
-      "max": 0.0776,
-      "p50": 0.0467
+      "max": 1.4789,
+      "p50": 0.7221
     }
   },
   "vector_only": {
@@ -809,8 +809,8 @@
     "n_queries": 20,
     "mrr": 0.3125,
     "latency_s": {
-      "max": 0.0419,
-      "p50": 0.0338
+      "max": 1.0616,
+      "p50": 0.565
     }
   },
   "delta_recall_hybrid_minus_filter_vector": 0.3,

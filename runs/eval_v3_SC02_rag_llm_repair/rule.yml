@@ -1,0 +1,15 @@
+title: SigmaForge AI - T1053.005 - SC02
+id: 0f14e655-b364-5754-967a-77e09893cc15
+status: experimental
+description: Creation de tache planifiee de persistance via schtasks.exe
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith: schtasks.exe
+    CommandLine|contains: schtasks
+  condition: selection
+tags:
+- attack.t1053.005
+level: medium

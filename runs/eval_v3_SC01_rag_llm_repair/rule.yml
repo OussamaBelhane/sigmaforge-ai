@@ -1,0 +1,19 @@
+title: SigmaForge AI - T1059.001 - SC01
+id: dff0de93-041a-5995-885a-8581ef1d4e25
+status: experimental
+description: Empire PowerShell launcher avec commande encodee base64
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - powershell.exe
+    - cmd.exe
+    CommandLine|contains:
+    - powershell
+    - cmd
+  condition: selection
+tags:
+- attack.t1059.001
+level: medium

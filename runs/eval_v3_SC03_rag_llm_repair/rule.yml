@@ -1,0 +1,20 @@
+title: SigmaForge AI - T1547.001 - SC03
+id: 7829da61-87ba-5483-935b-c280554c06b2
+status: experimental
+description: Persistance par cle de registre Run CurrentVersion
+logsource:
+  category: registry_set
+  product: windows
+detection:
+  selection:
+    TargetObject|contains:
+    - HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Run
+    - HKU\S-1-5-21-3125456671-949036322-3048627137-1104\Software\Microsoft\Windows\CurrentVersion\Run
+    - HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\RunOnce
+    Image|startswith:
+    - C:\Windows\System32\reg.exe
+    - C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+  condition: selection
+tags:
+- attack.t1547.001
+level: medium

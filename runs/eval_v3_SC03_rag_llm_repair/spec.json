@@ -1,0 +1,22 @@
+{
+  "selection": [
+    {
+      "field": "TargetObject",
+      "modifier": "contains",
+      "values": [
+        "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run",
+        "HKU\\S-1-5-21-3125456671-949036322-3048627137-1104\\Software\\Microsoft\\Windows\\CurrentVersion\\Run",
+        "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\RunOnce"
+      ]
+    },
+    {
+      "field": "Image",
+      "modifier": "startswith",
+      "values": [
+        "C:\\Windows\\System32\\reg.exe",
+        "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe"
+      ]
+    }
+  ],
+  "filter": []
+}

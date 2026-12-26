@@ -1,95 +1,108 @@
-# SigmaForge AI - Script de démonstration (7 minutes)
+# Démonstration SigmaForge AI (7 minutes)
 
-> [!IMPORTANT] Objectif
-> Montrer en direct les six fonctionnalités obligatoires (F1 à F6) sur des données réelles, avec un LLM local, sans aucun résultat préparé à l'avance. Chaque chiffre affiché à l'écran est calculé pendant la démo.
+Scénario de démonstration dédié : `SC04_etendu` (253 événements, 2 attaques,
+251 normaux), séparé du développement et du test d'évaluation. Le modèle local
+`qwen2.5-coder:3b` est déjà téléchargé (`ollama list`). Sur CPU, précharger le
+modèle avec `ollama run qwen2.5-coder:3b "OK"` avant la soutenance et prévoir
+1 à 3 minutes par génération ; sur GPU, les appels sont beaucoup plus rapides.
 
-## 0. Préparation (avant le chrono)
+## Préparation (avant la soutenance)
 
-À faire la veille ou juste avant, hors chrono :
+1. Double-cliquer sur `RUN.bat`. La première fois, il installe les dépendances,
+   Ollama et le modèle, puis construit l'index. L'application s'ouvre sur
+   http://localhost:8501.
+2. Vérifier que `ollama list` affiche `qwen2.5-coder:3b` (1,9 Go).
+3. Vérifier que le scénario par défaut est `SC04_etendu` et que le bandeau
+   Ollama est vert dans la barre latérale.
+4. Optionnel : préparer `experiments/out/eval_v3_summary.csv` et
+   `experiments/out/eval_v3_scenarios.csv` pour montrer les chiffres du test.
 
-```bash
-systemctl --user status ollama      # le service doit être actif
-ollama list                         # llama3.2:3b doit apparaître (2,0 Go)
-cd /home/invictus/sigmaforge/app
-../venv/bin/python -m pytest -q     # 93 tests verts (moins d'une minute)
-```
+## Déroulé (7 minutes)
 
-Le jour de la démo :
+### 0:00 - 0:45 · Problème et pipeline
 
-```bash
-/home/invictus/sigmaforge/run_demo.sh
-```
+« Écrire une règle Sigma demande de connaître la technique, les champs Windows
+et la syntaxe. Un LLM local peut aider, mais un YAML plausible n'est pas une
+règle fiable. SigmaForge AI génère une spécification JSON, la compile en Sigma,
+la valide en quatre contrôles, la teste sur le développement, la répare par
+contre-exemples, puis la teste une seule fois sur un test séparé. »
 
-> [!WARNING] Fermez les applications lourdes
-> Fermez les machines virtuelles (QEMU/VirtualBox) et les navigateurs inutiles avant de commencer. Une génération Ollama prend 40 à 90 s sur un CPU déchargé, mais peut dépasser 4 minutes si la mémoire est saturée. Le client attend jusqu'à 300 s.
+### 0:45 - 1:30 · Données et protocole
 
-## 1. Chronologie (7 minutes)
+- 7 208 événements réels, 69 attaques, sources publiques épinglées et vérifiées.
+- Partition stricte : 3 565 événements de développement (43 attaques) et 3 643 de
+  test (26 attaques) ; hôtes positifs du test retirés du développement.
+- Index SigmaHQ : 3 777 règles, les 5 règles cibles sont exclues avant l'index.
 
-### 0:00 – 0:45 · Onglet Scénario
+### 1:30 - 3:00 · Démonstration de l'interface
 
-- Sélectionner **SC04_etendu** (T1136.001, création de compte local), scénario absent des mesures.
-- Commenter les métriques affichées : **253 événements, 2 attaques, 251 normaux**, traces OTRF réelles.
-- Cliquer **Utiliser ce scénario**.
-- Message clé : « Les événements viennent du dépôt OTRF/Security-Datasets, commit épinglé, checksums SHA-256 vérifiés. Aucun événement n'est synthétique. »
+1. Onglet **Scénario** : sélectionner `SC04_etendu`, cliquer sur
+   « Utiliser ce scénario ». Montrer 2 positifs et 251 négatifs.
+2. Onglet **Retrieval** : cliquer sur « Rechercher ». Montrer les 4 règles
+   proches et le rappel du garde-fou holdout.
+3. Onglet **Brouillon** : cliquer sur « Produire un brouillon (Ollama local) ».
+   Montrer :
+   - la réponse brute JSON du modèle ;
+   - la spécification structurée `selection` / `filter` ;
+   - le YAML compilé ;
+   - les quatre drapeaux de validation (YAML, Schéma, pySigma, Sous-ensemble).
+4. Onglet **Tests** : cliquer sur « Exécuter les tests ». Montrer TP / FP / TN /
+   FN et l'autopsie. Le brouillon attendu détecte les deux créations de compte
+   (`EventID: 4720`) sans fausse alerte.
+5. Pour montrer la correction d'un faux positif : revenir dans **Brouillon** et
+   cliquer sur **« Démo F5 : brouillon large »**. Le brouillon large sélectionne
+   `Channel: Security` et déclenche donc les 251 événements normaux. Relancer
+   **Tests** : 2 attaques trouvées, 251 faux positifs. Cliquer sur
+   **« F5 · Réviser (retirer le faux positif) »** : le modèle reçoit trois
+   contre-exemples bénins, propose une spécification corrigée (`EventID: 4720`),
+   le YAML est recompilé et revalidé, les tests sont relancés et le différentiel
+   v1 vers v2 s'affiche. Les faux positifs passent de 251 à 0.
+6. Onglet **Export** : cliquer sur « Exporter les preuves ». Montrer les trois
+   fichiers écrits et relus : `rule.yml`, `rule.json`, `report.md`.
 
-### 0:45 – 1:30 · Onglet Retrieval (F1)
+### 3:00 - 5:30 · Résultats sur le test séparé
 
-- Cliquer **Rechercher** (k = 4).
-- Résultat en moins d'une seconde : 4 règles SigmaHQ classées, avec scores.
-- Message clé : « L'index contient 3 777 règles SigmaHQ. Les 5 règles cibles ont été retirées avant la construction de l'index, c'est le garde-fou anti-fuite. La preuve est dans `holdout_manifest.json`, avec les empreintes SHA-256. »
-- Ouvrir l'expander **Manifeste de fuite** pour montrer le manifeste réel.
+Résultats mesurés sur le split de test séparé (26 attaques, 3 617 normaux),
+modèle `qwen2.5-coder:3b`, CPU 4 cœurs sans GPU, 5 scénarios :
 
-### 1:30 – 3:30 · Onglet Brouillon (F2 + F3)
+| Configuration | Règles valides | Attaques trouvées | Fausses alertes | F1 micro |
+|---|---:|---:|---:|---:|
+| Baseline, copie retrieval | 4/5 | 0/26 | 0 | n/a |
+| LLM sans RAG | 3/5 | 16/26 | 0 | 0,762 |
+| RAG + LLM sans réparation | 5/5 | 25/26 | 7 | 0,862 |
+| RAG + LLM + réparation | 5/5 | 25/26 | 7 | 0,862 |
 
-- Cliquer **Produire un brouillon (Ollama local)**.
-- Pendant l'attente (40 à 90 s), parler de l'architecture :
-  - « Le modèle tourne en local, llama3.2:3b via Ollama, aucune API cloud, aucune clé. »
-  - « Le prompt contient les événements annotés : les lignes malveillantes servent d'exemples positifs. »
-  - « Le YAML brut du LLM reste visible, puis un nettoyage déterministe corrige les erreurs de format connues (modificateurs numériques, échappements YAML). »
-- À l'arrivée du résultat : les 4 drapeaux de validation s'affichent (YAML, Schéma, pySigma, Sous-ensemble). Montrer le YAML brut et le YAML nettoyé côte à côte si demandé.
+- 5 règles valides sur 5 avec le pipeline complet ; rappel 0,962, précision 0,781.
+- SC01 : 5/5, 1 FP, F1 0,909. SC02 : 5/5, 6 FP, F1 0,625. SC03 : 4/5, 0 FP, F1 0,889.
+- SC04 : 5/5, 0 FP, F1 1,000. SC05 : 6/6, 0 FP, F1 1,000.
+- La réparation par contre-exemples n'a accepté aucune révision sur ce run : les
+  propositions étaient identiques ou faisaient baisser le F1 de développement
+  (SC01). L'ablation est donc honnête : sans réparation et avec réparation
+  donnent les mêmes scores sur le test ; la boucle a surtout protégé contre une
+  dégradation proposée par le modèle.
+- Erreurs principales : SC02 a choisi `CommandLine contains "schtasks"` au lieu
+  de `/create` (6 faux positifs) ; SC03 a mémorisé trois chemins de registre
+  précis (1 faux négatif) ; SC05 a manqué un positif de développement à
+  `0x1038` mais aucun positif du test.
+- Détail complet et historique des décisions : `experiments/out/eval_v3.json`,
+  `experiments/out/eval_v3_summary.csv`, `experiments/out/eval_v3_scenarios.csv`.
 
-### 3:30 – 4:30 · Onglet Tests (F4)
+### 5:30 - 7:00 · Limites et conclusion
 
-- Cliquer **Exécuter les tests**.
-- Le score TP/FP/TN/FN s'affiche, calculé par le matcher pySigma sur les 253 événements.
-- Message clé : « Le score est mesuré, pas affirmé. Le résultat peut varier d'une exécution à l'autre : le modèle 3B n'est pas parfaitement déterministe, c'est documenté dans nos notes. »
+- 26 positifs au test seulement : métriques descriptives, pas inférentielles.
+- Modèle 3B sur CPU : lent et imparfait ; une erreur de forme est bloquée par le
+  compilateur, une règle trop large est signalée par les tests et la révision.
+- Séparation par hôte, pas par campagne complète ; traces de laboratoire ;
+  sous-ensemble Sigma limité (pas d'agrégation ni de corrélation).
+- Conclusion : « L'IA propose, la mesure décide. Chaque chiffre est traçable
+  dans `experiments/out/eval_v3.json` et chaque décision est journalisée. »
 
-### 4:30 – 5:15 · Onglet Export (F6)
+## Pièges à éviter pendant la démo
 
-- Cliquer **Télécharger la règle YAML**.
-- Message clé : « Chaque run écrit ses preuves dans un dossier horodaté `runs/` : YAML, JSON, rapport. Rien n'est perdu. »
-
-### 5:15 – 6:00 · Synthèse architecture
-
-- Montrer la barre latérale : les 7 étapes du pipeline, le statut Ollama connecté.
-- Récapituler F1 à F6 en pointant chaque onglet.
-- « La validation en 4 drapeaux est un prérequis : aucune sortie LLM n'entre dans les tests sans être validée. »
-
-### 6:00 – 7:00 · Limites et questions
-
-Limites à énoncer soi-même (le cahier p. 2 demande cette capacité) :
-
-1. **Modèle 3B sur CPU** : le rappel varie selon les scénarios (F1 entre 0,44 et 1,00 sur SC04, 0 TP sur SC02/SC03/SC05 lors du test final). C'est un vrai résultat de llama3.2:3b, pas un échec caché.
-2. **Peu de positifs par scénario** (1 à 7) : les métriques sont illustratives, pas statistiquement robustes.
-3. **Ablation de fuite** : mesurée avec le générateur gabarit (témoin déterministe), pas encore relancée avec le LLM.
-
-## 2. Plan de secours
-
-- Si la génération dépasse 2 minutes : continuer à parler de l'architecture, ne jamais interrompre le processus.
-- Si Ollama est injoignable : la barre latérale affiche l'erreur réelle. Redémarrer le service : `systemctl --user restart ollama`. Le bouton **Gabarit déterministe** n'est PAS un plan de secours pour la démo : il est réservé aux tests et affiche un avertissement explicite.
-- Si un faux positif apparaît dans l'onglet Tests : c'est l'occasion de montrer le bouton **F5 · Réviser** (révision par Ollama avec différentiel v1 vers v2).
-
-## 3. Chiffres à retenir
-
-Jeu actif (v2, 24/12/2026) : 7 208 événements, 69 attaques. SC02 : 13 attaques sur 13, 0 fausse alerte, F1 = 1,00. Une règle utilisable sur cinq.
-
-Chiffres du jeu v1, vérifiés le 21/12/2026 :
-
-| Mesure | Valeur |
-|---|---|
-| Tests unitaires | 92 (60 Lot A + 19 Lot C + 14 Lot B) |
-| Corpus SigmaHQ | 3 782 règles lues, 3 777 indexées, 5 cibles exclues |
-| Événements OTRF | 983 (14 positifs, 969 négatifs), labels attribués automatiquement par la règle cible |
-| Recall@4 hybride | 0,80 sur 20 requêtes annotées |
-| Génération Ollama | 76 à 140 s sur CPU selon la charge |
-| Score live SC04 (21/12, 232 événements) | TP=1, FP=0, TN=231, FN=0, F1=1,00 |
+- Ne pas lancer deux générations en parallèle sur CPU.
+- Si Ollama met trop de temps, expliquer que le modèle tourne en local sans GPU
+  et montrer les résultats déjà enregistrés dans `experiments/out/eval_v3.json`.
+- Ne jamais dire qu'une règle non validée est exécutée : le pipeline refuse le
+  test si un des quatre drapeaux est faux.
+- Ne pas confondre le scénario de démonstration `SC04_etendu` avec le scénario
+  d'évaluation `SC04` : le premier n'entre ni dans le développement ni dans le test.

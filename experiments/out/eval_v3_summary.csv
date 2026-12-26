@@ -1,0 +1,9 @@
+split,config,scenarios,usable,scored,tp,fp,tn,fn,precision,recall,f1,macro_f1_all_scenarios,macro_f1_scored
+dev,retrieval_copy,5,4,4,0,0,3522,43,,0.0,,0.0,
+dev,llm_no_rag,5,3,3,26,2,3520,17,0.9286,0.6047,0.7324,0.57,0.95
+dev,rag_llm_no_repair,5,5,5,38,5,3517,5,0.8837,0.8837,0.8837,0.8738,0.8738
+dev,rag_llm_repair,5,5,5,38,5,3517,5,0.8837,0.8837,0.8837,0.8738,0.8738
+test,retrieval_copy,5,4,4,0,0,3617,26,,0.0,,0.0,
+test,llm_no_rag,5,3,3,16,0,3617,10,1.0,0.6154,0.7619,0.6,1.0
+test,rag_llm_no_repair,5,5,5,25,7,3610,1,0.7812,0.9615,0.8621,0.8846,0.8846
+test,rag_llm_repair,5,5,5,25,7,3610,1,0.7812,0.9615,0.8621,0.8846,0.8846

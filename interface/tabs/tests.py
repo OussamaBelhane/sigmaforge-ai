@@ -14,7 +14,10 @@ from typing import Any
 
 import streamlit as st
 
+from llm.sigma_compiler import RuleSpec
+from prompts.sigma_v3 import PROMPT_VERSION
 from rag import deps
+from refinement.counterexample_loop import revise_spec_with_counterexample
 from refinement.loop import revise
 from testing.autopsy import explain
 from validation.chain import validate
@@ -121,6 +124,46 @@ def render(S: Any) -> None:
         if st.button("F5 · Réviser (retirer le faux positif)", key="lot_c_revise"):
             false_positive = outcome.false_positives[0]
             retrieved = _get(S, "retrieved", []) or []
+            spec_data = _get(S, "rule_spec", None)
+            if spec_data:
+                try:
+                    current_spec = RuleSpec.model_validate(spec_data)
+                    result = revise_spec_with_counterexample(
+                        scenario, current_spec, retrieved, use_rag=True
+                    )
+                except Exception as exc:  # erreur reelle affichee, aucune substitution
+                    st.error(f"Révision structurée échouée : {type(exc).__name__} : {exc}")
+                    return
+                if not result.get("accepted"):
+                    st.warning("Révision proposée non retenue : " + str(result.get("note")))
+                    return
+                revised_yaml = result["rule_yaml"]
+                _set(S, "rule_yaml_prev", rule_yaml)
+                _set(S, "rule_yaml", revised_yaml)
+                _set(S, "rule_yaml_from_spec", revised_yaml)
+                _set(S, "rule_spec", result["candidate_spec"].model_dump(mode="json"))
+                _set(S, "validation", result["validation"])
+                _set(S, "tests", result["dev"])
+                if result.get("raw_response"):
+                    _set(S, "rule_raw", result.get("raw_response"))
+                    _set(S, "prompt_version", PROMPT_VERSION)
+                history = list(_get(S, "repair_history", []) or [])
+                history.append({
+                    "note": result.get("note"),
+                    "raw_response": result.get("raw_response"),
+                    "previous_rule_yaml": rule_yaml,
+                    "rule_yaml": revised_yaml,
+                })
+                _set(S, "repair_history", history)
+                st.success("Version n+1 générée par Ollama local, compilée, validée et "
+                           "réévaluée sur le scénario courant. " + str(result.get("note") or ""))
+                diff_lines = difflib.unified_diff(
+                    rule_yaml.splitlines(), revised_yaml.splitlines(),
+                    fromfile="v1", tofile="v2", lineterm="")
+                st.markdown("**Différentiel v1 → v2**")
+                st.code("\n".join(diff_lines), language="diff")
+                return
+            # Repli pour les regles issues du gabarit deterministe (sans RuleSpec).
             try:
                 revised_yaml = revise(rule_yaml, false_positive,
                                       scenario=scenario, retrieved=retrieved)

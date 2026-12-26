@@ -20,7 +20,7 @@ from rag.config import ROOT
 def build_envelope(S: Any, now: datetime | None = None) -> RuleEnvelope:
     """Assemble l'enveloppe a partir de l'etat partage, sans inventer de valeur."""
     from llm.ollama_client import _model
-    from prompts.sigma_v1 import PROMPT_VERSION
+    from prompts.sigma_v3 import PROMPT_VERSION
 
     # rule_raw n'est rempli que par une generation Ollama (voir draft.py) : le gabarit
     # deterministe ne doit jamais etre exporte comme une sortie du LLM.
@@ -34,7 +34,7 @@ def build_envelope(S: Any, now: datetime | None = None) -> RuleEnvelope:
         validation=S.validation,
         tests=S.tests,
         model=_model() if from_llm else None,
-        prompt_version=PROMPT_VERSION if from_llm else None,
+        prompt_version=(getattr(S, "prompt_version", None) or PROMPT_VERSION) if from_llm else None,
         created_at=now or datetime.now(timezone.utc),
     )
 

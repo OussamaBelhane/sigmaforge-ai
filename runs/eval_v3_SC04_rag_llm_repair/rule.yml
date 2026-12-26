@@ -1,0 +1,15 @@
+title: SigmaForge AI - T1136.001 - SC04
+id: 21dc1d26-f681-557c-800f-01c6c5e2401c
+status: experimental
+description: Creation de compte local Windows (T1136.001)
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4720
+    Channel: Security
+  condition: selection
+tags:
+- attack.t1136.001
+level: medium

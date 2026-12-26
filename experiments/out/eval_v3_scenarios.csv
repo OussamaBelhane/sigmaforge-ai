@@ -1,0 +1,24 @@
+config,scenario_id,usable,tp,fp,tn,fn,precision,recall,f1,calls,seconds,accepted_revisions,error
+retrieval_copy,SC01,True,0,0,83,5,,0.0,,0,0.06,0,
+llm_no_rag,SC01,True,5,0,83,0,1.0,1.0,1.0,2,225.96,0,
+rag_llm_no_repair,SC01,True,5,1,82,0,0.8333,1.0,0.9091,1,37.1,0,
+rag_llm_repair,SC01,True,5,1,82,0,0.8333,1.0,0.9091,2,70.25,0,
+retrieval_copy,SC02,False,0,0,382,5,,0.0,,0,0.04,0,
+llm_no_rag,SC02,False,0,0,382,5,,0.0,,2,114.22,0,"COMPILATION ERROR:
+- selection: la valeur 'schtasks /create /tn' (contains) n'apparait dans aucun evenement de dev pour le champ CommandLine"
+rag_llm_no_repair,SC02,True,5,6,376,0,0.4545,1.0,0.625,1,42.95,0,
+rag_llm_repair,SC02,True,5,6,376,0,0.4545,1.0,0.625,2,77.18,0,
+retrieval_copy,SC03,True,0,0,800,5,,0.0,,0,0.69,0,
+llm_no_rag,SC03,False,0,0,800,5,,0.0,,2,100.9,0,"COMPILATION ERROR:
+- selection: la valeur 'RunCurrentVersion' (contains) n'apparait dans aucun evenement de dev pour le champ TargetObject
+- selection: aucune clause exploitable apres verification"
+rag_llm_no_repair,SC03,True,4,0,800,1,1.0,0.8,0.8889,1,54.45,0,
+rag_llm_repair,SC03,True,4,0,800,1,1.0,0.8,0.8889,2,121.01,0,
+retrieval_copy,SC04,True,0,0,800,5,,0.0,,0,0.06,0,
+llm_no_rag,SC04,True,5,0,800,0,1.0,1.0,1.0,1,27.01,0,
+rag_llm_no_repair,SC04,True,5,0,800,0,1.0,1.0,1.0,1,28.37,0,
+rag_llm_repair,SC04,True,5,0,800,0,1.0,1.0,1.0,1,28.58,0,
+retrieval_copy,SC05,True,0,0,1552,6,,0.0,,0,0.39,0,
+llm_no_rag,SC05,True,6,0,1552,0,1.0,1.0,1.0,1,15.06,0,
+rag_llm_no_repair,SC05,True,6,0,1552,0,1.0,1.0,1.0,1,38.2,0,
+rag_llm_repair,SC05,True,6,0,1552,0,1.0,1.0,1.0,2,76.38,0,

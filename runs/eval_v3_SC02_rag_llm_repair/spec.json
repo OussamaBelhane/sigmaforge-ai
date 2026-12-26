@@ -1,0 +1,19 @@
+{
+  "selection": [
+    {
+      "field": "Image",
+      "modifier": "endswith",
+      "values": [
+        "schtasks.exe"
+      ]
+    },
+    {
+      "field": "CommandLine",
+      "modifier": "contains",
+      "values": [
+        "schtasks"
+      ]
+    }
+  ],
+  "filter": []
+}

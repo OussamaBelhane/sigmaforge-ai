@@ -4,5 +4,9 @@
   "holdout_rule_count": 5,
   "indexed_rules": 3777,
   "total_rules": 3782,
-  "chunk_policy": "one_rule_per_document"
+  "chunk_policy": "one_rule_per_document",
+  "split_version": "v3",
+  "split_digest": "e75489c72fb28834ce23be36981ebc5d2e1f4bee3b9ad7e075838bdf948707fc",
+  "llm_model": "qwen2.5-coder:3b",
+  "prompt_version": "sigma-prompt-v3-structured"
 }
