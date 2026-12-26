@@ -1,8 +1,9 @@
 # SigmaForge AI
 
-Génération et test de règles de détection Sigma avec un LLM local, sur des traces
-Windows réelles. Projet EMSI 5CIRA G3, module IA pour la Cybersécurité.
-Projet réalisé par Oussama Belhane.
+**La détection qui se prouve.** Solution locale pour les équipes SOC :
+générer, valider et exporter des règles Sigma avec leurs preuves, sans envoyer
+les journaux dans le cloud. Projet EMSI 5CIRA G3, module IA pour la Cybersécurité.
+Réalisé par Oussama Belhane.
 
 ## Ce que fait le système
 
