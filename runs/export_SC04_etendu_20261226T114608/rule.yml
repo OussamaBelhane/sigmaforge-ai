@@ -1,0 +1,15 @@
+title: SigmaForge AI - T1136.001 - SC04_etendu
+id: 421dbab1-1ddf-586d-a416-8d5f46c46d8f
+status: experimental
+description: Creation d'un compte local via WMI (compte backdoor)
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4720
+    Channel: Security
+  condition: selection
+tags:
+- attack.t1136.001
+level: medium

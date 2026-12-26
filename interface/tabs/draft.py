@@ -59,11 +59,11 @@ def render(S) -> None:
 
     col1, col2, col3 = st.columns([2, 1, 1])
     with col1:
-        generate = st.button("Produire un brouillon (Ollama local)", type="primary")
+        generate = st.button("Brouillon Ollama local", type="primary")
     with col2:
-        use_template = st.button("Gabarit déterministe (tests uniquement)")
+        use_template = st.button("Gabarit (tests)")
     with col3:
-        use_broad_demo = st.button("Démo F5 : brouillon large")
+        use_broad_demo = st.button("Démo F5 large")
 
     if generate:
         try:
@@ -83,6 +83,7 @@ def render(S) -> None:
             S.validation = validate(rule_yaml)
             S.tests = None
             S.repair_history = []
+            S.revision_flash = None
             S.rule_scenario = S.scenario.scenario_id
             S.rule_yaml_prev = None
             st.success(
@@ -109,6 +110,7 @@ def render(S) -> None:
         S.validation = validate(S.rule_yaml)
         S.tests = None
         S.repair_history = []
+        S.revision_flash = None
         S.rule_scenario = S.scenario.scenario_id
         S.rule_yaml_prev = None
         st.warning("Brouillon déterministe généré (tests/ablations uniquement, pas la démo LLM).")
@@ -138,6 +140,7 @@ def render(S) -> None:
             S.validation = validate(rule_yaml)
             S.tests = None
             S.repair_history = []
+            S.revision_flash = None
             S.rule_scenario = S.scenario.scenario_id
             S.rule_yaml_prev = None
             st.warning(

@@ -91,6 +91,7 @@ def render(S: Any) -> None:
             rule = deps.parse_sigma(rule_yaml)
             result = deps.score(rule, scenario.events)
             _set(S, "tests", result)
+            _set(S, "revision_flash", None)
         except Exception as exc:  # erreur reelle affichee, pas de score invente
             st.error(f"Calcul des tests impossible : {type(exc).__name__} : {exc}")
             return
@@ -99,6 +100,13 @@ def render(S: Any) -> None:
     if outcome is None:
         st.info("Aucun test exécuté pour l'instant.")
         return
+
+    flash = _get(S, "revision_flash", None)
+    if flash:
+        st.success(str(flash.get("message") or "Révision appliquée."))
+        if flash.get("diff"):
+            st.markdown("**Différentiel v1 → v2**")
+            st.code(str(flash["diff"]), language="diff")
 
     cols = st.columns(7)
     metrics = [
@@ -155,13 +163,17 @@ def render(S: Any) -> None:
                     "rule_yaml": revised_yaml,
                 })
                 _set(S, "repair_history", history)
-                st.success("Version n+1 générée par Ollama local, compilée, validée et "
+                message = ("Version n+1 générée par Ollama local, compilée, validée et "
                            "réévaluée sur le scénario courant. " + str(result.get("note") or ""))
-                diff_lines = difflib.unified_diff(
+                diff_text = "\n".join(difflib.unified_diff(
                     rule_yaml.splitlines(), revised_yaml.splitlines(),
-                    fromfile="v1", tofile="v2", lineterm="")
+                    fromfile="v1", tofile="v2", lineterm=""))
+                _set(S, "revision_flash", {"message": message, "diff": diff_text})
+                st.success(message)
                 st.markdown("**Différentiel v1 → v2**")
-                st.code("\n".join(diff_lines), language="diff")
+                st.code(diff_text, language="diff")
+                if hasattr(st, "rerun"):
+                    st.rerun()
                 return
             # Repli pour les regles issues du gabarit deterministe (sans RuleSpec).
             try:
@@ -181,6 +193,8 @@ def render(S: Any) -> None:
                 fromfile="v1", tofile="v2", lineterm="")
             st.markdown("**Différentiel v1 → v2**")
             st.code("\n".join(diff_lines), language="diff")
+            if hasattr(st, "rerun"):
+                st.rerun()
     else:
         st.success("Aucun faux positif sur ce jeu de test.")
 

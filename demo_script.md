@@ -40,7 +40,7 @@ contre-exemples, puis la teste une seule fois sur un test séparé. »
    « Utiliser ce scénario ». Montrer 2 positifs et 251 négatifs.
 2. Onglet **Retrieval** : cliquer sur « Rechercher ». Montrer les 4 règles
    proches et le rappel du garde-fou holdout.
-3. Onglet **Brouillon** : cliquer sur « Produire un brouillon (Ollama local) ».
+3. Onglet **Brouillon** : cliquer sur « Brouillon Ollama local ».
    Montrer :
    - la réponse brute JSON du modèle ;
    - la spécification structurée `selection` / `filter` ;
@@ -50,7 +50,7 @@ contre-exemples, puis la teste une seule fois sur un test séparé. »
    FN et l'autopsie. Le brouillon attendu détecte les deux créations de compte
    (`EventID: 4720`) sans fausse alerte.
 5. Pour montrer la correction d'un faux positif : revenir dans **Brouillon** et
-   cliquer sur **« Démo F5 : brouillon large »**. Le brouillon large sélectionne
+   cliquer sur **« Démo F5 large »**. Le brouillon large sélectionne
    `Channel: Security` et déclenche donc les 251 événements normaux. Relancer
    **Tests** : 2 attaques trouvées, 251 faux positifs. Cliquer sur
    **« F5 · Réviser (retirer le faux positif) »** : le modèle reçoit trois

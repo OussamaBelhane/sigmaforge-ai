@@ -88,6 +88,19 @@ section[data-testid="stSidebar"] * { color: var(--text); }
 .sf-status-ko { color: var(--danger); }
 .sf-meta { color: var(--muted); font-size: 11.5px; margin-top: 10px;
     font-family: ui-monospace, Consolas, monospace; }
+@media (max-width: 1100px) {
+    .sf-header { flex-wrap: wrap; gap: 10px; }
+    .sf-wordmark, .sf-wordmark-accent { font-size: 22px; }
+    .sf-badges { flex-wrap: wrap; }
+    .sf-sub { font-size: 12px; }
+    .stTabs [role="tab"] { padding: 8px 8px !important; font-size: 13px !important; }
+    div[data-testid="stMetric"] { padding: 6px 4px !important; }
+    div[data-testid="stMetricValue"] { font-size: 18px !important; line-height: 1.2 !important; }
+    div[data-testid="stMetricLabel"] { font-size: 9px !important; white-space: normal !important; }
+    div[data-testid="stMetricLabel"] p { font-size: 9px !important; }
+    .stButton button { min-height: 34px; height: auto !important; padding: 5px 8px !important; }
+    .stButton button p { white-space: normal !important; font-size: 11.5px !important; line-height: 1.15 !important; }
+}
 </style>
 """
 st.markdown(_CSS, unsafe_allow_html=True)
@@ -95,7 +108,8 @@ st.markdown(_CSS, unsafe_allow_html=True)
 STATE_KEYS = {"scenario": None, "retrieved": [], "rule_yaml": "", "validation": None,
               "tests": None, "search_ms": None, "rule_scenario": None,
               "rule_spec": None, "rule_yaml_from_spec": None, "rule_raw": None,
-              "rule_yaml_prev": None, "repair_history": [], "prompt_version": None}
+              "rule_yaml_prev": None, "repair_history": [], "prompt_version": None,
+              "revision_flash": None}
 for key, default in STATE_KEYS.items():
     st.session_state.setdefault(key, default)
 S = st.session_state
@@ -174,6 +188,7 @@ def tab_scenario() -> None:
         S.rule_scenario = None
         S.rule_spec = S.rule_yaml_from_spec = S.rule_raw = S.rule_yaml_prev = None
         S.repair_history = []
+        S.revision_flash = None
         S.prompt_version = None
         st.success(f"Scénario {sc.scenario_id} chargé. Passez à l'onglet Retrieval.")
     with st.expander("Événements"):
@@ -283,6 +298,21 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
+stubs = deps.using_stubs()
+if stubs:
+    st.warning("Bouchons actifs (fichiers des lots B/C non livrés) : " + ", ".join(stubs))
+t1, t2, t3, t4, t5 = st.tabs(["Scénario", "Retrieval", "Brouillon", "Tests", "Export"])
+with t1:
+    tab_scenario()
+with t2:
+    tab_retrieval()
+with t3:
+    owner_tab("interface.tabs.draft", "B", fallback_draft)
+with t4:
+    owner_tab("interface.tabs.tests", "C", fallback_tests)
+with t5:
+    owner_tab("interface.tabs.export", "C", fallback_export)
+
 with st.sidebar:
     _steps = [
         ("Scénario chargé", S.scenario is not None),
@@ -313,17 +343,3 @@ with st.sidebar:
     _html.append(f'<div class="sf-meta">{ollama_client._model()} · {_proc}</div>')
     st.markdown("".join(_html), unsafe_allow_html=True)
 
-stubs = deps.using_stubs()
-if stubs:
-    st.warning("Bouchons actifs (fichiers des lots B/C non livrés) : " + ", ".join(stubs))
-t1, t2, t3, t4, t5 = st.tabs(["Scénario", "Retrieval", "Brouillon", "Tests", "Export"])
-with t1:
-    tab_scenario()
-with t2:
-    tab_retrieval()
-with t3:
-    owner_tab("interface.tabs.draft", "B", fallback_draft)
-with t4:
-    owner_tab("interface.tabs.tests", "C", fallback_tests)
-with t5:
-    owner_tab("interface.tabs.export", "C", fallback_export)

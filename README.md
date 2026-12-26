@@ -89,3 +89,6 @@ Le détail par scénario, les erreurs et l'historique des révisions sont dans
 `experiments/out/eval_v3.json` et `report.md`. La boucle de réparation n'a accepté
 aucune révision sur ce run ; les propositions étaient identiques ou moins bonnes
 sur le développement.
+
+Captures de vérification de l'interface, de la présentation et du rapport :
+`docs/screenshots/` (voir `docs/screenshots/README.md`).

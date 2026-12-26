@@ -25,8 +25,11 @@ def build_envelope(S: Any, now: datetime | None = None) -> RuleEnvelope:
     # rule_raw n'est rempli que par une generation Ollama (voir draft.py) : le gabarit
     # deterministe ne doit jamais etre exporte comme une sortie du LLM.
     from_llm = bool(getattr(S, "rule_raw", None))
+    history = list(getattr(S, "repair_history", []) or [])
+    version = 1 + len(history)
     return RuleEnvelope(
         scenario_id=S.scenario.scenario_id,
+        version=version,
         origin="rag_llm" if from_llm else "baseline",
         rule_yaml=S.rule_yaml,
         evidence=[EvidenceItem(kind="retrieved_rule", rule_id=r.rule_id, title=r.title,
