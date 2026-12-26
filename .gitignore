@@ -31,3 +31,10 @@ desktop.ini
 .idea/
 *.swp
 *~
+
+# Rapport et présentation conservés localement hors dépôt
+/Presentation_SigmaForge_AI_v2.html
+/Rapport_SigmaForge_AI.pdf
+/report.md
+/docs/screenshots/presentation_all_slides_contact_sheet.png
+/docs/screenshots/report_all_pages_contact_sheet.png

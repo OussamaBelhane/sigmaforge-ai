@@ -28,5 +28,4 @@ L'export associé est dans `runs/export_SC04_etendu_20261226T114608/`.
 ## Documents
 
 - `app_contact_sheet.png` : planche des 13 captures de l'application.
-- `presentation_all_slides_contact_sheet.png` : les 20 slides de la présentation.
-- `report_all_pages_contact_sheet.png` : les 15 pages du rapport PDF.
+- Les planches de la présentation et du rapport sont conservées localement hors dépôt.

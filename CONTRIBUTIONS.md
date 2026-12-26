@@ -12,7 +12,9 @@ Projet réalisé seul par **Oussama Belhane**.
 | Réparation et extension IA | `refinement/counterexample_loop.py`, `refinement/best_of_n.py`, `testing/counterfactual.py`, `experiments/best_of_n_eval.py`, `experiments/model_benchmark.py` |
 | Évaluation et preuve | `testing/` (matcher, autopsie, contre-factuels), `metrics/`, `export/`, `experiments/eval_v3.py`, `experiments/retrieval_eval.py`, `runs/`, `docs/screenshots/` |
 | Interface | `interface/app.py`, `interface/tabs/draft.py`, `interface/tabs/tests.py`, `interface/tabs/export.py` |
-| Tests et documentation | `tests/`, `README.md`, `DATA.md`, `report.md`, `Rapport_SigmaForge_AI.pdf`, `Presentation_SigmaForge_AI_v2.html`, `demo_script.md`, `defense_qa.md` |
+| Tests et documentation | `tests/`, `README.md`, `DATA.md`, `demo_script.md`, `defense_qa.md` |
+
+Le rapport (`Rapport_SigmaForge_AI.pdf`) et la présentation (`Presentation_SigmaForge_AI_v2.html`) sont conservés localement hors dépôt.
 
 ## 2. Vérifiabilité
 

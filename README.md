@@ -21,7 +21,7 @@ Réalisé par Oussama Belhane.
 7. **Test final et export (F6)** : la règle figée est évaluée une seule fois sur le
    split de test jamais vu ; les preuves et décisions sont exportées.
 
-Le protocole complet est décrit dans `DATA.md` et `report.md`.
+Le protocole complet est décrit dans `DATA.md` et dans le rapport fourni hors dépôt.
 
 ## Installer et lancer (Windows)
 
@@ -78,7 +78,7 @@ les tests. Les résultats sont écrits dans `experiments/out/eval_v3.json`,
 
 Données, licences et schéma : `DATA.md` et `NOTICE`.
 Répartition des contributions : `CONTRIBUTIONS.md`.
-Résultats et limites : `report.md` et `Rapport_SigmaForge_AI.pdf`.
+Résultats et limites : rapport fourni hors dépôt (`Rapport_SigmaForge_AI.pdf`).
 Démonstration orale : `demo_script.md` et `defense_qa.md`.
 
 ## Résultats v3 (test séparé, 26 attaques, 3 617 normaux)
@@ -91,7 +91,7 @@ Démonstration orale : `demo_script.md` et `defense_qa.md`.
 | RAG + LLM + réparation | 5/5 | 25/26 | 7 | 0,862 |
 
 Le détail par scénario, les erreurs et l'historique des révisions sont dans
-`experiments/out/eval_v3.json` et `report.md`. La boucle de réparation n'a accepté
+`experiments/out/eval_v3.json` et dans le rapport hors dépôt. La boucle de réparation n'a accepté
 aucune révision sur ce run ; les propositions étaient identiques ou moins bonnes
 sur le développement.
 
