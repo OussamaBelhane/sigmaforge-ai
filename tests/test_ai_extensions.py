@@ -167,7 +167,8 @@ def test_counterfactual_flips_malicious_event_with_real_benign_value():
         assert cf["replacement"] == source.event[cf["field"]]
     case = explain_case(rule_yaml, malicious.event, dev)
     assert case["counterfactuals"]
-    assert "Si " in format_counterfactual(case["counterfactuals"][0])
+    sentence = format_counterfactual(case["counterfactuals"][0])
+    assert "En clair" in sentence and "événement" in sentence
 
 
 def test_counterfactual_can_turn_lsass_benign_access_into_detection():

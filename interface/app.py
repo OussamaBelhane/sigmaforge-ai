@@ -332,9 +332,9 @@ with st.sidebar:
 
         check_connection()
         _html.append('<div class="sf-status sf-status-ok"><span class="sf-dot sf-dot-ok"></span>'
-                     'Ollama connecté · 127.0.0.1:11434</div>')
+                     'IA locale connectée · 127.0.0.1:11434</div>')
     except Exception as exc:  # noqa: BLE001 - statut affiché, pas de crash
-        _html.append(f'<div class="sf-status sf-status-ko">Ollama injoignable · '
+        _html.append(f'<div class="sf-status sf-status-ko">Moteur IA local injoignable · '
                      f'{type(exc).__name__}</div>')
     from llm import ollama_client
 

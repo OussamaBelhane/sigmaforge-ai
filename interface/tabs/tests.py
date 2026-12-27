@@ -96,32 +96,43 @@ def _render_counterfactuals(rule_yaml: str, outcome: Any, scenario: Any) -> None
         case = explain_case(rule_yaml, target.event, scenario)
         if case.get("error"):
             return
-        st.markdown("#### Autopsie et contre-factuels (XAI)")
+        st.markdown("#### Pourquoi cette décision ? (XAI)")
         if case.get("matched"):
-            st.caption(
-                f"Événement {target.index} détecté. Clause active : "
-                f"{case.get('explanation') or '(non identifiée)'}"
+            st.markdown(
+                f"**Événement n°{target.index} : détecté.** La règle se déclenche "
+                f"car la condition active est vérifiée : "
+                f"`{case.get('explanation') or '(non identifiée)'}`."
             )
         else:
-            st.caption(f"Événement {target.index} non détecté par la règle.")
+            st.markdown(
+                f"**Événement n°{target.index} : non détecté.** La condition active "
+                f"de la règle n'est pas vérifiée."
+            )
         cfs = case.get("counterfactuals") or []
         if cfs:
+            st.caption(
+                "Expérience : on remplace un seul champ par une valeur réelle "
+                "d'un autre événement, puis on observe si la décision change."
+            )
             st.dataframe(
                 [
                     {
-                        "champ": cf["field"],
-                        "valeur actuelle": _short(cf["original"]),
-                        "valeur alternative": _short(cf["replacement"]),
-                        "avant": "détecté" if cf["before"] else "non détecté",
-                        "après": "détecté" if cf["after"] else "non détecté",
-                        "source": f"événement {cf['source_event_index']} ({cf['source_label']})",
+                        "Champ": cf["field"],
+                        "Valeur actuelle": _short(cf["original"]),
+                        "Valeur de remplacement": _short(cf["replacement"]),
+                        "Décision avant": "détecté" if cf["before"] else "non détecté",
+                        "Décision après": "détecté" if cf["after"] else "non détecté",
+                        "Source de la valeur": (
+                            f"événement n°{cf['source_event_index']}, "
+                            f"{'bénin' if cf['source_label'] == 'benign' else 'malveillant'}"
+                        ),
                     }
                     for cf in cfs
                 ],
                 width="stretch",
                 hide_index=True,
             )
-            st.caption(format_counterfactual(cfs[0]))
+            st.info(format_counterfactual(cfs[0]))
         else:
             st.caption("Aucun contre-factuel minimal à un champ trouvé.")
     except Exception:  # noqa: BLE001 - l'explication ne doit pas casser les tests
@@ -233,7 +244,7 @@ def render(S: Any) -> None:
                     "rule_yaml": revised_yaml,
                 })
                 _set(S, "repair_history", history)
-                message = ("Version n+1 générée par Ollama local, compilée, validée et "
+                message = ("Version n+1 générée par IA locale, compilée, validée et "
                            "réévaluée sur le scénario courant. " + str(result.get("note") or ""))
                 diff_text = "\n".join(difflib.unified_diff(
                     rule_yaml.splitlines(), revised_yaml.splitlines(),
@@ -256,7 +267,7 @@ def render(S: Any) -> None:
             _set(S, "rule_yaml", revised_yaml)
             _set(S, "validation", validate(revised_yaml))
             _set(S, "tests", None)
-            st.success("Version n+1 générée par Ollama local et validée. "
+            st.success("Version n+1 générée par IA locale et validée. "
                        "Relancez les tests pour mesurer le nouvel impact.")
             diff_lines = difflib.unified_diff(
                 rule_yaml.splitlines(), revised_yaml.splitlines(),

@@ -119,7 +119,7 @@ Le benchmark compare deux modèles locaux avec la même sortie structurée :
 - `qwen2.5-coder:3b` : 5/5 règles valides, 25/26 attaques, 7 faux positifs, F1 0,862, 201 s.
 - `qwen2.5:3b` : 2/5 règles valides (SC04, SC05), 11/26 attaques, 0 faux positif, F1 0,595, 484 s ; sur les autres scénarios il invente des valeurs ou dépasse le schéma.
 - YAML brut avec le même prompt sur SC04 : `condition: 1` produit par le modèle, règle rejetée par le schéma (`SCHEMA-DETECTION`) après 92 s, alors que le JSON compilé donne une règle valide à 5/5.
-- `llama3.2:3b` a été lancé mais terminé sur 2 scénarios seulement (latence CPU excessive) ; détail partiel dans `model_benchmark_llama_partial.json`.
+- `llama3.2:3b` : 3/5 règles valides (SC01, SC02, SC05), TP 10/26, FP 0, F1 0,556, 781 s ; SC03 et SC04 sont rejetés à la compilation ; détail dans `model_benchmark_llama_full.json`.
 
 **Comment fonctionnent les contre-factuels ?**
 `testing/counterfactual.py` identifie les clauses actives avec pySigma et cherche

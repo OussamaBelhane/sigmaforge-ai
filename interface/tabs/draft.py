@@ -59,7 +59,7 @@ def render(S) -> None:
 
     col1, col2, col3 = st.columns([2, 1, 1])
     with col1:
-        generate = st.button("Brouillon Ollama local", type="primary")
+        generate = st.button("Générer le brouillon", type="primary")
     with col2:
         use_template = st.button("Gabarit (tests)")
     with col3:
@@ -68,7 +68,7 @@ def render(S) -> None:
     if generate:
         try:
             with st.status(
-                "Génération structurée via Ollama local en cours (plus longue si le "
+                "Génération structurée par IA locale en cours (plus longue si le "
                 "modèle n'est pas encore chargé)...",
                 expanded=False,
             ):
@@ -87,7 +87,7 @@ def render(S) -> None:
             S.rule_scenario = S.scenario.scenario_id
             S.rule_yaml_prev = None
             st.success(
-                "Spécification JSON générée par Ollama local, compilée en Sigma et "
+                "Spécification JSON générée par IA locale, compilée en Sigma et "
                 "soumise aux quatre contrôles de validation."
             )
         except Exception as exc:  # noqa: BLE001 - show real local error

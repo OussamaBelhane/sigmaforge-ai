@@ -168,13 +168,13 @@ def _short(value: Any, limit: int = 80) -> str:
 
 
 def format_counterfactual(item: dict[str, Any]) -> str:
-    """Short readable sentence for UI and reports."""
-    direction = "ne déclenche plus" if item.get("before") else "déclenche"
+    """Plain-language sentence for UI and reports."""
+    verdict = "ne détecte plus l'événement" if item.get("before") else "détecte l'événement"
+    label_fr = "bénin" if str(item.get("source_label")) == "benign" else "malveillant"
     return (
-        f"Si {item['field']} passe de {_short(item['original'])} à "
-        f"{_short(item['replacement'])}, la règle {direction} "
-        f"(valeur réelle de l'événement {item['source_event_index']}, "
-        f"label {item['source_label']})."
+        f"En clair : si {item['field']} vaut {_short(item['replacement'])} au lieu de "
+        f"{_short(item['original'])}, la règle {verdict}. Cette valeur est réelle : "
+        f"elle vient de l'événement n°{item['source_event_index']}, classé {label_fr}."
     )
 
 
